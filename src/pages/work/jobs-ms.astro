@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Jobs-MS Case Study: A Full-Stack Job Board With Employer Payments, Company Verification and an Admin Panel",
+    "description": "How Klickspell built jobs-ms.com: a React and Node.js job board with job seeker and employer accounts, Cashfree plans and refunds, company verification, a resume builder and a permissioned admin panel.",
+    "url": "https://klickspell.com/work/jobs-ms",
+    "image": "https://klickspell.com/assets/og/work-jobs-ms.jpg",
+    "datePublished": "2026-11-29",
+    "author": { "@type": "Organization", "name": "Klickspell", "url": "https://klickspell.com/" },
+    "publisher": { "@type": "Organization", "name": "Klickspell", "url": "https://klickspell.com/" },
+    "about": {
+      "@type": "WebApplication",
+      "name": "Jobs-MS",
+      "url": "https://jobs-ms.com/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://klickspell.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://klickspell.com/#work" },
+      { "@type": "ListItem", "position": 3, "name": "Jobs-MS", "item": "https://klickspell.com/work/jobs-ms" }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title="Jobs-MS: Full-Stack Job Board Case Study"
+  description="How we built jobs-ms.com: a React and Node.js job board with employer plans on Cashfree, company verification, a resume builder and a permissioned admin panel."
+  canonical="https://klickspell.com/work/jobs-ms"
+  ogImage="https://klickspell.com/assets/og/work-jobs-ms.jpg"
+  ogType="article"
+  schema={schema}
+>
+  <Nav />
+
+  <main id="main-content">
+  <div class="cs-hero">
+    <p class="cs-breadcrumb reveal"><a href="/">Home</a> / <a href="/#work">Work</a> / Jobs-MS</p>
+    <p class="section-eyebrow reveal">Case Study · Job Board Platform · Custom Full-Stack Build</p>
+    <h1 class="cs-title reveal reveal-delay-1">A job board that earns from employers<br>and is <em>run from one admin panel.</em></h1>
+    <p class="cs-sub reveal reveal-delay-2">Jobs-MS connects job seekers and employers, and charges employers for plans. We built <strong>jobs-ms.com</strong> end to end: the public site, the API, the payments, and the admin panel the team uses to run it day to day.</p>
+    <div class="cs-actions reveal reveal-delay-2">
+      <a href="https://jobs-ms.com/" target="_blank" rel="noopener" class="btn-primary">Visit live site ↗</a>
+      <a href="#features" class="btn-ghost">See what it does ↓</a>
+    </div>
+    <div class="cs-meta-strip reveal reveal-delay-3">
+      <div class="cs-meta-item"><p class="cs-meta-label">Platform</p><p class="cs-meta-value">Jobs-MS (jobs-ms.com)</p></div>
+      <div class="cs-meta-item"><p class="cs-meta-label">Industry</p><p class="cs-meta-value">Recruitment &amp; Job Marketplace</p></div>
+      <div class="cs-meta-item"><p class="cs-meta-label">Category</p><p class="cs-meta-value">Headless &amp; Custom Web App</p></div>
+      <div class="cs-meta-item"><p class="cs-meta-label">Key Stack</p><p class="cs-meta-value">React · Node.js · PostgreSQL · Cashfree · Docker</p></div>
+    </div>
+    <div class="cs-hero-image reveal reveal-delay-3">
+      <img src="/assets/projects/jobs-ms.webp" alt="Jobs-MS job board homepage with job title and location search" width="1497" height="1023" fetchpriority="high" decoding="async">
+    </div>
+  </div>
+
+  <div class="cs-body">
+
+    <div class="cs-section reveal">
+      <p class="section-eyebrow">At a Glance</p>
+      <h2>Three products behind one login system.</h2>
+      <p>A job board looks simple from the outside. Under it sits a public site, an employer workspace with billing, and an admin panel, each with its own rules about who can see and change what.</p>
+      <div class="about-stats" style="border-top:none; padding-top:1.5rem; justify-content:space-between; flex-wrap:wrap;">
+        <div class="stat"><p class="stat-num">3</p><p class="stat-label">Apps: public site, API and admin panel</p></div>
+        <div class="stat"><p class="stat-num">4</p><p class="stat-label">User roles: job seeker, employer, admin, super admin</p></div>
+        <div class="stat"><p class="stat-num">13</p><p class="stat-label">Database models, from jobs to refunds and audit logs</p></div>
+        <div class="stat"><p class="stat-num">2</p><p class="stat-label">Environments, staging and production, deployed on every push</p></div>
+      </div>
+    </div>
+
+    <div class="cs-section reveal">
+      <p class="section-eyebrow">The Challenge</p>
+      <h2>A marketplace has two customers and a business model.</h2>
+      <ul style="margin-top:1rem; padding-left:1.5rem; line-height:1.8; color:var(--text-mid); font-size:15.5px;">
+        <li><strong>Two audiences, opposite needs.</strong> Job seekers want a fast search and an easy application. Employers want to post, review candidates and know the company side is trusted.</li>
+        <li><strong>Employers are the revenue.</strong> Plans, usage limits, payments and refunds all have to be accurate, or the business loses money or trust.</li>
+        <li><strong>Trust is the product.</strong> A board full of fake employers is worthless, so companies needed a way to be verified.</li>
+        <li><strong>A small team has to run it.</strong> Moderating jobs, handling refunds and changing limits cannot depend on a developer being free.</li>
+      </ul>
+    </div>
+
+    <div class="cs-section reveal" id="features" style="max-width:none">
+      <p class="section-eyebrow">What We Built</p>
+      <h2 style="max-width:700px">Six pieces that cover both sides of the marketplace.</h2>
+      <div class="cs-feature-grid" style="margin-top:1.5rem">
+        <div class="cs-feature">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem;">Job Seekers</div>
+          <h3>Search, apply and a built-in resume builder</h3>
+          <p>Search by title and location, apply with a saved resume, and track applications. A step-by-step builder produces a PDF resume, and the number of resumes a seeker can keep is set from the admin panel.</p>
+        </div>
+        <div class="cs-feature">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem;">Employers</div>
+          <h3>Post jobs and manage candidates</h3>
+          <p>A rich-text job editor, a posted-jobs dashboard, applicant and candidate detail pages, and company profiles. Employers can ask for a verified-company badge.</p>
+        </div>
+        <div class="cs-feature">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem;">Revenue</div>
+          <h3>Plans, subscriptions and sponsorships</h3>
+          <p>Employers buy a plan through Cashfree checkout. Usage against the plan is tracked, payments and refunds are recorded, and featured or sponsored jobs are supported.</p>
+        </div>
+        <div class="cs-feature">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem;">Trust</div>
+          <h3>Company verification</h3>
+          <p>Employers request a verified badge, and each request is reviewed with its own status, kept separate from the company record. Business checks run through Cashfree verification.</p>
+        </div>
+        <div class="cs-feature">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem;">Admin</div>
+          <h3>A separate panel with granular permissions</h3>
+          <p>Admins can view, post, edit, restore and bulk-update jobs for any company, subject to per-area permissions. Every admin action is written to an audit log.</p>
+        </div>
+        <div class="cs-feature">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem;">Control</div>
+          <h3>Site settings without a deploy</h3>
+          <p>Global switches and limits live in the database and are editable from the admin panel, so changing a limit or turning a feature on does not need a developer.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section reveal">
+      <p class="section-eyebrow">The Journey</p>
+      <h2>Built in stages, then moved to infrastructure the team controls.</h2>
+      <p>The first commits date from May 2025, starting with the React front end and an Express and PostgreSQL API in Docker. From there the platform grew feature by feature: email verification, Google sign-in, employer plans and Cashfree payments, SEO sitemaps and schema in mid 2026, and a configurable resume system in October 2026.</p>
+      <p>On 17 October 2026 production moved from a single hand-managed server to Coolify. The move came with a staging environment that mirrors production, daily database backups to a private storage bucket, a test restore to prove the backups work, and automatic deploys from two branches. The database was copied across and checked for identical row counts before the DNS switch.</p>
+    </div>
+
+    <div class="cs-section reveal">
+      <p class="section-eyebrow">Decisions Worth Mentioning</p>
+      <h2>The boring parts are what keep a marketplace honest.</h2>
+      <p><strong>Staging that behaves like production.</strong> Staging has its own database, its own uploads folder and Cashfree sandbox keys, and is hidden from search engines. A payment can be tested end to end without touching real money.</p>
+      <p><strong>Safe deploys.</strong> The new container has to pass a health check before it replaces the old one, so a broken build does not take the site down. Migrations and a safe seed run when the container starts.</p>
+      <p><strong>Permissions in the API, not just the screen.</strong> Admin actions are checked against per-area permissions on the server, and every admin action lands in an audit log. Deleted jobs are soft-deleted, so a mistake can be undone.</p>
+      <p><strong>Settings as data.</strong> Limits such as how many resumes a seeker may keep are stored as site settings, so the team changes them in the panel instead of waiting on a release.</p>
+    </div>
+
+    <div class="cs-section reveal" style="max-width:none">
+      <p class="section-eyebrow">Technical Specification</p>
+      <h2 style="max-width:700px">The stack at a glance.</h2>
+      <div style="overflow-x:auto; margin-top:1.5rem;">
+        <table style="width:100%; border-collapse:collapse; font-size:14.5px; border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden; background:var(--white);">
+          <thead>
+            <tr style="background:var(--bg-card); text-align:left; border-bottom:1px solid var(--border);">
+              <th style="padding:1rem 1.25rem; font-weight:700; color:var(--text); font-family:var(--font-mono); font-size:12px; text-transform:uppercase;">Layer</th>
+              <th style="padding:1rem 1.25rem; font-weight:700; color:var(--text); font-family:var(--font-mono); font-size:12px; text-transform:uppercase;">Implementation</th>
+              <th style="padding:1rem 1.25rem; font-weight:700; color:var(--text); font-family:var(--font-mono); font-size:12px; text-transform:uppercase;">Why it matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:1rem 1.25rem; font-weight:600; color:var(--text);">Frontend</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">React 19, Vite 6, TypeScript, Tailwind, Radix UI, TanStack Query</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">Fast single-page app with accessible components and cached server data</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:1rem 1.25rem; font-weight:600; color:var(--text);">API</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">Node.js 24, Express, TypeScript, Swagger docs at /api-docs</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">Controller, service and route layers that every new feature follows</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:1rem 1.25rem; font-weight:600; color:var(--text);">Database</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">PostgreSQL 15 with Prisma migrations</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">Typed queries and migrations that run on every deploy</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:1rem 1.25rem; font-weight:600; color:var(--text);">Auth</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">JWT, email verification, Google sign-in, four roles</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">Job seekers, employers, admins and super admins see different things</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:1rem 1.25rem; font-weight:600; color:var(--text);">Payments</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">Cashfree checkout, webhooks, refunds and business verification</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">Employer plans and sponsorships are billed and tracked end to end</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:1rem 1.25rem; font-weight:600; color:var(--text);">Files &amp; Email</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">DigitalOcean Spaces for uploads, SMTP mailbox for notifications</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">Logos, resumes and application emails without extra services</td>
+            </tr>
+            <tr>
+              <td style="padding:1rem 1.25rem; font-weight:600; color:var(--text);">Hosting</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">Docker on Coolify with Traefik, Let's Encrypt, daily database backups</td>
+              <td style="padding:1rem 1.25rem; color:var(--text-mid);">Push-to-deploy for staging and production, with a health-checked rolling update</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cs-section reveal" style="background:var(--white); border:.5px solid var(--border); border-radius:var(--radius); padding:2.5rem 2rem; margin-top:2rem;">
+      <p class="section-eyebrow" style="margin-bottom:.5rem;">Build With Klickspell</p>
+      <h2>Planning a marketplace, a directory or a platform that charges its users?</h2>
+      <p style="margin-top:.75rem; color:var(--text-mid); font-size:16px; line-height:1.7;">Accounts, roles, payments, verification and an admin panel are the parts that decide whether a platform can actually be run. We build them custom when a template will not do. Tell us what you have in mind and we will say honestly what it takes.</p>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
+        <a href="https://cal.com/atul-bhatt-klickspell/30min" data-cal-link="atul-bhatt-klickspell/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view"}' class="btn-primary" style="font-size:15px; padding:.85rem 1.75rem;">Book a free 30-min discovery call →</a>
+        <a href="https://jobs-ms.com/" target="_blank" rel="noopener" class="btn-ghost" style="font-size:15px; padding:.85rem 1.75rem;">Visit jobs-ms.com ↗</a>
+      </div>
+    </div>
+
+  </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

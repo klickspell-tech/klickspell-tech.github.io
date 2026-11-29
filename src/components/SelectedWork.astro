@@ -30,6 +30,10 @@ const projects: Project[] = [
   { name: 'Under Design', niche: 'Custom Shopify Store · Israel Brand', cat: 'shopify', img: `${a}/store-weareunder.webp`, yt: '4NaWXprt2Zo', offline: true },
   { name: 'Haycure Wellness', niche: 'Shopify E-Commerce · Wellness & Beauty', cat: 'shopify', img: `${a}/haycure-wellness.webp`, href: 'https://haycurewellness.com/', external: true, yt: 'PyUQr6Zfiu8' },
   { name: 'Taarz', niche: 'Shopify Custom Theme · Fashion & Apparel', cat: 'shopify', img: `${a}/taarz.webp`, yt: 'JF39xGGsWcA', offline: true },
+  { name: 'Strict ERP', niche: 'Custom ERPNext · Quoting, Orders & E-Invoicing · Germany', cat: 'headless', img: `${a}/strict-erp.webp` },
+  { name: 'PayU Portal', niche: 'SharePoint Employee Intranet · Fintech', cat: 'headless', img: `${a}/payu-portal.webp` },
+  { name: 'Jobs-MS', niche: 'Job Board · React, Node.js & Employer Payments', cat: 'headless', img: `${a}/jobs-ms.webp`, href: '/work/jobs-ms' },
+  { name: 'Taameer Artivists', niche: 'Next.js Nonprofit Site · Events, Bookings & Payments', cat: 'headless', img: `${a}/taameer-artivists.webp`, href: '/work/taameer-artivists' },
 ];
 const pad2 = (n: number) => String(n).padStart(2, '0');
 const count = (c: Project['cat']) => projects.filter((p) => p.cat === c).length;
@@ -69,9 +73,15 @@ const ext = (p: Project) => (p.external ? { target: '_blank', rel: 'noopener' } 
                   {p.offline && <span class="sw-badge">Site offline · Watch video</span>}
                 </button>
               ) : (
-                <a href={p.href} class="sw-media" tabindex="-1" aria-hidden="true" {...ext(p)}>
-                  <img src={p.img} alt="" width="840" height="440" loading="lazy" decoding="async" />
-                </a>
+                p.href ? (
+                  <a href={p.href} class="sw-media" tabindex="-1" aria-hidden="true" {...ext(p)}>
+                    <img src={p.img} alt="" width="840" height="440" loading="lazy" decoding="async" />
+                  </a>
+                ) : (
+                  <div class="sw-media" aria-hidden="true">
+                    <img src={p.img} alt="" width="840" height="440" loading="lazy" decoding="async" />
+                  </div>
+                )
               )}
               <div class="sw-body">
                 {p.href ? <a href={p.href} class="sw-name" {...ext(p)}>{p.name}</a> : <span class="sw-name">{p.name}</span>}

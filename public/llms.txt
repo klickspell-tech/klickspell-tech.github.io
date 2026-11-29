@@ -37,6 +37,8 @@ Klickspell is a disclosed referral partner of GoKwik, Razorpay and Cashfree; the
 - [CallSara AI Case Study](https://klickspell.com/work/callsara-ai): Interactive SaaS marketing experience with pre-buffered HTML5 audio phone call demos and direct CRM lead capture.
 - [Bambrew Case Study](https://klickspell.com/work/bambrew): Custom Shopify theme for an Indian plastic-free brand, built in about two and a half weeks: 15 brand sections, a comparison slider, coming-soon products and live Judge.me reviews.
 - [Klickspell Online Case Study](https://klickspell.com/work/klickspell-online): Lightweight server-rendered local business directory with sub-50ms TTFB, automatic JSON-LD schema and instant QR menus.
+- [Jobs-MS Case Study](https://klickspell.com/work/jobs-ms): Full-stack job board on React, Node.js and PostgreSQL with employer plans on Cashfree, company verification, a resume builder and a permissioned admin panel.
+- [Taameer Artivists Case Study](https://klickspell.com/work/taameer-artivists): The year-long move of a Kumaon nonprofit's Kumaun Fest from manual UPI payments to online tickets, seat booking, payment recovery and QR check-in on Next.js and Supabase.
 - [Partners & Brands](https://klickspell.com/partners): Klickspell's partners (Look Beyond, OpenRipples) and the 18 brands we've built for.
 
 ## Technical Knowledge Base & Guides

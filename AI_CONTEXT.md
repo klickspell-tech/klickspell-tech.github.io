@@ -95,7 +95,7 @@ Klickspell is a **web engineering and digital product studio** based in Rudrapur
 
 ---
 
-## 5. Portfolio Projects (19 Live Sites)
+## 5. Portfolio Projects (23 Projects)
 
 | Project | URL | Category | Niche / Stack |
 |---|---|---|---|
@@ -118,6 +118,10 @@ Klickspell is a **web engineering and digital product studio** based in Rudrapur
 | Haycure Wellness | https://haycurewellness.com/ | Shopify | Wellness & Beauty |
 | Taarz | https://taarz.in/ | Shopify | Fashion & Apparel |
 | Klickspell Online | https://klickspell.online/ | Headless & Custom | Fast Digital Menus & Local Discovery Platform |
+| Strict ERP | Private (no public site) | Headless & Custom | Custom ERPNext app for a German textile printer: pricing calculator, quotes, order workflow, e-invoicing. Delivered with Look Beyond |
+| PayU Portal | Private intranet | Headless & Custom | SharePoint (SPFx) employee portal with ~25 custom web parts for PayU |
+| Jobs-MS | https://jobs-ms.com/ | Headless & Custom | Job board · React + Node.js/Express/Prisma, employer subscriptions via Cashfree |
+| Taameer Artivists | https://taameerartivists.org/ | Headless & Custom | Next.js + Supabase · Nonprofit events, bookings & payments |
 
 ---
 

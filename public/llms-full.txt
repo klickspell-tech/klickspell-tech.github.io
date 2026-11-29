@@ -129,6 +129,16 @@ Klickspell is a disclosed referral partner of GoKwik, Razorpay and Cashfree; the
 - **Site:** https://klickspell.online
 - **Scope:** Lightweight server-rendered local business directory with sub-50ms TTFB, automatic JSON-LD schema and instant QR menus.
 
+### Jobs-MS (Job Board Platform)
+- **URL:** https://klickspell.com/work/jobs-ms
+- **Site:** https://jobs-ms.com
+- **Scope:** React and Node.js job board with job seeker and employer accounts, Cashfree plans and refunds, company verification, a resume builder, a permissioned admin panel, and a Coolify-based staging and production setup.
+
+### Taameer Artivists (Nonprofit Events Platform)
+- **URL:** https://klickspell.com/work/taameer-artivists
+- **Site:** https://taameerartivists.org
+- **Scope:** Transformation journey of a Kumaon nonprofit's Kumaun Fest, from manual UPI payments (July 2025) to a Next.js and Supabase platform (2026): festival passes, numbered seat booking, Cashfree and Razorpay payments with payment recovery, QR e-tickets with per-day check-in and a role-based admin console.
+
 ### All Partners & Brands
 - **URL:** https://klickspell.com/partners (partners Look Beyond and OpenRipples, and the 18 brands Klickspell has built for)
 
