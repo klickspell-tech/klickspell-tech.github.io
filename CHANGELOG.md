@@ -205,6 +205,26 @@
 
 ---
 
+## 2026-11-08 · Claude
+
+### Added
+- `src/content/blog/fake-bot-traffic-wont-rank-your-website-on-google.md`: First-person post debunking a viral short video that tells business owners to fake traffic with a Python script, a custom browser and rotating IPs to rank on Google. Covers why direct visits aren't a ranking signal, how Google's click data (Navboost) only comes from its own results pages, Google's "machine-generated traffic" spam policy and manual actions, how bot traffic pollutes GA4 and ad audiences, the residential-proxy risk, and what actually helps ranking (with links to our PageSpeed, technical SEO, Judge.me and Clarity posts). Includes tooltips and a glossary.
+
+### Why
+- Atul came across the video and wanted a plain-English answer for business owners who see these "SEO hacks". Facts were checked against Google's spam policies page and public reporting on the 2023 US v. Google trial.
+
+---
+
+## 2026-11-15 · Claude
+
+### Added
+- `src/content/blog/ruview-wifi-sensing-esp32-is-it-worth-trying.md`: First-person post on RuView (open-source WiFi sensing with ESP32-S3). Covers what it claims, whether an existing home router works (source of signal yes, sensor no), what Hacker News/GitHub/Home Assistant communities report (including the accusations against the earlier `wifi-densepose` version, flagged as unverified), the project's own README caveats, and a mmWave alternative. Written as research notes: Atul hasn't bought or run the hardware yet, and the post says so. Includes tooltips and a glossary.
+
+### Why
+- Atul looked into RuView and asked for a blog post about it. To be updated with real results once he tries it.
+
+---
+
 ## 2026-11-23 · Claude
 
 ### Changed (UI, pushed to staging as aa1cb72)
