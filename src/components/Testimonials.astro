@@ -57,16 +57,16 @@ const columns = [
 ];
 ---
 
-<section id="testimonials" class="tm">
+<section id="testimonials" class="tm is-collapsed">
   <div class="tm-inner">
     <p class="tm-eyebrow"><span class="tm-rule" aria-hidden="true"></span>Client words</p>
     <h2 class="tm-title">Don't take our word for it.</h2>
 
-    <div class="tm-cols">
+    <div class="tm-cols" id="tm-cols">
       {columns.map((col) => (
         <div class="tm-col">
           {col.map((t) => (
-            <figure class="tm-card" style={`--o:${t.o}`}>
+            <figure class:list={['tm-card', { 'tm-extra': t.o > 2, 'tm-tight': t.o <= 2 }]} style={`--o:${t.o}`} tabindex={t.o === 3 ? -1 : undefined}>
               <span class="tm-mark tm-open" aria-hidden="true"></span>
               <blockquote class="tm-quote">{t.quote}</blockquote>
               <span class="tm-mark tm-close" aria-hidden="true"></span>
@@ -82,8 +82,22 @@ const columns = [
         </div>
       ))}
     </div>
+    <!-- Phones/tablets (Figma mobile 135:522): the first two quotes, then "Load More" -->
+    <button type="button" class="tm-more" aria-controls="tm-cols" aria-expanded="false">Load More</button>
   </div>
 </section>
+<noscript><style>.tm.is-collapsed .tm-extra { display: flex !important; } .tm-more { display: none !important; }</style></noscript>
+
+<script>
+  const section = document.querySelector<HTMLElement>('.tm');
+  const more = section?.querySelector<HTMLButtonElement>('.tm-more');
+  more?.addEventListener('click', () => {
+    section!.classList.remove('is-collapsed');
+    more.setAttribute('aria-expanded', 'true');
+    more.hidden = true;
+    section!.querySelector<HTMLElement>('.tm-extra[tabindex]')?.focus({ preventScroll: true });
+  });
+</script>
 
 <style>
   .tm { --pad: clamp(24px, 6.25vw, 90px); background: var(--white); }
@@ -111,12 +125,12 @@ const columns = [
     position: relative;
     display: flex; flex-direction: column;
     margin: 0;
-    padding: 110px 23px 23px; /* the quote text starts 111px below the card top in the Figma */
+    padding: 111px 23px 23px; /* + 1px border: the quote starts 112px below the card top (Figma) */
     background: var(--bg-soft);
     border: 1px solid rgba(20,20,18,0.05);
     border-radius: 12px;
   }
-  .tm-quote { font-size: 16px; line-height: 1.6; font-weight: 400; color: var(--text); }
+  .tm-quote { font-size: 16px; line-height: 26px; font-weight: 400; color: var(--text); } /* Figma: 26px lines */
 
   /* The two big grey quote marks are Wix Madefor Display ExtraBold glyphs (already loaded for the
      footer), clipped to their ink box. Manrope / Plus Jakarta draw blocky marks, not the round ones. */
@@ -131,14 +145,32 @@ const columns = [
   }
   .tm-open { position: absolute; top: 34px; left: 24px; }
   .tm-open::before { content: '\201C'; left: -6px; }
-  .tm-close { align-self: flex-end; margin: 36px 0 33px; }
+  .tm-close { align-self: flex-end; margin: 35px 0 33px; } /* quote to author: 112px */
+  /* In the Figma (desktop and mobile) the first two quotes, Saswat and Eden, sit 8px tighter:
+     104px from the card top and 104px to the author */
+  .tm-card.tm-tight { padding-top: 103px; }
+  .tm-tight .tm-close { margin: 32px 0 28px; }
+  .tm-card:focus { outline: none; }
+
+  .tm-more {
+    display: flex; align-items: center; justify-content: center;
+    width: 120px; height: 40px; margin: 40px auto 0; padding: 0;
+    border: 0; border-radius: 100px; background: var(--text); color: var(--white);
+    font: inherit; font-size: 12px; font-weight: 500; line-height: normal; white-space: nowrap;
+    cursor: pointer; transition: background .25s var(--ease), transform .2s var(--ease);
+  }
+  .tm-more:hover { background: #2A2A28; transform: translateY(-1px); }
+  .tm-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .tm-more[hidden] { display: none; }
+  @media (max-width: 999px) { .tm.is-collapsed .tm-extra { display: none; } }
   .tm-close::before { content: '\201D'; right: -5px; }
 
   .tm-author { display: flex; align-items: center; gap: 12px; margin-top: auto; }
   .tm-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; display: block; background: var(--bg-card); }
   .tm-who { display: flex; flex-direction: column; min-width: 0; }
-  .tm-name { font-family: var(--font-display); font-size: 16px; font-weight: 500; line-height: 20px; color: var(--text); }
-  .tm-role { margin-top: 4px; font-size: 12px; font-weight: 400; line-height: 16px; color: var(--text-light); }
+  /* Figma: 18px name, role 3px below in 18.5px lines (one line 40px with the avatar, two 58px) */
+  .tm-name { font-family: var(--font-display); font-size: 16px; font-weight: 500; line-height: 18px; color: var(--text); }
+  .tm-role { margin-top: 3px; font-size: 12px; font-weight: 400; line-height: 18.5px; color: var(--text-light); }
 
   @media (min-width: 641px) {
     .tm-inner { padding: clamp(48px, 5.56vw, 80px) var(--pad); }
@@ -149,5 +181,6 @@ const columns = [
     .tm-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; max-width: none; }
     .tm-col { display: flex; flex-direction: column; gap: 24px; }
     .tm-card { order: 0; }
+    .tm-more { display: none; }
   }
 </style>

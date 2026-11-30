@@ -34,6 +34,8 @@ export default defineConfig({
     rehypePlugins: [rehypeResponsiveTables, rehypeBlogContent]
   },
   integrations: [sitemap({
+    // Internal preview pages (noindex) stay out of the sitemap
+    filter: (page) => !page.includes('/hero-3d-test'),
     serialize(item) {
       const path = new URL(item.url).pathname.replace(/\/$/, '');
       const post = path.match(/^\/blog\/([^/]+)$/);

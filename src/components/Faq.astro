@@ -67,7 +67,7 @@ const faqs = items ?? defaultFaqs;
   }
   .fq-item summary::-webkit-details-marker { display: none; }
   .fq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 12px; }
-  .fq-item[open] summary { padding-bottom: 6px; }
+  .fq-item[open] summary { padding-bottom: 8px; } /* answer 8px under the question (Figma) */
 
   .fq-q {
     font-family: var(--font-display);
@@ -78,7 +78,7 @@ const faqs = items ?? defaultFaqs;
   .fq-item[open] .fq-chevron { transform: rotate(180deg); }
 
   .fq-a {
-    padding: 2px 23px 16px;
+    padding: 0 23px 15px; /* + 1px border: 16px under the answer (Figma 82:752 and 135:697) */
     font-size: 14px; line-height: 19px; color: var(--text-light);
   }
   .fq-item[open] .fq-a { animation: fq-in .3s var(--ease); }
@@ -87,13 +87,7 @@ const faqs = items ?? defaultFaqs;
   @media (min-width: 641px) {
     .fq-inner { padding: clamp(48px, 5.56vw, 80px) var(--pad); }
     .fq-title { font-size: clamp(40px, 3.889vw, 56px); letter-spacing: -0.0207em; }
-    .fq-item summary { padding-inline: 22px; gap: 16px; }
-    .fq-a { padding-inline: 22px; }
-  }
-  @media (min-width: 1000px) {
-    .fq-item summary { padding-block: 15px; }
-    .fq-item[open] summary { padding-bottom: 6px; }
-    .fq-a { padding-top: 0; padding-bottom: 20px; }
+    .fq-item summary { gap: 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .fq-item[open] .fq-a { animation: none; }

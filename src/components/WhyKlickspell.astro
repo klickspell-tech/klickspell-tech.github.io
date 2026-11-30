@@ -70,9 +70,10 @@ const items = [
     border-bottom: 1px solid rgba(255,255,255,0.1);
   }
   .wy-item:last-child { padding-bottom: 0; border-bottom: 0; }
-  .wy-num { margin-top: 5px; font-size: 11px; line-height: 16px; letter-spacing: .5px; color: var(--accent-on-dark); }
-  .wy-name { font-family: var(--font-display); font-size: 20px; font-weight: 500; line-height: 24px; letter-spacing: 0; color: var(--white); }
-  .wy-desc { margin-top: 12px; font-size: 16px; line-height: 1.4; color: rgba(255,255,255,0.7); }
+  /* Figma (1:109): number 3px below the title's top, 25px titles, 22px description lines */
+  .wy-num { margin-top: 3px; font-size: 11px; line-height: 16px; letter-spacing: .5px; color: var(--accent-on-dark); }
+  .wy-name { font-family: var(--font-display); font-size: 20px; font-weight: 500; line-height: 25px; letter-spacing: 0; color: var(--white); }
+  .wy-desc { margin-top: 12px; font-size: 16px; line-height: 22px; color: rgba(255,255,255,0.7); }
 
   @media (min-width: 641px) {
     .wy-inner { padding: clamp(48px, 5.56vw, 80px) var(--pad); }
@@ -83,7 +84,7 @@ const items = [
   /* Desktop: copy left (585px), numbered list right (560px), as in the Figma */
   @media (min-width: 1000px) {
     .wy-inner { grid-template-columns: minmax(0, 585px) minmax(0, 560px); justify-content: space-between; column-gap: 48px; align-items: start; }
-    .wy-list { margin-top: 3px; }
+    .wy-list { margin-top: 1px; } /* first title 24px below the eyebrow's top */
   }
   @media (prefers-reduced-motion: reduce) { .wy-btn, .wy-btn:hover { transition: none; transform: none; } }
 </style>

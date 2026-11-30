@@ -83,7 +83,7 @@ import { SHOW_ABOUT } from '../lib/site-flags';
     position: relative;
     max-width: 1440px;
     margin: 0 auto;
-    padding: 40px 20px 26px;
+    padding: 40px 20px; /* Figma mobile: 40px under the legal line */
   }
   .ft a { text-decoration: none; }
   .ft a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
@@ -144,7 +144,7 @@ import { SHOW_ABOUT } from '../lib/site-flags';
   /* Bottom bar */
   .ft-bottom { margin-top: 23px; display: flex; flex-direction: column; gap: 24px; }
   .ft-copy { font-size: 12px; line-height: normal; color: var(--text); }
-  .ft-legal { display: none; } /* phones: only the copyright line, as in the mobile design */
+  /* phones: copyright, then the legal line 24px below it (Figma mobile 135:902) */
 
   /* Tablet: columns sit side by side under the brand block */
   @media (min-width: 641px) {
@@ -153,14 +153,13 @@ import { SHOW_ABOUT } from '../lib/site-flags';
     .ft-mark { --wm: min(18.567vw, 267.357px); margin: 32px 0 0 0; }
     .ft-bottom { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 24px; margin-top: 16px; }
     .ft-copy { font-size: 16px; }
-    .ft-legal { display: block; }
     .ft-social { margin-top: 0; }
     .ft-bottom > .ft-copy { white-space: nowrap; flex-shrink: 0; }
   }
 
   /* Desktop: Figma 1440px frame, everything anchored from the top */
   @media (min-width: 1200px) {
-    .ft-wrap { padding: 80px var(--pad) 0; min-height: calc(var(--wm) * 2.551 + 24px); }
+    .ft-wrap { padding: 80px var(--pad) 0; min-height: calc(var(--wm) * 2.551); } /* 682px at 1440, as in the Figma */
     .ft-top { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 48px; }
     .ft-brand { flex: 0 1 413px; }
     .ft-cols { flex: 0 0 auto; }

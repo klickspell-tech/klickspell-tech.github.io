@@ -1,0 +1,18 @@
+---
+// Preview of the interactive 3D hero (desktop: move the mouse, then click and drag the artwork).
+// Not indexed and not in the sitemap. Delete once the 3D hero is approved and on the home page.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<BaseLayout
+  title="3D hero preview | Klickspell"
+  description="Internal preview of the interactive 3D hero artwork."
+  robots="noindex, nofollow"
+>
+  <Nav isHome={true} orbitLogo />
+  <main id="main-content">
+    <Hero scene3d />
+  </main>
+</BaseLayout>

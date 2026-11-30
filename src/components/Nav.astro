@@ -4,9 +4,24 @@ import { SHOW_ABOUT } from '../lib/site-flags';
 
 interface Props {
   isHome?: boolean;
+  /** Logo with the two balls travelling round the orbit ring (preview, /hero-3d-test only). */
+  orbitLogo?: boolean;
 }
 
-const { isHome = false } = Astro.props;
+const { isHome = false, orbitLogo = false } = Astro.props;
+// Orbit ring of the logo mark, fitted from klickspell-logo.webp (564 x 128 px): an ellipse centred
+// at (97.58, 72.84), radii 24.96 x 63.74, turned 70.35deg. The path starts at the glass ball's
+// spot and runs clockwise; the blue ball sits 0.536 of the way round.
+const ORBIT = 'M144.10 42.22A24.96 63.74 70.35 1 1 51.06 103.45A24.96 63.74 70.35 1 1 144.10 42.22Z';
+const ORBIT_S = 6; // seconds per lap
+// The first half of the lap is the ring's lower (near) arc, the second half its upper (far) arc:
+// the balls grow a little on the near arc and shrink on the far one, so the lap reads as 3D.
+// Base radii are set so that at their start spots they match the balls in the original logo.
+const BALLS = [
+  { fill: 'nl-ball-glass', r: 9, begin: '0s' },
+  { fill: 'nl-ball-blue', r: 8.7, begin: `-${(ORBIT_S * 0.536).toFixed(3)}s` },
+];
+const EASE = Array(4).fill('0.45 0 0.55 1').join(';');
 const prefix = isHome ? "" : "/";
 const pathname = Astro.url.pathname;
 const isServicesActive = pathname.startsWith('/services') || pathname.startsWith('/speed') || pathname.startsWith('/checkout-quiz');
@@ -17,7 +32,41 @@ const current = (href: string) => (here === href ? { 'aria-current': 'page' as c
 ---
 
 <nav id="nav">
-  <a href="/" class="nav-logo" aria-label="Klickspell home"><img src="/assets/klickspell-logo.webp" alt="Klickspell" width="564" height="128" /></a>
+  {orbitLogo ? (
+    <a href="/" class="nav-logo nav-logo-orbit" aria-label="Klickspell home">
+      {/* The logo is a copy with its own two balls removed; the balls go round the ring on top
+          of it, so they stay visible over the triangles for the whole lap. A white edge and a
+          soft shadow keep them clear of the blue triangle. */}
+      <img src="/assets/klickspell-logo-orbit.webp" alt="Klickspell" width="564" height="128" />
+      <svg class="nl-orbit" viewBox="0 0 564 128" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="nl-ball-shadow" x="-80%" y="-80%" width="260%" height="260%">
+            <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#14286e" flood-opacity="0.35" />
+          </filter>
+          <radialGradient id="nl-ball-glass" cx="32%" cy="38%" r="78%">
+            <stop offset="0" stop-color="#ffffff" />
+            <stop offset="0.42" stop-color="#e6ebfa" />
+            <stop offset="0.72" stop-color="#9fb4ff" />
+            <stop offset="1" stop-color="#3c66ff" />
+          </radialGradient>
+          <radialGradient id="nl-ball-blue" cx="34%" cy="32%" r="72%">
+            <stop offset="0" stop-color="#7a9bff" />
+            <stop offset="0.45" stop-color="#1f50ff" />
+            <stop offset="1" stop-color="#0a2ccc" />
+          </radialGradient>
+        </defs>
+        {BALLS.map((b) => (
+          <circle r={b.r} fill={`url(#${b.fill})`} stroke="#fff" stroke-width="1.8" stroke-opacity="0.85" filter="url(#nl-ball-shadow)">
+            <animateMotion dur={`${ORBIT_S}s`} begin={b.begin} repeatCount="indefinite" path={ORBIT} />
+            <animateTransform attributeName="transform" type="scale" dur={`${ORBIT_S}s`} begin={b.begin} repeatCount="indefinite"
+              values="0.92;1.1;0.92;0.76;0.92" keyTimes="0;0.25;0.5;0.75;1" calcMode="spline" keySplines={EASE} />
+          </circle>
+        ))}
+      </svg>
+    </a>
+  ) : (
+    <a href="/" class="nav-logo" aria-label="Klickspell home"><img src="/assets/klickspell-logo.webp" alt="Klickspell" width="564" height="128" /></a>
+  )}
   <div class="nav-links">
     <!-- PILL TRACK (Tabs with moving active indicator) -->
     <div class="nav-pill-track" id="navPillTrack">
@@ -383,5 +432,21 @@ const current = (href: string) => (here === href ? { 'aria-current': 'page' as c
   }
 })();
 </script>
+
+{orbitLogo && (
+  <script is:inline>
+    // Reduced motion: hold the balls where the logo has them (time 0 = their original spots)
+    (function () {
+      var svg = document.querySelector('.nl-orbit');
+      if (svg && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { svg.pauseAnimations(); svg.setCurrentTime(0); }
+    })();
+  </script>
+)}
+
+<style>
+  /* Orbit logo (orbitLogo): the balls' SVG sits exactly over the logo image (same 564 x 128 box) */
+  .nav-logo-orbit img { position: relative; z-index: 1; }
+  .nl-orbit { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; overflow: visible; pointer-events: none; }
+</style>
 
 

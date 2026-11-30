@@ -38,7 +38,7 @@ const projects: Project[] = [
 const pad2 = (n: number) => String(n).padStart(2, '0');
 const count = (c: Project['cat']) => projects.filter((p) => p.cat === c).length;
 const filters = [
-  { key: 'all', label: `All ${projects.length}` },
+  { key: 'all', label: `ALL ${projects.length}` },
   { key: 'shopify', label: `Shopify (${pad2(count('shopify'))})` },
   { key: 'webflow', label: `Webflow (${pad2(count('webflow'))})` },
   { key: 'headless', label: `Headless & Custom (${pad2(count('headless'))})` },
@@ -141,7 +141,7 @@ const ext = (p: Project) => (p.external ? { target: '_blank', rel: 'noopener' } 
 </script>
 
 <style>
-  .sw { --pad: clamp(24px, 6.25vw, 90px); --cw: clamp(280px, 31.944vw, 460px); --gap: 24px; --edge: 20px; background: var(--white); padding: 40px 0; }
+  .sw { --pad: clamp(24px, 6.25vw, 90px); --cw: clamp(278px, 31.944vw, 460px); --gap: 24px; --edge: 20px; background: var(--white); padding: 40px 0; }
   .sw-head { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
 
   .sw-eyebrow {
@@ -154,7 +154,7 @@ const ext = (p: Project) => (p.external ? { target: '_blank', rel: 'noopener' } 
     font-family: var(--font-display);
     font-size: clamp(30px, 9.524vw, 40px); font-weight: 500; line-height: 1.2; letter-spacing: -1.16px; /* 40px on a 420px phone */
     color: var(--text);
-    margin: 16px 0 24px;
+    margin: 16px 0 40px; /* Figma mobile: pills 40px under the heading (24px on desktop) */
   }
   .sw-title em { font-style: italic; font-weight: 500; color: var(--text-light); }
 
@@ -167,7 +167,7 @@ const ext = (p: Project) => (p.external ? { target: '_blank', rel: 'noopener' } 
   .sw-filters::-webkit-scrollbar { display: none; }
   .sw-pill {
     flex: 0 0 auto;
-    height: 40px; padding: 0 14px;
+    height: 40px; padding: 0 12px; /* + 1px border: label 13px in, as in the Figma */
     border: 1px solid var(--line); border-radius: 100px;
     background: var(--white); color: var(--text);
     font-family: inherit; font-size: 12px; font-weight: 400; line-height: normal; white-space: nowrap;
@@ -181,7 +181,7 @@ const ext = (p: Project) => (p.external ? { target: '_blank', rel: 'noopener' } 
   /* Bands */
   .sw-rows { display: flex; flex-direction: column; gap: 40px; margin-top: 40px; }
   .sw-row {
-    padding: 25px 0;
+    padding: 23px 0; /* + 1px borders: cards 24px inside a 371px (desktop) / 276px (mobile) band */
     background: var(--bg-soft);
     border-block: 1px solid rgba(20,20,18,0.05);
     overflow-x: auto; scrollbar-width: none; /* the row stays still; swipe or trackpad-scroll it */
@@ -191,12 +191,13 @@ const ext = (p: Project) => (p.external ? { target: '_blank', rel: 'noopener' } 
   /* First card lines up with the heading; the last card ends the same distance from the edge */
   .sw-track { display: flex; width: max-content; padding: 0 max(0px, calc(var(--edge) - var(--gap))) 0 var(--edge); }
 
-  /* Card: 460 x 320 at 1440 (image 420 x 220) */
+  /* Card (Figma): 278 x 228 on the 420 phone frame (image 236 x 124, 21px in),
+     460 x 323 at 1440 (image 420 x 221, 20px in) */
   .sw-card {
     position: relative;
     flex: 0 0 var(--cw); width: var(--cw);
     margin-right: var(--gap);
-    padding: 19px 19px 15px; /* + 1px border: 420x220 image in a 460x320 card */
+    padding: 20px; /* + 1px border */
     background: var(--white);
     border: 1px solid rgba(20,20,18,0.08);
     border-radius: 12px;
@@ -205,7 +206,7 @@ const ext = (p: Project) => (p.external ? { target: '_blank', rel: 'noopener' } 
   .sw-card:hover { box-shadow: 0 20px 40px -16px rgba(20,20,18,0.22); transform: translateY(-2px); }
   .sw-media {
     position: relative; z-index: 1; display: block; width: 100%;
-    aspect-ratio: 420 / 220; overflow: hidden;
+    aspect-ratio: 420 / 221; overflow: hidden;
     padding: 0; border: 0; border-radius: 8px; background: var(--bg-card);
     cursor: pointer;
   }
@@ -238,13 +239,14 @@ const ext = (p: Project) => (p.external ? { target: '_blank', rel: 'noopener' } 
   a.sw-name::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
   a.sw-name:focus-visible { outline: none; }
   a.sw-name:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .sw-niche { margin-top: 4px; font-size: 12px; line-height: 18px; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sw-niche { margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sw-niche strong { color: var(--accent); font-weight: 700; }
 
   @media (min-width: 641px) {
     .sw { --edge: var(--pad); padding: clamp(48px, 5.56vw, 80px) 0; }
     .sw-head { padding: 0 var(--pad); }
-    .sw-title { font-size: clamp(40px, 3.889vw, 56px); letter-spacing: -0.0207em; }
+    .sw-title { font-size: clamp(40px, 3.889vw, 56px); letter-spacing: -0.0207em; margin-bottom: 24px; }
+    .sw-card { padding: 19px; }
     .sw-filters { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
   }
   @media (prefers-reduced-motion: reduce) {

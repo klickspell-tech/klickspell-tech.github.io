@@ -96,7 +96,7 @@ const cards = [
   }
   .rs-card-title {
     font-family: 'Manrope', sans-serif;
-    font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: 0;
+    font-size: 16px; font-weight: 500; line-height: 22px; letter-spacing: 0; /* two lines = 44px, as in the Figma */
     margin: 32px 0 40px;
     transition: color .3s var(--ease);
   }
@@ -104,6 +104,8 @@ const cards = [
     display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
     border-radius: 12px; margin-top: auto;
   }
+  /* Figma mobile (135:587): 332 x 200 thumbnails; desktop 356 x 200 is the 16:9 above */
+  @media (max-width: 999px) { .rs-thumb { aspect-ratio: 332 / 200; } }
 
   /* Hover / focus: the card turns accent blue (the blue middle card in the Figma) */
   .rs-card:hover, .rs-card:focus-visible {

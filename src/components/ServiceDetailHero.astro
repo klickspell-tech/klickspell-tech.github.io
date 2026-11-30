@@ -16,18 +16,30 @@ interface Props {
   /** desktop artwork placement: centred on the copy (default) or top-aligned with the title,
    *  at its natural width (lgW), as in the Speed page Figma */
   artAlign?: 'center' | 'top';
+  /** with artAlign 'top': [offset from the title's top, inset from the content edge] in px (default 6 / 16) */
+  artPos?: [number, number];
+  /** wide desktop: keep each stat note on one line, columns sized by their text */
+  notesOneLine?: boolean;
+  /** desktop: raise the copy and artwork by this many px while the stats strip stays put
+   *  (the Headless Figma has the title 48px under the breadcrumb, the other pages 61px) */
+  lift?: number;
+  /** tablet/desktop side padding of the primary button in px (default 48) */
+  primaryPad?: number;
   /** phones: space above and below the artwork in px (the mobile designs differ per page; default 56 / 56) */
   artGapSm?: [number, number];
 }
-const { crumb, title, sub, primary, secondary, art, stats, copyMax, artAlign = 'center', artGapSm } = Astro.props;
+const { crumb, title, sub, primary, secondary, art, stats, copyMax, artAlign = 'center', artPos, notesOneLine, lift, primaryPad, artGapSm } = Astro.props;
 const vars = [
   copyMax ? `--copy-max: ${copyMax}px` : '',
   art ? `--art-w: ${art.lgW}px` : '',
+  artPos ? `--art-top: ${artPos[0]}px; --art-right: ${artPos[1]}px` : '',
+  lift ? `--lift: ${lift}px` : '',
+  primaryPad ? `--btn-pad: ${primaryPad}px` : '',
   artGapSm ? `--art-mt: ${artGapSm[0]}px; --art-mb: ${artGapSm[1]}px` : '',
 ].filter(Boolean).join('; ') || undefined;
 ---
 
-<header class:list={['sd', { 'art-top': artAlign === 'top' }]} style={vars}>
+<header class:list={['sd', { 'art-top': artAlign === 'top', 'notes-line': notesOneLine }]} style={vars}>
   <div class="sd-inner">
     <div class="sd-crumb" role="navigation" aria-label="Breadcrumb">
       <a href="/services">Service</a>
@@ -103,6 +115,8 @@ const vars = [
   .sd-btn-outline { color: var(--accent); border: 1px solid var(--accent); }
   .sd-btn-outline:hover { background: var(--accent-light); transform: translateY(-1px); }
   .sd-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  /* very small phones: long button labels still fit inside the pill */
+  @media (max-width: 359px) { .sd-btn { padding-inline: 8px; font-size: 14px; } }
 
   /* Phones/tablets: artwork under the buttons */
   .sd-art { display: block; margin-top: var(--art-mt, 56px); }
@@ -133,7 +147,7 @@ const vars = [
     .sd-title { font-size: clamp(44px, 4.44vw, 64px); max-width: none; }
     .sd-sub { font-size: clamp(17px, 1.39vw, 20px); margin-bottom: 40px; }
     .sd-actions { flex-direction: row; align-items: center; gap: 13px; }
-    .sd-btn-primary { padding-inline: 48px; }
+    .sd-btn-primary { padding-inline: var(--btn-pad, 48px); }
     .sd-btn-outline { padding-inline: 17px; }
     .sd-art { margin-top: 56px; }
     .sd-art img { max-width: 420px; }
@@ -144,15 +158,24 @@ const vars = [
   /* Desktop: copy left, artwork right */
   @media (min-width: 1000px) {
     .sd-inner { padding-top: 130px; padding-bottom: 80px; }
-    .sd-top { margin-top: 61px; }
+    .sd-top { margin-top: calc(61px - var(--lift, 0px)); }
     .sd-copy { max-width: min(var(--copy-max, 640px), 50vw); }
     .sd-art { position: absolute; right: clamp(0px, 3.5vw, 50px); top: 50%; translate: 0 -50%; margin: 0; width: clamp(340px, 31.4vw, 452px); pointer-events: none; }
     .sd-art img { max-width: none; }
     /* Speed page: art top-aligned with the title, 16px in from the content edge, natural width */
-    .sd.art-top .sd-art { top: 6px; translate: none; right: 16px; width: min(var(--art-w, 588px), calc(100% - min(var(--copy-max, 640px), 50vw) - 24px)); }
-    .sd-strip { margin-top: 58px; }
+    .sd.art-top .sd-art { top: var(--art-top, 6px); translate: none; right: var(--art-right, 16px); width: min(var(--art-w, 588px), calc(100% - min(var(--copy-max, 640px), 50vw) - 24px)); }
+    .sd-strip { margin-top: calc(58px + var(--lift, 0px)); }
     /* columns sized by content with 64px between them, as in the Figma auto-layout */
     .sd-stats { grid-template-columns: minmax(0, 225px) minmax(0, 225px) minmax(0, 264px) minmax(0, 280px); justify-content: start; row-gap: 0; column-gap: clamp(24px, 4.44vw, 64px); }
+  }
+  @media (min-width: 1280px) {
+    .sd.notes-line .sd-stats { grid-template-columns: repeat(4, minmax(225px, max-content)); }
+    .sd.notes-line .sd-stat-note { white-space: nowrap; }
+  }
+  /* full 1440 layout (Headless Figma): 225 / 225 / text width / 225 columns, 64px apart;
+     the first notes run a little past their 225px column, as in the design */
+  @media (min-width: 1440px) {
+    .sd.notes-line .sd-stats { grid-template-columns: 225px 225px max-content 225px; column-gap: 64px; }
   }
   @media (prefers-reduced-motion: reduce) { .sd-btn, .sd-btn:hover { transition: none; transform: none; } }
 </style>

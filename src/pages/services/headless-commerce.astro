@@ -2,6 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
+import ServiceDetailHero from '../../components/ServiceDetailHero.astro';
+import ServiceFeatures from '../../components/ServiceFeatures.astro';
+import ServiceCaseStudy from '../../components/ServiceCaseStudy.astro';
+import ServiceStats from '../../components/ServiceStats.astro';
+import ServiceIntegrity from '../../components/ServiceIntegrity.astro';
+import ServiceCtaBand from '../../components/ServiceCtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { faqPageSchema } from '../../lib/faqs';
 
 const canonical = "https://klickspell.com/services/headless-commerce";
 
@@ -32,44 +40,36 @@ const serviceSchema = {
   }
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "When should a brand choose headless commerce over standard Shopify?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Headless commerce is ideal when your business model requires custom pricing rules, unique booking/appointment workflows (e.g. Cal.com integration), B2B client portals, multi-region database routing, or when you want zero transaction fees and full control over your backend using open-source engines like Medusa.js."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Why Medusa.js instead of Shopify Plus?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Shopify Plus costs $2,000+/month in platform fees and restricts backend customizations. Medusa.js is a modern, open-source Node.js commerce engine that offers complete flexibility, self-hosting on cloud infrastructure (AWS/DigitalOcean/Hetzner), and zero recurring GMV transaction cuts."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do you handle checkout, payments, and shipping?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We integrate enterprise-grade payment providers (Stripe, Razorpay, PayPal) and automated shipping/tax calculation providers (ShipStation, TaxJar) directly into your custom React or Next.js storefront with end-to-end PCI compliance."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can non-technical team members still manage products and orders?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Medusa.js provides a clean, intuitive admin dashboard for managing inventory, orders, customer profiles, discount codes, and fulfillment. We also pair your headless frontend with CMS options like Sanity or Strapi if you require rich content marketing workflows."
-      }
-    }
-  ]
-};
+// The six questions in this page's Figma frame (524:223). They are the Speed page's questions
+// for now: the design below the hero hasn't been given headless copy yet.
+const faqs = [
+  {
+    "q": "Do you guarantee a 90+ Mobile PageSpeed score?",
+    "a": "Not blindly. Some apps, embeds and third-party scripts set a ceiling that no one can engineer past. What we do guarantee is the target we agree after auditing your store: it's written into the proposal, and if we miss it because of our code or recommendations, we keep optimizing at no extra cost. We also measure real-user Core Web Vitals, not just the lab score."
+  },
+  {
+    "q": "How does Klickspell differ from cheap '90+ speed' optimization gigs on Fiverr?",
+    "a": "Cheap speed services often use bot cloaking scripts that detect Google Lighthouse bots and hide all apps from testing tools while real human visitors still experience 5+ seconds of lag. Klickspell never uses bot tricks: we refactor Liquid directly, purge zombie app scripts, conditionally load assets, and measure success through real-user Chrome UX Report (CrUX) Core Web Vitals."
+  },
+  {
+    "q": "Will optimizing store speed break our marketing or tracking apps?",
+    "a": "No. We never delete essential tracking scripts like Meta Pixel, TikTok Pixel, Klaviyo, or Google Analytics. Instead, we schedule third-party scripts to run during idle time or after key user interactions, keeping analytics accurate while freeing up the main thread."
+  },
+  {
+    "q": "Do you work on our live production store?",
+    "a": "Never. All engineering, refactoring, and benchmarking is executed in an unpublished duplicate preview theme. Your live customers and checkout will experience zero downtime or disruption until you personally test and approve the speed improvements."
+  },
+  {
+    "q": "How long does a Shopify speed sprint take?",
+    "a": "A standard speed sprint takes 2 to 3 weeks from initial diagnostic audit to final production theme handover."
+  },
+  {
+    "q": "Why shouldn't I just use a Shopify speed optimization app?",
+    "a": "Speed optimizer apps typically inject heavy JavaScript that hides DOM elements or preloads resources indiscriminately. They often \"trick\" desktop synthetic tests while worsening real-world mobile CPU load and charging you a monthly subscription. We fix the underlying source code cleanly with zero recurring app fees."
+  }
+];
+
+const faqSchema = faqPageSchema(faqs);
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -95,211 +95,110 @@ const schemas = [serviceSchema, faqSchema, breadcrumbSchema];
 
   <main id="main-content">
     <!-- HERO SECTION -->
-    <header class="service-page-hero">
-      <p class="cs-breadcrumb reveal"><a href="/">Home</a> / <a href="/services">Services</a> / Headless Commerce</p>
-      
-      <div class="service-badge reveal">
-        <span class="service-badge-dot"></span>
-        Medusa.js · Next.js · Custom Checkout &amp; APIs
-      </div>
+    <ServiceDetailHero
+      crumb="Headless Commerce"
+      copyMax={634}
+      artAlign="top"
+      artPos={[-12, 33]}
+      notesOneLine
+      lift={13}
+      primaryPad={16}
+      art={{
+        lg: '/assets/headless/commerce-orbit.webp', lgW: 553, lgH: 475,
+        sm: '/assets/headless/commerce-orbit-sm.webp', smW: 760, smH: 652,
+      }}
+      title="Beyond templates.<br />Built for complex commerce."
+      sub="When Shopify hits its limits, we build flexible headless commerce with Medusa.js and Next.js—without platform fees."
+      primary={{ label: 'Discuss Your Headless Architecture →' }}
+      secondary={{ label: 'See Pragya Vijh Case Study →', href: '/work/pragya-vijh' }}
+      stats={[
+        { label: 'Backend Engine', value: 'Medusa.js', note: 'Open-source modular Node.js architecture' },
+        { label: 'Platform Rent', value: '$0 / Month', note: 'Zero GMV tax or $2k/mo enterprise lock-in' },
+        { label: 'Frontend Speed', value: 'Fast LCP', note: "Aiming well inside Google's 2.5s \"good\" range, with edge caching" },
+        { label: 'Integrations', value: 'Custom API', note: 'Cal.com, ERPs, Stripe, and custom webhooks' },
+      ]}
+    />
 
-      <h1 class="service-hero-title reveal reveal-delay-1">
-        Beyond monolithic limits.<br>
-        <em>Custom commerce built for complex visions.</em>
-      </h1>
+    <!-- Below the hero: every section of the Figma frame (524:223), in its order. The design
+         still carries the Speed page's copy here (only the first eyebrow says "Headless"). -->
 
-      <p class="service-hero-sub reveal reveal-delay-2">
-        When standard Shopify themes hit a ceiling with complex workflows, appointment booking, or specialized database logic, we engineer headless commerce architectures that scale. Powered by open-source Medusa.js and Next.js with zero platform rent.
-      </p>
+    <!-- HEADLESS CAPABILITIES -->
+    <ServiceFeatures
+      eyebrow="Headless Capabilities"
+      title="What it takes to make"
+      titleEm="your store faster."
+      sub="We fix the code slowing your store down for faster browsing and smoother checkouts."
+      items={[
+        { tag: 'Asset & Font Tuning', title: 'Next-Gen Media & Local Fonts', text: 'We convert oversized raster assets to modern WebP formats, eliminate layout shifts with explicit aspect ratios, and replace external render-blocking Google Font chains with self-hosted, preloaded variable fonts.' },
+        { tag: 'Script Rescheduling', title: 'App Bloat & Pixel Decoupling', text: 'Klaviyo, Gorgias, reviews, and ad pixels freeze mobile CPUs. We implement intelligent script scheduling that delays non-critical tags until user engagement, keeping tracking 100% accurate while freeing the main thread.' },
+        { tag: 'Critical CSS & DOM', title: 'Eliminating Render-Blocking Chains', text: 'We extract and inline critical above-the-fold CSS styles, prune unused vendor styles, and streamline bloated DOM nesting so mobile browsers can paint your hero section much sooner.' },
+        { tag: 'Layout Shift Eradication', title: 'CLS Zeroing & Fluid Typography', text: "Unexpected jumps during page load destroy user trust and fail Google's Core Web Vitals. We reserve space for banners, popups, and dynamic app widgets so the layout remains rock-solid." },
+        { tag: 'Zero Downtime Testing', title: 'Staged QA & Device Testing', text: 'Every change is implemented in an isolated theme environment. We audit your checkout, cart drawers, currency converters, and subscription flows on physical iOS and Android devices before anything touches production.' },
+        { tag: 'Handover & Monitoring', title: 'Full Autonomy & Long-Term Maintenance', text: 'We provide a video walkthrough of every change and a checklist for your marketing team on how to upload future banners and install new apps without hurting your hard-earned 90+ score.' },
+      ]}
+    />
 
-      <div class="service-hero-actions reveal reveal-delay-2">
-        <a 
-          href="https://cal.com/atul-bhatt-klickspell/30min" 
-          data-cal-link="atul-bhatt-klickspell/30min" 
-          data-cal-namespace="30min" 
-          data-cal-config='{"layout":"month_view"}' 
-          class="btn-primary"
-          style="cursor:pointer"
-        >
-          Discuss Your Headless Architecture →
-        </a>
-        <a href="/work/pragya-vijh" class="btn-ghost">
-          See Pragya Vijh Case Study ↗
-        </a>
-      </div>
+    <!-- PROVEN AUTHORITY -->
+    <ServiceCaseStudy
+      boxed
+      eyebrow="Proven Authority"
+      titleHtml="We don't preach speed.<br /><em>We <i>engineer it daily.</i></em>"
+      textHtml="We recently audited and optimized Klickspell itself from the low 70s to a flawless <strong>98/100 on Mobile</strong> and <strong>99/100 on Desktop</strong> with 0ms Total Blocking Time and zero third-party dependencies.<br />The exact same principles applied to California skincare brand <strong>Jaxon Lane</strong> and modern DTC brands are deployed to supercharge your store."
+      caseHref="/work/jaxon-lane"
+      caseLabel="Read Full Case Study →"
+      liveHref="/blog/how-we-achieved-99-pagespeed-score-case-study"
+      liveLabel="Read Technical Playbook →"
+      liveExternal={false}
+      img={{ src: '/assets/projects/jaxon-lane.webp', alt: 'Jaxon Lane Shopify store optimized by Klickspell', width: 2994, height: 2046 }}
+    />
 
-      <!-- METRICS STRIP -->
-      <div class="service-metrics-bar reveal reveal-delay-3">
-        <div class="service-metric-item">
-          <p class="metric-label">Backend Engine</p>
-          <p class="metric-val">Medusa.js</p>
-          <p class="metric-note">Open-source modular Node.js architecture</p>
-        </div>
-        <div class="service-metric-item">
-          <p class="metric-label">Platform Rent</p>
-          <p class="metric-val">$0 / Month</p>
-          <p class="metric-note">Zero GMV tax or $2k/mo enterprise lock-in</p>
-        </div>
-        <div class="service-metric-item">
-          <p class="metric-label">Frontend Speed</p>
-          <p class="metric-val">Fast LCP</p>
-          <p class="metric-note">Aiming well inside Google's 2.5s "good" range, with edge caching</p>
-        </div>
-        <div class="service-metric-item">
-          <p class="metric-label">Integrations</p>
-          <p class="metric-val">Custom APIs</p>
-          <p class="metric-note">Cal.com, ERPs, Stripe, and custom webhooks</p>
-        </div>
-      </div>
-    </header>
+    <!-- WHY SPEED MATTERS (every figure links to its source) -->
+    <ServiceStats
+      eyebrow="Why speed matters"
+      title="The numbers behind"
+      titleEm="the decision."
+      stats={[
+        { value: '2.5×', text: 'higher e-commerce conversion rate for sites that load in 1 second than for sites that load in 5 seconds.', source: 'Portent, 2022 (100M+ page views)', href: 'https://www.portent.com/blog/analytics/research-site-speed-hurting-everyone.htm' },
+        { value: '+8.4%', text: 'retail conversions from a 0.1-second faster mobile site, across 37 brands.', source: 'Deloitte & Google, Milliseconds Make Millions', href: 'https://web.dev/case-studies/milliseconds-make-millions' },
+        { value: '+8%', text: 'sales for Vodafone after improving Largest Contentful Paint by 31% in an A/B test.', source: 'web.dev, Vodafone case study', href: 'https://web.dev/case-studies/vodafone' },
+      ]}
+      cta={{ label: 'Calculate Your App Bloat →', href: '/speed' }}
+    />
 
-    <!-- CONTENT BODY -->
-    <div class="service-body-wrap">
-      
-      <!-- DELIVERABLES SECTION -->
-      <section class="reveal">
-        <div class="service-section-header">
-          <p class="section-eyebrow">Headless Capabilities</p>
-          <h2>Engineered for businesses that need<br><em>more than a cookie-cutter cart.</em></h2>
-          <p>Decouple your customer experience from backend constraints to unlock speed, flexibility, and unique transactional flows.</p>
-        </div>
+    <!-- ENGINEERING INTEGRITY -->
+    <ServiceIntegrity
+      eyebrow="Engineering Integrity"
+      title="Real core web vitals vs."
+      titleEm="Cheap “90+ score” Cloaking scams"
+      sub="Many speed optimizers game performance scores instead of fixing real issues. Here's how to spot the difference."
+      bad={{
+        title: 'What Cheap "90+ Speed" Services Do',
+        points: [
+          { label: 'Bot Cloaking', text: 'Injects scripts that detect Google Lighthouse bots and disable Klaviyo, Meta Pixel, and apps exclusively during synthetic tests.' },
+          { label: 'Zero Real Speed', text: 'Real shoppers on 4G mobile devices still wait 5 to 8 seconds for pages to render.' },
+          { label: 'Broken Tracking', text: 'Often causes severe tracking drop-offs, misattributed revenue, and broken Meta/TikTok pixel events.' },
+          { label: 'CrUX Failure', text: "Fails Google's real-user field data (Chrome UX Report), failing search ranking boosts." },
+        ],
+      }}
+      good={{
+        title: 'The Klickspell Architectural Standard',
+        points: [
+          { label: 'Direct Code Refactoring', text: 'Purges orphaned "zombie" Liquid snippets and dead asset requests left by uninstalled apps.' },
+          { label: 'Conditional Scheduling', text: 'Loads review widgets and chat widgets only on pages and interaction moments when needed.' },
+          { label: '100% Tracking Integrity', text: 'All marketing pixels and analytics fire accurately without blocking critical initial paint.' },
+          { label: 'Passed Real-User CrUX', text: 'Delivers sub-second LCP and near-zero TBT for actual human customers on real mobile devices.' },
+        ],
+      }}
+    />
 
-        <div class="service-grid-3">
-          <div class="service-deliverable-card">
-            <p class="service-card-num">01 · CUSTOM BACKEND LOGIC</p>
-            <h3 class="service-card-title">Medusa.js Architecture</h3>
-            <p class="service-card-text">We build and deploy custom Medusa.js backends equipped with PostgreSQL, Redis caching, custom data models, automated fulfillment pipelines, and complete admin dashboard control.</p>
-          </div>
+    <!-- FAQ: shared design, this page's questions -->
+    <Faq items={faqs} />
 
-          <div class="service-deliverable-card">
-            <p class="service-card-num">02 · TAILORED CHECKOUT FLOWS</p>
-            <h3 class="service-card-title">Custom Booking &amp; Commerce</h3>
-            <p class="service-card-text">Connect physical appointments, calendar bookings (Cal.com), tiered subscriptions, or deposit payments directly into a unified, high-converting checkout experience.</p>
-          </div>
-
-          <div class="service-deliverable-card">
-            <p class="service-card-num">03 · LIGHTNING FRONTENDS</p>
-            <h3 class="service-card-title">Next.js &amp; Astro Storefronts</h3>
-            <p class="service-card-text">Deliver instant page transitions and passing Core Web Vitals with server-side rendering (SSR), edge caching, and dynamic static regeneration. No slow theme renders.</p>
-          </div>
-
-          <div class="service-deliverable-card">
-            <p class="service-card-num">04 · ERP &amp; WORKFLOW INTEGRATION</p>
-            <h3 class="service-card-title">Frappe, ERPNext &amp; Webhooks</h3>
-            <p class="service-card-text">Connect your orders, customer ledger, and inventory sync in real time to custom enterprise systems (ERPNext/Frappe) or external logistics providers.</p>
-          </div>
-
-          <div class="service-deliverable-card">
-            <p class="service-card-num">05 · PAYMENT &amp; MULTI-CURRENCY</p>
-            <h3 class="service-card-title">Global Stripe &amp; Gateway Setup</h3>
-            <p class="service-card-text">Full integration of Stripe Payment Intents, Apple Pay, Google Pay, and localized currencies with zero forced intermediary conversion fees.</p>
-          </div>
-
-          <div class="service-deliverable-card">
-            <p class="service-card-num">06 · COMPLETE HANDOVER</p>
-            <h3 class="service-card-title">Cloud Infrastructure &amp; DevOps</h3>
-            <p class="service-card-text">We deploy your stack to reliable cloud infrastructure (Docker, DigitalOcean, Hetzner, or AWS) with automated CI/CD pipelines, SSL, and complete operational runbooks.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROOF OF WORK CALLOUT -->
-      <section class="service-proof-box reveal">
-        <div class="service-proof-inner">
-          <div class="service-proof-text">
-            <p class="section-eyebrow">Real-World Case Study</p>
-            <h3>Pragya Vijh:<br><em>Medusa.js + Cal.com Platform.</em></h3>
-            <p>We engineered a custom headless booking and commerce platform for Pragya Vijh, integrating Medusa.js for product and session checkout, Cal.com for live schedule management, and tailored payment routing with zero monthly SaaS bloat.</p>
-            <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-              <a href="/work/pragya-vijh" class="btn-primary">View Pragya Vijh Case Study →</a>
-              <a href="/work/noukai-tokyo" class="btn-ghost">View Noukai Tokyo Case Study ↗</a>
-            </div>
-          </div>
-          <div class="service-proof-media">
-            <div class="browser-mockup-bar">
-              <span class="browser-dot"></span>
-              <span class="browser-dot"></span>
-              <span class="browser-dot"></span>
-              <span class="browser-url">pragyavijh.com — Medusa.js + Cal.com Platform</span>
-            </div>
-            <img src="/assets/projects/pragya-vijh.webp" alt="Pragya Vijh Headless Medusa.js platform built by Klickspell" width="2560" height="1600" loading="lazy" decoding="async">
-          </div>
-        </div>
-      </section>
-
-      <!-- FAQ SECTION -->
-      <section class="reveal">
-        <div class="service-section-header">
-          <p class="section-eyebrow">Frequently Asked Questions</p>
-          <h2>Headless engineering decoded.</h2>
-          <p>Answers to help you decide if headless architecture is the right technical investment.</p>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>
-              <span class="faq-question">When should a brand choose headless commerce over standard Shopify?</span>
-              <span class="faq-icon">+</span>
-            </summary>
-            <div class="faq-answer">
-              Headless commerce is ideal when your business model requires custom pricing rules, unique booking/appointment workflows (e.g. Cal.com integration), B2B client portals, multi-region database routing, or when you want zero transaction fees and full control over your backend using open-source engines like Medusa.js.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <span class="faq-question">Why Medusa.js instead of Shopify Plus?</span>
-              <span class="faq-icon">+</span>
-            </summary>
-            <div class="faq-answer">
-              Shopify Plus costs $2,000+/month in platform fees and restricts backend customizations. Medusa.js is a modern, open-source Node.js commerce engine that offers complete flexibility, self-hosting on cloud infrastructure (AWS/DigitalOcean/Hetzner), and zero recurring GMV transaction cuts.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <span class="faq-question">How do you handle checkout, payments, and shipping?</span>
-              <span class="faq-icon">+</span>
-            </summary>
-            <div class="faq-answer">
-              We integrate enterprise-grade payment providers (Stripe, Razorpay, PayPal) and automated shipping/tax calculation providers (ShipStation, TaxJar) directly into your custom React or Next.js storefront with end-to-end PCI compliance.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              <span class="faq-question">Can non-technical team members still manage products and orders?</span>
-              <span class="faq-icon">+</span>
-            </summary>
-            <div class="faq-answer">
-              Yes. Medusa.js provides a clean, intuitive admin dashboard for managing inventory, orders, customer profiles, discount codes, and fulfillment. We also pair your headless frontend with CMS options like Sanity or Strapi if you require rich content marketing workflows.
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <!-- CONVERSION CTA BOX -->
-      <section class="service-box-cta reveal">
-        <h2>Have a custom commerce vision?<br><em>Let's architect the solution.</em></h2>
-        <p>Book a technical scoping call directly with lead engineer Atul Bhatt. We will evaluate your transactional model, API requirements, and infrastructure costs.</p>
-        <div class="service-box-cta-actions">
-          <a 
-            href="https://cal.com/atul-bhatt-klickspell/30min" 
-            data-cal-link="atul-bhatt-klickspell/30min" 
-            data-cal-namespace="30min" 
-            data-cal-config='{"layout":"month_view"}' 
-            class="btn-primary"
-            style="background:#3A5BE0; color:#fff;"
-          >
-            Schedule Architecture Call →
-          </a>
-          <a href="https://wa.me/919259598769" target="_blank" rel="noopener" class="btn-ghost" style="color:#fff; border-color:rgba(255,255,255,0.25);">
-            💬 Quick Chat on WhatsApp
-          </a>
-        </div>
-      </section>
-
-    </div>
+    <!-- CLOSING CTA -->
+    <ServiceCtaBand
+      title="Ready for a store that loads instantly? Let's audit your speed."
+      sub="Book a free 30-minute diagnostic call with lead engineer Atul Bhatt. We will inspect your live store, identify your biggest bottlenecks, and give you an exact speed roadmap."
+    />
   </main>
 
   <Footer />

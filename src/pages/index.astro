@@ -10,6 +10,7 @@ import Testimonials from '../components/Testimonials.astro';
 import Capabilities from '../components/Capabilities.astro';
 import WhyKlickspell from '../components/WhyKlickspell.astro';
 import SelectedWork from '../components/SelectedWork.astro';
+import HowWeWork from '../components/HowWeWork.astro';
 import { SHOW_ABOUT } from '../lib/site-flags';
 import { defaultFaqs, faqPageSchema } from '../lib/faqs';
 
@@ -149,7 +150,7 @@ const schema = [
   <Nav isHome={true} />
 
   <main id="main-content">
-  <Hero />
+  <Hero scene3d />
 
   <Capabilities />
 
@@ -157,20 +158,9 @@ const schema = [
 
   <SelectedWork />
 
-  <Testimonials />
+  <HowWeWork />
 
-  <!-- PROCESS -->
-  <div class="process-section">
-    <div class="process-inner">
-      <div class="reveal"><p class="section-eyebrow">How We Work</p><h2 class="section-title">Simple process.<br><em>No surprises.</em></h2></div>
-      <div class="process-grid reveal reveal-delay-1">
-        <div class="process-step"><div class="process-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg></div><p class="process-num">01 —</p><p class="process-title">Discovery call</p><p class="process-desc">30 minutes. We understand your vision, your tech requirements, and your timeline. We provide honest feedback on scope and feasibility.</p></div>
-        <div class="process-step"><div class="process-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></div><p class="process-num">02 —</p><p class="process-title">Scope &amp; proposal</p><p class="process-desc">A clear proposal with fixed pricing, milestone timelines, and deliverable specs. No surprises mid-build.</p></div>
-        <div class="process-step"><div class="process-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg></div><p class="process-num">03 —</p><p class="process-title">Build &amp; review</p><p class="process-desc">We build in agile stages with regular demo check-ins. You see progress, test live previews, and refine until it's pixel-perfect.</p></div>
-        <div class="process-step"><div class="process-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg></div><p class="process-num">04</p><p class="process-title">Handover &amp; autonomy</p><p class="process-desc">Full documentation and a hands-on walkthrough. Your team leaves fully equipped to manage and scale independently.</p></div>
-      </div>
-    </div>
-  </div>
+  <Testimonials />
 
   <!-- ABOUT: hidden for now. Set SHOW_ABOUT = true in src/lib/site-flags.ts to bring it back (its nav/footer links come back with it). -->
   {SHOW_ABOUT && (

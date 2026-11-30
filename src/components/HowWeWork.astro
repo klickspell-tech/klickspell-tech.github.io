@@ -1,0 +1,96 @@
+---
+// Figma: klickspell › "Work" / How we work (desktop 66:257, mobile 135:391). Geometry from the
+// frames' layer metadata (exact); colours and type sizes from a saved render of the desktop frame.
+// Desktop: title + dark "Get Started" pill on the left (417px), four soft cards on the right (763px).
+// Phones: stacked, cards 20px inside. The icon sits 20px below the top of the text in both.
+const steps = [
+  { name: 'Discovery call', desc: '30 minutes. We understand your vision, your tech requirements, and your timeline. We provide honest feedback on scope and feasibility.', icon: 'phone' },
+  { name: 'Scope & proposal', desc: 'A clear proposal with fixed pricing, milestone timelines, and deliverable specs. No surprises mid-build.', icon: 'code' },
+  { name: 'Build & review', desc: "We build in agile stages with regular demo check-ins. You see progress, test live previews, and refine until it's pixel-perfect.", icon: 'check' },
+  { name: 'Handover & autonomy', desc: 'Full documentation and a hands-on walkthrough. Your team leaves fully equipped to manage and scale independently.', icon: 'file' },
+];
+const icons: Record<string, string> = {
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  code: '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
+  check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
+};
+---
+
+<section id="process" class="hw">
+  <div class="hw-inner">
+    <div class="hw-left">
+      <p class="hw-eyebrow"><span class="hw-rule" aria-hidden="true"></span>How we work</p>
+      <h2 class="hw-title">Simple process.<br /><em>No surprises.</em></h2>
+      <a href="https://cal.com/atul-bhatt-klickspell/30min" data-cal-link="atul-bhatt-klickspell/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view"}' class="hw-btn">Get Started</a>
+    </div>
+
+    <ol class="hw-list">
+      {steps.map((s) => (
+        <li class="hw-step">
+          <span class="hw-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.icon]} />
+          </span>
+          <div>
+            <h3 class="hw-name">{s.name}</h3>
+            <p class="hw-desc">{s.desc}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .hw { --pad: clamp(24px, 6.25vw, 90px); background: var(--white); }
+  .hw-inner { max-width: 1440px; margin: 0 auto; padding: 40px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+
+  .hw-eyebrow {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; line-height: 16px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .hw-rule { display: block; width: 24px; height: 1px; background: var(--accent); }
+  .hw-title {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 9.524vw, 40px); font-weight: 500; line-height: 1.2; letter-spacing: -1.16px; /* 40px on a 420px phone */
+    color: var(--text);
+    margin: 16px 0;
+  }
+  .hw-title em { font-style: italic; font-weight: 500; color: var(--text-light); }
+  .hw-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 120px; height: 40px; border-radius: 100px;
+    background: var(--text); color: var(--white);
+    font-size: 12px; font-weight: 500; line-height: normal; text-decoration: none; white-space: nowrap;
+    cursor: pointer;
+    transition: background .25s var(--ease), transform .2s var(--ease), box-shadow .25s var(--ease);
+  }
+  .hw-btn:hover { background: #2A2A28; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(20,20,18,0.2); }
+  .hw-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .hw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+  .hw-step { display: flex; align-items: flex-start; gap: 20px; padding: 20px; background: var(--bg-soft); border-radius: var(--radius); }
+  .hw-ico {
+    flex: none; display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; margin-top: 20px; border-radius: 8px;
+    background: var(--accent-light); color: var(--accent);
+    transition: transform .25s var(--ease);
+  }
+  .hw-step:hover .hw-ico { transform: rotate(-6deg) scale(1.05); }
+  .hw-name { font-family: var(--font-display); font-size: 24px; font-weight: 500; line-height: 27px; color: var(--text); }
+  .hw-desc { margin-top: 8px; font-size: 16px; line-height: 23px; color: var(--text-light); }
+
+  @media (min-width: 641px) {
+    .hw-inner { padding: clamp(56px, 5.56vw, 80px) var(--pad); }
+    .hw-title { font-size: clamp(40px, 3.889vw, 56px); letter-spacing: -0.0207em; margin-bottom: 40px; }
+    .hw-btn { width: 180px; }
+    .hw-step { padding: 32px; }
+  }
+  /* Desktop (Figma 1440 frame): 417px copy column, 763px card column, cards 40px inside */
+  @media (min-width: 1000px) {
+    .hw-inner { grid-template-columns: minmax(0, 417px) minmax(0, 763px); justify-content: space-between; column-gap: 48px; align-items: start; }
+    .hw-step { padding: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hw-btn, .hw-btn:hover, .hw-ico { transition: none; transform: none; } }
+</style>
