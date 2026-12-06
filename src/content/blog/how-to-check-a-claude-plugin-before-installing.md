@@ -1,18 +1,18 @@
 ---
 title: "How I Check a Claude Plugin Before Installing It Now"
 description: "After cleaning up 91 Claude plugins, I now check a few things before installing a new one: who made it, what it can run, where it sends data, and what it costs."
-pubDate: 2026-12-06T00:00:00.000Z
+pubDate: 2026-12-09T00:00:00.000Z
 author: "Atul Bhatt"
 tags: ["Claude", "AI Tools", "Plugins", "Security", "Checklist"]
 canonicalUrl: "https://klickspell.com/blog/how-to-check-a-claude-plugin-before-installing"
 readingTime: "6 min read"
 ---
 
-Today I went from 91 Claude plugins down to 44. I wrote about that cleanup [here](https://klickspell.com/blog/too-many-claude-plugins-which-ones-i-kept).
+A few days ago I went from 91 Claude plugins down to 44. I wrote about that cleanup [here](https://klickspell.com/blog/too-many-claude-plugins-which-ones-i-kept).
 
 While removing them one by one, I kept noticing small things on each plugin's page that I had completely ignored when I installed them. Who made it. Whether it can run code on my computer. Which websites it can send data to.
 
-So this post is the checklist I'm going to use from now on, before I click "Add" on anything. It's short, and every point comes from something I actually ran into today.
+So this post is the checklist I'm going to use from now on, before I click "Add" on anything. It's short, and every point comes from something I actually ran into during that cleanup.
 
 *Quick note: words with a <a class="term" href="#glossary" data-tip="Like this one. Hover for a quick definition, or tap to jump to the glossary at the end.">dotted underline</a> have a short explanation when you hover over them. On mobile, tap them to jump to the [glossary](#glossary) at the end.*
 
@@ -108,7 +108,7 @@ Before I click "Add" now:
 5. Does my machine have what it needs?
 6. Do I already have a plugin for this job?
 
-That's it. Takes about a minute per plugin, and it would have saved me from most of the 47 I removed today. 😅
+That's it. Takes about a minute per plugin, and it would have saved me from most of the 47 I removed. 😅
 
 If you check something else before installing, tell me in the comments. I'd love to add it to the list. Till then, happy debugging👍
 

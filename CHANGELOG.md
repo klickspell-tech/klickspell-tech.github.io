@@ -329,3 +329,4 @@
   - `claude-plugins-vs-connectors-vs-skills.md`: explainer using real examples from Atul's setup (own uploaded skill, Gmail/Shopify/ERP connectors, Canva/Slack/Humanize Writing/code-modernization plugin contents)
   - `how-we-connected-claude-to-our-erpnext.md`: the ERP MCP connector, written from `erp.klickspell.com/mcp/README.md`, `compose.yaml` and its commit history (per-user Frappe OAuth, write limits incl. draft-only quotations/invoices, separate Coolify container, timeline 27 Oct to 6 Dec 2026, the merge-conflict crash, Frappe 16 count syntax, hairpin NAT, IP restrictions). No code or repo link published
   - All three dated 2026-12-06; Atul to decide publish dates before pushing
+  - Publish dates set every 3 days: plugins post 6 Dec, checklist 9 Dec, explainer 12 Dec, ERP post 15 Dec; "today" wording in the later posts changed to fit

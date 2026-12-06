@@ -1,7 +1,7 @@
 ---
 title: "How We Connected Claude to Our Own ERPNext"
 description: "We built our own Claude connector for our ERPNext, Frappe CRM and Gameplan setup. How sign-in works, what it can and can't change, and the mistakes we hit along the way."
-pubDate: 2026-12-06T00:00:00.000Z
+pubDate: 2026-12-15T00:00:00.000Z
 author: "Atul Bhatt"
 tags: ["Claude", "ERPNext", "Frappe", "MCP", "OAuth", "Automation"]
 canonicalUrl: "https://klickspell.com/blog/how-we-connected-claude-to-our-erpnext"

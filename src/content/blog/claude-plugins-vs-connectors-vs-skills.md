@@ -1,14 +1,14 @@
 ---
 title: "Claude Plugins vs Connectors vs Skills: What's the Difference?"
 description: "Plugins, connectors and skills all show up in the same Claude settings page, and I mixed them up for a while. Here's the difference, with real examples from my own setup."
-pubDate: 2026-12-06T00:00:00.000Z
+pubDate: 2026-12-12T00:00:00.000Z
 author: "Atul Bhatt"
 tags: ["Claude", "AI Tools", "Plugins", "MCP", "Explained"]
 canonicalUrl: "https://klickspell.com/blog/claude-plugins-vs-connectors-vs-skills"
 readingTime: "5 min read"
 ---
 
-When I counted everything in my Claude setup today, the number was **91 plugins and 40 connectors**. And honestly, for a while I couldn't have told you the difference between a plugin, a connector and a skill. They all live on the same page in Claude's settings, and some plugins even show up as connectors. 😬
+When I counted everything in my Claude setup recently, the number was **91 plugins and 40 connectors**. And honestly, for a while I couldn't have told you the difference between a plugin, a connector and a skill. They all live on the same page in Claude's settings, and some plugins even show up as connectors. 😬
 
 So here's the simple version, the way I'd explain it to a colleague, with real examples from my own setup.
 
