@@ -345,3 +345,4 @@
 - Jargon pass: each description is plain-English first; technical terms moved to an "Under the hood:" line, Core Web Vitals and schema glossed in brackets
 - Added indicative "From" prices in USD and INR per service plus a GST/final-quote note; same ranges quoted in the FAQ cost answer. Draft figures set by Atul (market-based, roughly half the first suggestion), not yet checked against ERP quotation history. Priced by scope, not location
 - Schema offer catalogue now lists SEO, analytics and SEO-ready headless services; FAQ "platforms" answer rewritten in plain language (`src/lib/faqs.ts`, also used on the home page)
+- Retainer starting price set to ₹20,000/month (USD kept at $250) by Atul
