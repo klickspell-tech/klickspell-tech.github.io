@@ -330,3 +330,14 @@
   - `how-we-connected-claude-to-our-erpnext.md`: the ERP MCP connector, written from `erp.klickspell.com/mcp/README.md`, `compose.yaml` and its commit history (per-user Frappe OAuth, write limits incl. draft-only quotations/invoices, separate Coolify container, timeline 27 Oct to 6 Dec 2026, the merge-conflict crash, Frappe 16 count syntax, hairpin NAT, IP restrictions). No code or repo link published
   - All three dated 2026-12-06; Atul to decide publish dates before pushing
   - Publish dates set every 3 days: plugins post 6 Dec, checklist 9 Dec, explainer 12 Dec, ERP post 15 Dec; "today" wording in the later posts changed to fit
+
+## 2026-12-06 · Claude
+
+### Services page: copy review fixes (branch `copy/services-page-review`)
+- Copy only; no layout, colour or brand-stamp changes. Files: `src/pages/services/index.astro` and the `Service*` components
+- Title/meta/schema description widened beyond Shopify to match the 9-service catalogue; meta description now benefit + action
+- CTAs unified to "Book a free 30-min call →" / "Let's scope this →" (per `BRAND_COPY.md`); "See Service →" became "See what we build ↓"; closing headline "Ready to build what you actually imagined?"
+- Softened unverifiable claims: removed "sub-second", "world-class", "silky", "zero animation stutter", "100%" and "0 Apps" (now "No code" / "None")
+- Comparison table: less caricatured agency/freelance cells, "Honest advice. Referral partnerships disclosed." replaces "Unbiased"
+- Catalogue eyebrow "Core Engineering Capabilities" became "What We Build"; service titles now consistently Title Case; tool cards get their own badge (Estimator / Quiz)
+- Not done (needs Atul): FAQ price range, retainer "from" price, whether the page should lead with Shopify or the broader "web products" line
