@@ -131,6 +131,30 @@ const current = (href: string) => (here === href ? { 'aria-current': 'page' as c
                     <div class="service-item-desc">Monthly Core Web Vitals &amp; WCAG 2.2 AA accessibility</div>
                   </div>
                 </a>
+
+                <a href="/services/technical-seo-schema" class="dropdown-service-item" role="menuitem" {...current("/services/technical-seo-schema")}>
+                  <span class="service-item-num">05</span>
+                  <div class="service-item-info">
+                    <div class="service-item-title">Technical SEO &amp; Schema</div>
+                    <div class="service-item-desc">Shopify &amp; Webflow SEO fixed in code, with Search Console proof</div>
+                  </div>
+                </a>
+
+                <a href="/services/seo-ready-headless-development" class="dropdown-service-item" role="menuitem" {...current("/services/seo-ready-headless-development")}>
+                  <span class="service-item-num">06</span>
+                  <div class="service-item-info">
+                    <div class="service-item-title">SEO-Ready Headless Builds</div>
+                    <div class="service-item-desc">Next.js &amp; Astro sites with schema, sitemaps &amp; SSR</div>
+                  </div>
+                </a>
+
+                <a href="/services/analytics-tracking-setup" class="dropdown-service-item" role="menuitem" {...current("/services/analytics-tracking-setup")}>
+                  <span class="service-item-num">07</span>
+                  <div class="service-item-info">
+                    <div class="service-item-title">Analytics &amp; Tracking Setup</div>
+                    <div class="service-item-desc">GA4, Search Console &amp; Clarity, verified and clean</div>
+                  </div>
+                </a>
               </div>
             </div>
 
@@ -236,6 +260,18 @@ const current = (href: string) => (here === href ? { 'aria-current': 'page' as c
       <a href="/services/performance-accessibility-retainer" class="mobile-link mobile-sublink" {...current("/services/performance-accessibility-retainer")}>
         <span>Performance &amp; Retainers</span>
         <span class="mobile-pill">Care</span>
+      </a>
+      <a href="/services/technical-seo-schema" class="mobile-link mobile-sublink" {...current("/services/technical-seo-schema")}>
+        <span>Technical SEO &amp; Schema</span>
+        <span class="mobile-pill">SEO</span>
+      </a>
+      <a href="/services/seo-ready-headless-development" class="mobile-link mobile-sublink" {...current("/services/seo-ready-headless-development")}>
+        <span>SEO-Ready Headless Builds</span>
+        <span class="mobile-pill">Next.js</span>
+      </a>
+      <a href="/services/analytics-tracking-setup" class="mobile-link mobile-sublink" {...current("/services/analytics-tracking-setup")}>
+        <span>Analytics &amp; Tracking Setup</span>
+        <span class="mobile-pill">GA4</span>
       </a>
       <a href="/speed" class="mobile-link mobile-sublink" {...current("/speed")}>
         <span>⚡ Speed &amp; App Estimator</span>

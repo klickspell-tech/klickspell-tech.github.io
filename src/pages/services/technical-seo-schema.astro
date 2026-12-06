@@ -1,0 +1,54 @@
+---
+import SeoServicePage from '../../components/SeoServicePage.astro';
+---
+
+<SeoServicePage
+  slug="technical-seo-schema"
+  navName="Technical SEO & Schema"
+  seoTitle="Shopify SEO Agency: Technical SEO & Schema Markup | Klickspell"
+  seoDescription="Technical SEO and schema markup services for Shopify and Webflow stores. We audit and fix structured data, canonicals, sitemaps, indexing and templates, with Search Console proof."
+  serviceName="Technical SEO & Schema Markup"
+  serviceType="Technical SEO"
+  badge="Shopify SEO · Webflow · Schema Markup"
+  heroTitle="A Shopify SEO agency that fixes the code,"
+  heroEm="not just the spreadsheet."
+  heroSub="Most technical SEO audits hand you a long PDF and leave. We fix the issues in your theme or Webflow project: schema markup, canonicals, sitemaps, indexing and template-level problems, then show you the before and after in Search Console."
+  metrics={[
+    { label: 'Scope', val: 'Audit + Fix', note: 'We implement the changes, not just list them' },
+    { label: 'Platforms', val: 'Shopify · Webflow', note: 'Plus Astro and Next.js builds' },
+    { label: 'Schema', val: 'JSON-LD', note: 'Native and validated, no schema app subscription' },
+    { label: 'Proof', val: 'Search Console', note: 'Indexing and rich-result reports before and after' },
+  ]}
+  sectionEyebrow="Technical SEO services"
+  sectionTitle="The technical foundation your content"
+  sectionEm="needs to actually rank."
+  sectionSub="Good content on a leaky technical base underperforms. This is the base layer."
+  cards={[
+    { num: '01 · SCHEMA MARKUP', title: 'Structured data that validates', text: 'Product, Organization, BreadcrumbList, FAQPage and Article schema written as native JSON-LD in your theme, not bolted on with an app, and checked against Google\'s Rich Results Test.' },
+    { num: '02 · INDEXING', title: 'Canonicals, sitemaps & robots', text: 'We fix duplicate collection and product URLs, canonical tags, sitemap coverage, stray noindex tags and robots rules so Google crawls the pages that matter.' },
+    { num: '03 · TEMPLATES', title: 'Titles, headings & metadata', text: 'Template-level fixes for title and meta patterns, heading hierarchy, image alt text and internal linking across product, collection, blog and landing pages.' },
+    { num: '04 · REDIRECTS & MIGRATIONS', title: 'Clean redirects', text: 'Redirect maps for replatforms, URL changes and domain moves, so existing rankings carry over instead of resetting.' },
+    { num: '05 · SPEED SIGNALS', title: 'Core Web Vitals alignment', text: 'Page experience is part of SEO. We fix the speed issues that hurt crawling and conversions, or hand off to our Shopify speed optimization service.' },
+    { num: '06 · HANDOVER', title: 'Documentation & training', text: 'A plain-English summary of what changed and why, plus a short checklist your team can use for every new page and product.' },
+  ]}
+  proof={{
+    eyebrow: 'Our own site is the proof',
+    title: 'How we rebuilt our own',
+    em: 'technical SEO and schema.',
+    text: 'We run the same process on klickspell.com: native JSON-LD, a schema audit in CI that validates every block before deploy, and automated URL submission. We wrote up exactly how it works.',
+    links: [
+      { href: '/blog/how-we-overhauled-our-technical-seo-and-schema-architecture', label: 'Read the technical write-up →' },
+      { href: '/blog/shopify-preferences-store-seo-basic-settings', label: 'Shopify SEO basics ↗', ghost: true },
+    ],
+  }}
+  faqs={[
+    { q: 'Do you guarantee rankings?', a: 'No. Nobody can honestly guarantee a position on Google. What we guarantee is that the technical issues we find are fixed and verified, and we show you the Search Console before and after so you can see the effect.' },
+    { q: 'Do I need a Shopify SEO or schema app?', a: 'Usually not. We write structured data directly into your theme, which avoids another monthly subscription and extra JavaScript on every page.' },
+    { q: 'Is this a one-time project or ongoing?', a: 'It starts as a one-time audit and fix. If you want ongoing monitoring, it pairs well with our performance and accessibility retainer.' },
+    { q: 'Does this include content writing or link building?', a: 'No. This service covers the technical layer. We can advise on content structure, but we are an engineering studio, not a link building agency.' },
+    { q: 'Which platforms do you work with?', a: 'Shopify and Webflow mostly, plus custom Astro and Next.js builds. Tell us what you are on and we will say honestly whether we are a good fit.' },
+  ]}
+  ctaTitle="Want to know what's holding your site back?"
+  ctaEm="Start with a free 30-minute look."
+  ctaText="Send us your store or site. We will review it live on a call, tell you the biggest technical issues and say honestly whether it is worth fixing them with us."
+/>

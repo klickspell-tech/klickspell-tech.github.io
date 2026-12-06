@@ -1,0 +1,54 @@
+---
+import SeoServicePage from '../../components/SeoServicePage.astro';
+---
+
+<SeoServicePage
+  slug="analytics-tracking-setup"
+  navName="Analytics & Tracking Setup"
+  seoTitle="GA4, Search Console & Clarity Setup for Shopify and Websites | Klickspell"
+  seoDescription="GA4, Google Search Console and Microsoft Clarity setup for Shopify stores and websites: clean event tracking, conversion goals and dashboards, without slowing your site down."
+  serviceName="Analytics & Tracking Setup"
+  serviceType="Analytics Implementation"
+  badge="GA4 · Search Console · Microsoft Clarity"
+  heroTitle="GA4 and Search Console setup"
+  heroEm="you can actually trust."
+  heroSub="Broken tracking means decisions made on bad numbers. We set up GA4, Google Search Console, Microsoft Clarity and your conversion events correctly, verify that the data is clean, and do it without adding weight to your pages."
+  metrics={[
+    { label: 'Tools', val: 'GA4 · GSC · Clarity', note: 'Plus Tag Manager and ad pixels where needed' },
+    { label: 'Events', val: 'Verified', note: 'Purchase, add-to-cart, lead and form events tested' },
+    { label: 'Speed', val: 'Non-blocking', note: 'Scripts scheduled so they do not hurt Core Web Vitals' },
+    { label: 'Output', val: 'Dashboards', note: 'Plain-English reports your team will actually open' },
+  ]}
+  sectionEyebrow="Analytics implementation"
+  sectionTitle="Know what's working,"
+  sectionEm="without guessing."
+  sectionSub="The measurement layer for any SEO or conversion work. Without it, you cannot prove what changed."
+  cards={[
+    { num: '01 · GA4', title: 'Clean GA4 setup', text: 'Properties, data streams, internal traffic filters, cross-domain tracking and consent handling configured properly from the start.' },
+    { num: '02 · EVENTS & CONVERSIONS', title: 'E-commerce and lead tracking', text: 'Purchase, add-to-cart, checkout and form submission events, tested end to end so GA4 and your ad platforms agree with your store.' },
+    { num: '03 · SEARCH CONSOLE', title: 'Search Console & Bing', text: 'Verification, sitemap submission, and linking Search Console to GA4 so you can see which queries and pages bring traffic.' },
+    { num: '04 · BEHAVIOUR', title: 'Microsoft Clarity', text: 'Free heatmaps, session recordings and rage-click tracking installed without hurting performance, with filters set up for the pages that matter.' },
+    { num: '05 · TAG MANAGEMENT', title: 'Tag Manager & pixels', text: 'Meta, Google Ads and other pixels organised in one place, with a clean audit of old and duplicate tags removed.' },
+    { num: '06 · REPORTING', title: 'Dashboards & handover', text: 'A simple dashboard of the metrics that matter, plus a short walkthrough so your team can read and use it.' },
+  ]}
+  proof={{
+    eyebrow: 'How we do it',
+    title: 'Free analytics,',
+    em: 'set up in minutes.',
+    text: 'We have written step by step guides on the tools we install, including Microsoft Clarity for Shopify, and we care about keeping tracking scripts from slowing your store down.',
+    links: [
+      { href: '/blog/setup-microsoft-clarity-shopify-analytics', label: 'Clarity setup guide →' },
+      { href: '/services/shopify-speed-optimization', label: 'Shopify speed optimization ↗', ghost: true },
+    ],
+  }}
+  faqs={[
+    { q: 'Why does my GA4 data not match my Shopify sales?', a: 'Common causes are missing or duplicate purchase events, consent settings blocking tracking, and ad blockers. We audit the events, fix what is wrong and explain which differences are normal.' },
+    { q: 'Will tracking slow my site down?', a: 'It can if scripts are loaded carelessly. We schedule non-essential scripts so they do not block rendering, and we measure Core Web Vitals before and after.' },
+    { q: 'Do I need Google Tag Manager?', a: 'Not always. For simple sites, direct GA4 tags are fine. We recommend Tag Manager when you run several pixels or need more control, and we will say which fits your case.' },
+    { q: 'Do you handle consent and privacy requirements?', a: 'We configure consent mode and cookie banners so tracking respects user choices. We are not lawyers, so you should confirm requirements for your market with legal counsel.' },
+    { q: 'Can this be combined with SEO work?', a: 'Yes, and it is a good idea. Search Console and GA4 give you the before and after for any technical SEO changes, so we often set this up first.' },
+  ]}
+  ctaTitle="Not sure your numbers are right?"
+  ctaEm="Let's check your tracking."
+  ctaText="Share your store or site and we will review your current GA4, Search Console and pixel setup on a free call, and tell you what is missing or broken."
+/>

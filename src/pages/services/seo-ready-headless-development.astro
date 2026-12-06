@@ -1,0 +1,55 @@
+---
+import SeoServicePage from '../../components/SeoServicePage.astro';
+---
+
+<SeoServicePage
+  slug="seo-ready-headless-development"
+  navName="SEO-Ready Headless Builds"
+  seoTitle="Next.js & Headless SEO Development | Programmatic SEO Sites | Klickspell"
+  seoDescription="SEO-ready Next.js and Astro builds: server-rendered pages, dynamic sitemaps, per-page schema and clean URLs for marketplaces, directories and large catalogues."
+  serviceName="SEO-Ready Headless Development"
+  serviceType="Headless and Programmatic SEO Development"
+  badge="Next.js · Astro · Programmatic SEO"
+  heroTitle="Next.js SEO done properly,"
+  heroEm="for sites with thousands of pages."
+  heroSub="Job boards, directories, event platforms and large catalogues live or die on how well each page can be crawled and indexed. We build headless sites with server-rendered pages, dynamic sitemaps, per-page structured data and clean URL structures from day one."
+  metrics={[
+    { label: 'Rendering', val: 'SSR / SSG', note: 'Crawlable HTML on every page, not client-only JavaScript' },
+    { label: 'Sitemaps', val: 'Dynamic', note: 'Generated from your database as pages are added' },
+    { label: 'Schema', val: 'Per page type', note: 'JobPosting, Event, LocalBusiness, Product and more' },
+    { label: 'Stacks', val: 'Next.js · Astro', note: 'Plus Medusa.js and Node.js backends' },
+  ]}
+  sectionEyebrow="Programmatic SEO builds"
+  sectionTitle="Built so every page can be found,"
+  sectionEm="not just the homepage."
+  sectionSub="When your content comes from a database, SEO has to be part of the architecture, not an afterthought."
+  cards={[
+    { num: '01 · RENDERING', title: 'Server-rendered pages', text: 'SSR or static generation so search engines get complete HTML, with fast loads and passing Core Web Vitals on listing, detail and category pages.' },
+    { num: '02 · URL ARCHITECTURE', title: 'Clean, scalable URLs', text: 'Predictable URL patterns for categories, locations and detail pages, with canonicals and pagination handled so thousands of pages do not compete with each other.' },
+    { num: '03 · STRUCTURED DATA', title: 'Schema per page type', text: 'JobPosting, Event, LocalBusiness, Menu, Product and BreadcrumbList markup generated from your data model, so every record is eligible for rich results.' },
+    { num: '04 · SITEMAPS & INDEXING', title: 'Dynamic sitemaps', text: 'Sitemaps that update as records are created or expire, with lastmod dates, plus sensible handling of expired and removed pages.' },
+    { num: '05 · TEMPLATES', title: 'Metadata that scales', text: 'Title, description and Open Graph templates built from your data, with guardrails so thin or duplicate pages do not get indexed.' },
+    { num: '06 · HANDOVER', title: 'Search Console wired in', text: 'Search Console, sitemaps and monitoring set up at launch, so you can see indexing and performance from day one.' },
+  ]}
+  proof={{
+    eyebrow: 'Built and shipped',
+    title: 'Jobs-MS, Taameer Artivists',
+    em: 'and Klickspell Online.',
+    text: 'A job board with employer subscriptions, a nonprofit events and bookings platform, and a local discovery and digital menu platform. Each one is database-driven and built to be crawled.',
+    links: [
+      { href: '/work/jobs-ms', label: 'Jobs-MS case study →' },
+      { href: '/work/taameer-artivists', label: 'Taameer Artivists ↗', ghost: true },
+      { href: '/work/klickspell-online', label: 'Klickspell Online ↗', ghost: true },
+    ],
+  }}
+  faqs={[
+    { q: 'Is Next.js good for SEO?', a: 'Yes, when pages are server-rendered or statically generated, because search engines receive complete HTML. Next.js does not do SEO for you, though. URL structure, metadata, schema and sitemaps still need to be designed properly, and that is what we build.' },
+    { q: 'What is programmatic SEO?', a: 'Generating many landing pages from structured data, such as one page per location, job, product or category. Done well it scales traffic. Done badly it creates thin duplicate pages, so quality controls matter as much as volume.' },
+    { q: 'Do you guarantee traffic?', a: 'No. We build the technical foundation so your pages can be crawled, indexed and shown with rich results. Rankings depend on content quality, competition and authority too, and we will be upfront about that.' },
+    { q: 'Can you add SEO to an existing React or Next.js app?', a: 'Often yes. We start with an audit of rendering, URLs and metadata, then tell you honestly whether to fix what you have or rebuild the affected parts.' },
+    { q: 'Do you build the backend too?', a: 'Yes. We work with Node.js, Express and Prisma, Supabase, Medusa.js and Frappe backends, so the data model and the SEO layer are designed together.' },
+  ]}
+  ctaTitle="Planning a database-driven site?"
+  ctaEm="Design the SEO in from the start."
+  ctaText="Tell us what the site needs to list and how people will search for it. We will outline the architecture, rendering approach and schema before you commit to a build."
+/>

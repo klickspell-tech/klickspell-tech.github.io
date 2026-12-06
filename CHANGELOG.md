@@ -313,3 +313,13 @@
 - **Footer** (site-wide): desktop 682px like the frame (was 706); phones show "Privacy Center • Terms & Conditions" under the copyright, 40px above the bottom, as in the mobile frame
 - Kept as they are (earlier deliberate changes): hero button icons and stacked buttons on phones, the current nav bar, the site's approved wording in Capabilities, Why us item 3 (partner disclosure) and testimonial roles, the extra Tools links in the footer
 - Figma inconsistencies not copied: Why us item 04 sits 24px tighter than items 01–03; the first mobile "How we work" card is 23px taller than its content; the first desktop testimonial column has a 27px gap (24 elsewhere)
+
+---
+
+## 2026-12-06 · Claude
+
+### Blog: new post on cutting down Claude plugins
+- Added `src/content/blog/too-many-claude-plugins-which-ones-i-kept.md`: Atul's first-person write-up of going from 91 Claude plugins / 40 connectors to ~25, grouped by job, with what he kept, what he dropped and why, which ones need a paid service, and a promise of a detailed follow-up after a few weeks of use
+- Written per `BLOG_WRITING_GUIDE.md`: real details from the actual audit (91/40 counts, 11 unfinished connectors, Telegram/Discord plugins failing because `bun` isn't installed, Neon with no projects, Supabase with one paused project), clients anonymised, tooltip terms with a matching glossary (all 8 `#g-` anchors checked)
+- Remotion licence claim (free up to 3 people) checked against remotion.dev; paid status of OpenRush, Legal Data Hunter, AnythingMCP, Superdesign and AnimatedWebs is stated as "probably" since pricing pages weren't checked
+- Not built locally in this session: run `npx astro build` before pushing
