@@ -15,8 +15,8 @@ const canonical = "https://klickspell.com/services";
 const serviceCatalogSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "Klickspell E-Commerce & Web Engineering Services",
-  "serviceType": "Web & E-Commerce Engineering",
+  "name": "Klickspell Web Product Services",
+  "serviceType": "Web Product Design & Engineering",
   "provider": {
     "@type": "Organization",
     "name": "Klickspell",
@@ -26,7 +26,7 @@ const serviceCatalogSchema = {
   "areaServed": "Global",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "E-Commerce Engineering & Development Capabilities",
+    "name": "Web Product Services",
     "itemListElement": [
       {
         "@type": "Offer",
@@ -59,6 +59,30 @@ const serviceCatalogSchema = {
           "name": "Performance, Accessibility & Privacy Retainer",
           "url": "https://klickspell.com/services/performance-accessibility-retainer"
         }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Technical SEO & Schema",
+          "url": "https://klickspell.com/services/technical-seo-schema"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Analytics & Tracking Setup",
+          "url": "https://klickspell.com/services/analytics-tracking-setup"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "SEO-Ready Headless Builds",
+          "url": "https://klickspell.com/services/seo-ready-headless-development"
+        }
       }
     ]
   }
@@ -77,8 +101,8 @@ const schemas = [serviceCatalogSchema, breadcrumbSchema];
 ---
 
 <BaseLayout
-  title="Services: Shopify, Headless, SEO & Web Apps | Klickspell"
-  description="Custom Shopify, headless and web app builds you fully own. Fast, editable, handed over with a clean repo. Book a free 30-minute call."
+  title="Web Product Services: Shopify, Sites, SEO & Apps | Klickspell"
+  description="Web products you fully own: Shopify stores, landing pages, headless commerce and custom apps. Fast, editable, clean handover. Book a free 30-min call."
   canonical={canonical}
   ogImage="https://klickspell.com/assets/og-card.png"
   schema={schemas}

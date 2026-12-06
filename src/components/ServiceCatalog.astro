@@ -4,73 +4,100 @@
 // existing service descriptions, checklists and links. The "Start with your problem" chips open
 // and scroll to the matching service.
 type Service = {
-  id: string; n: string; title: string; summary: string; time: string; timeNote: string;
-  desc: string; features: string[]; link: { href: string; label: string; cal?: boolean };
+  id: string; n: string; group: string; title: string; summary: string; time: string; timeNote: string;
+  desc: string; tech?: string; price: string; features: string[]; link: { href: string; label: string; cal?: boolean };
 };
 const cal = 'https://cal.com/atul-bhatt-klickspell/30min';
+const priceNote = 'Indicative starting price. Final quote after a free call. Indian clients: GST extra.';
 const services: Service[] = [
   {
-    id: 'svc-shopify', n: '01', title: 'Custom Shopify Themes', summary: 'Handcrafted Liquid, fully editable in the native customizer.',
+    id: 'svc-shopify', n: '01', group: 'Stores', title: 'Custom Shopify Themes', summary: 'Handcrafted Liquid, fully editable in the native customizer.',
     time: '3–6 weeks', timeNote: 'typical',
-    desc: 'Bespoke Shopify stores built from approved designs. Handcrafted Liquid architecture, modular Theme Customizer sections your marketing team can edit without code, and high-converting checkout flows.',
-    features: ['100% native Theme Customizer controls (no page builders)', 'Fast mobile loading from clean, lightweight Liquid', 'Custom product bundles, slide-out carts & upsells', 'Complete Git handover & non-technical team training'],
+    desc: 'Bespoke Shopify stores built from approved designs. Your marketing team edits every section without code, and checkout flows are built to convert.',
+    tech: 'Handcrafted Liquid, modular Theme Customizer sections, no page-builder apps.',
+    price: 'From $1,800 / ₹1,00,000',
+    features: ['Every section editable in the native Theme Customizer (no page builders)', 'Fast mobile loading from clean, lightweight code', 'Custom product bundles, slide-out carts & upsells', 'Complete Git handover & non-technical team training'],
     link: { href: '/services/custom-shopify-development', label: 'Explore Custom Shopify Development' },
   },
   {
-    id: 'svc-speed', n: '02', title: 'Speed Optimization', summary: 'An agreed 90+ mobile score, or we keep optimizing for free.',
+    id: 'svc-speed', n: '02', group: 'Stores', title: 'Speed Optimization', summary: 'An agreed 90+ mobile score, or we keep optimizing at no extra cost.',
     time: '2–3 weeks', timeNote: 'typical',
-    desc: 'We turn slow, app-heavy Shopify stores into fast ones. Deep Liquid refactoring, script deferral, critical CSS inlining and image tuning, without breaking your tracking pixels or analytics.',
-    features: ['Agreed 90+ mobile target in writing, or we keep optimizing at no extra cost', 'Passing Core Web Vitals (fast loading, no layout jumps)', 'Zero broken apps, analytics, Klaviyo flows, or ad pixels', 'Comprehensive before/after audit report & ongoing guidance'],
+    desc: 'We turn slow, app-heavy Shopify stores into fast ones, without breaking your tracking pixels or analytics.',
+    tech: 'Liquid refactoring, script deferral, critical CSS inlining and image pipeline tuning.',
+    price: 'From $450 / ₹25,000',
+    features: ['Agreed 90+ mobile target in writing, or we keep optimizing at no extra cost', 'Passing Core Web Vitals (Google\'s speed and stability scores)', 'Zero broken apps, analytics, Klaviyo flows, or ad pixels', 'Before/after audit report & ongoing guidance'],
     link: { href: '/services/shopify-speed-optimization', label: 'Explore Speed Optimization' },
   },
   {
-    id: 'svc-headless', n: '03', title: 'Headless Commerce', summary: 'Next.js, Medusa.js and Hydrogen for complex stores.',
+    id: 'svc-headless', n: '03', group: 'Stores', title: 'Headless Commerce', summary: 'A custom storefront for stores Shopify alone can\'t handle.',
     time: '6–10 weeks', timeNote: 'typical',
-    desc: 'Modular commerce architectures powered by Next.js, Medusa.js, and Shopify Hydrogen. Perfect for brands with complex product configurators, international multi-currency setups, or custom booking flows.',
-    features: ['Fast pages served from the edge (Cloudflare / Vercel)', 'Tailored checkout logic, B2B wholesale pricing & custom APIs', 'Freedom from monolithic SaaS e-commerce constraints'],
+    desc: 'For brands with complex product configurators, multi-currency selling or custom booking flows: a fully custom storefront on a commerce engine you control.',
+    tech: 'Next.js, Medusa.js and Shopify Hydrogen, served from the edge (Cloudflare / Vercel).',
+    price: 'From $4,500 / ₹2,50,000',
+    features: ['Very fast pages, served close to your customers', 'Tailored checkout logic, B2B wholesale pricing & custom APIs', 'Freedom from monolithic SaaS e-commerce constraints'],
     link: { href: '/services/headless-commerce', label: 'Explore Headless Architecture' },
   },
   {
-    id: 'svc-retainer', n: '04', title: 'Performance & Accessibility Retainer', summary: 'Core Web Vitals and WCAG 2.2 monitoring, cancel anytime.',
+    id: 'svc-retainer', n: '04', group: 'Stores', title: 'Performance & Accessibility Retainer', summary: 'Speed and accessibility checked every month, cancel anytime.',
     time: 'Monthly', timeNote: 'no lock-in',
-    desc: 'Continuous technical governance for stores that cannot afford regressions. Monthly real-user Core Web Vitals surveillance, manual screen-reader accessibility audits, and third-party script triage.',
-    features: ['Monthly CrUX and lab Core Web Vitals verification', 'WCAG 2.2 AA audits tested with screen readers (NVDA/VoiceOver)', 'Third-party app governance & privacy consent order verification'],
+    desc: 'Ongoing care for stores that can\'t afford regressions: we watch real-visitor speed data, test accessibility with real screen readers, and keep third-party scripts in check.',
+    tech: 'Monthly CrUX and lab Core Web Vitals checks, WCAG 2.2 AA audits (NVDA / VoiceOver), consent-order verification.',
+    price: 'From $250 / ₹15,000 per month',
+    features: ['Monthly speed check using real-visitor data', 'Accessibility audits tested with screen readers', 'App and script governance, including privacy consent checks'],
     link: { href: '/services/performance-accessibility-retainer', label: 'Explore Retainers & Pricing' },
   },
   {
-    id: 'svc-webflow', n: '05', title: 'Webflow & Visual Development', summary: 'CMS-driven marketing sites your team can run.',
+    id: 'svc-landing', n: '05', group: 'Sites', title: 'Landing Pages & Brand Sites', summary: 'Focused pages that explain one thing and win the enquiry.',
+    time: '7–14 days', timeNote: 'typical',
+    desc: 'Lead-capture landing pages and corporate sites built for speed, clarity and credibility. You edit the copy and images yourself, with no developer.',
+    price: 'From $300 / ₹20,000',
+    features: ['Built around one clear action: enquiry, booking or signup', 'Fast on mobile, with analytics wired in', 'Editable text, images and sections', 'Clean handover with a short walkthrough'],
+    link: { href: cal, label: 'Discuss a landing page', cal: true },
+  },
+  {
+    id: 'svc-webflow', n: '06', group: 'Sites', title: 'Webflow & Visual Development', summary: 'Marketing sites with a CMS your team can run.',
     time: '2–4 weeks', timeNote: 'typical',
-    desc: 'Webflow marketing sites for B2B SaaS, startups and creative agencies. CMS collections your team can run, tasteful interactions, clean semantic HTML and a quick path to launch.',
-    features: ['Dynamic CMS collections built for marketing autonomy', 'Lightweight interactions that stay smooth on mobile', 'SEO-optimized heading structures & clean metadata'],
+    desc: 'Webflow marketing sites for B2B SaaS, startups and creative agencies. Content your team can publish alone, tasteful interactions and a quick path to launch.',
+    tech: 'CMS collections, clean semantic HTML, lightweight interactions.',
+    price: 'From $1,000 / ₹60,000',
+    features: ['CMS built so marketing can publish without us', 'Interactions that stay smooth on mobile', 'SEO-friendly headings and clean metadata'],
     link: { href: cal, label: 'Discuss a Webflow project', cal: true },
   },
   {
-    id: 'svc-apps', n: '06', title: 'Custom Web Apps & ERP Workflows', summary: 'Frappe apps, client portals and process automation.',
-    time: 'Custom scope', timeNote: 'quoted',
-    desc: 'Full-stack web applications, custom Frappe & ERPNext business workflow automations, third-party API sync engines, and robust DevOps deployments engineered for operational scaling.',
-    features: ['Custom Frappe apps, DocTypes, and business process automations', 'Tailored React/Next.js client portals & dashboards', 'Secure API pipelines & cloud server management'],
-    link: { href: cal, label: 'Discuss custom app architecture', cal: true },
-  },
-  {
-    id: 'svc-seo', n: '07', title: 'Technical SEO & Schema', summary: 'Shopify and Webflow SEO fixed in the code, with Search Console proof.',
+    id: 'svc-seo', n: '07', group: 'Sites', title: 'Technical SEO & Schema', summary: 'Shopify and Webflow SEO fixed in the code, with Search Console proof.',
     time: '2–3 weeks', timeNote: 'typical',
-    desc: 'A technical SEO audit and fix for Shopify and Webflow sites. We implement native schema markup, canonicals, sitemap and indexing fixes, and template-level metadata changes, then show the before and after in Search Console.',
-    features: ['Native JSON-LD schema, no schema app subscription', 'Canonical, sitemap, robots and indexing fixes', 'Redirect maps that protect rankings on migrations', 'Plain-English handover and checklist for your team'],
+    desc: 'A technical SEO audit and fix for Shopify and Webflow sites. We fix what stops Google from reading your pages properly, then show the before and after in Search Console.',
+    tech: 'Native JSON-LD schema (code that earns rich results), canonicals, sitemap and indexing fixes, template-level metadata.',
+    price: 'From $400 / ₹25,000',
+    features: ['Schema markup built in, with no app subscription', 'Canonical, sitemap, robots and indexing fixes', 'Redirect maps that protect rankings on migrations', 'Plain-English handover and checklist for your team'],
     link: { href: '/services/technical-seo-schema', label: 'Explore Technical SEO & Schema' },
   },
   {
-    id: 'svc-seo-headless', n: '08', title: 'SEO-Ready Headless Builds', summary: 'Next.js and Astro sites built to be crawled, with schema per page.',
-    time: '6–10 weeks', timeNote: 'typical',
-    desc: 'Database-driven sites such as job boards, directories, event platforms and large catalogues, built with server-rendered pages, dynamic sitemaps, clean URL structures and per-page structured data from day one.',
-    features: ['SSR or static generation for crawlable HTML', 'JobPosting, Event, LocalBusiness and Product schema', 'Dynamic sitemaps and controls for thin or expired pages', 'Search Console and monitoring wired in at launch'],
-    link: { href: '/services/seo-ready-headless-development', label: 'Explore SEO-ready Headless Builds' },
+    id: 'svc-analytics', n: '08', group: 'Sites', title: 'Analytics & Tracking Setup', summary: 'GA4, Search Console and Clarity set up correctly and verified.',
+    time: '1 week', timeNote: 'typical',
+    desc: 'Clean analytics for Shopify stores and websites, with verified conversion events and simple dashboards, installed without slowing your pages down.',
+    tech: 'GA4, Google Search Console, Microsoft Clarity and pixel setup with non-blocking scripts.',
+    price: 'From $250 / ₹15,000',
+    features: ['GA4 properties, events and conversions tested end to end', 'Search Console linked to GA4, sitemaps submitted', 'Clarity heatmaps and session recordings', 'Scripts that don\'t slow your pages'],
+    link: { href: '/services/analytics-tracking-setup', label: 'Explore Analytics Setup' },
   },
   {
-    id: 'svc-analytics', n: '09', title: 'Analytics & Tracking Setup', summary: 'GA4, Search Console and Clarity set up correctly and verified.',
-    time: '1 week', timeNote: 'typical',
-    desc: 'Clean GA4, Google Search Console, Microsoft Clarity and pixel setup for Shopify stores and websites, with verified conversion events and simple dashboards, installed without slowing your pages down.',
-    features: ['GA4 properties, events and conversions tested end to end', 'Search Console linked to GA4, sitemaps submitted', 'Clarity heatmaps and session recordings', 'Non-blocking scripts that protect Core Web Vitals'],
-    link: { href: '/services/analytics-tracking-setup', label: 'Explore Analytics Setup' },
+    id: 'svc-apps', n: '09', group: 'Apps', title: 'Custom Web Apps & ERP Workflows', summary: 'Business apps, client portals and process automation.',
+    time: 'Custom scope', timeNote: 'quoted',
+    desc: 'Full-stack web applications and ERP workflows that replace spreadsheets and manual steps, connected to the tools you already use.',
+    tech: 'Custom Frappe / ERPNext apps and DocTypes (your custom records and forms), React / Next.js portals, API pipelines, cloud DevOps.',
+    price: 'Quoted after scoping',
+    features: ['Custom ERP apps and business process automations', 'Client portals & dashboards your customers can log in to', 'Secure integrations with your other systems & managed servers'],
+    link: { href: cal, label: 'Discuss a custom app', cal: true },
+  },
+  {
+    id: 'svc-seo-headless', n: '10', group: 'Apps', title: 'SEO-Ready Headless Builds', summary: 'Job boards, directories and big catalogues built to be crawled.',
+    time: '6–10 weeks', timeNote: 'typical',
+    desc: 'Database-driven sites such as job boards, directories, event platforms and large catalogues, built so Google can read every page from day one.',
+    tech: 'Next.js / Astro with server-rendered pages, dynamic sitemaps and per-page JobPosting, Event, LocalBusiness and Product schema.',
+    price: 'From $4,500 / ₹2,50,000',
+    features: ['Pages Google can crawl without running scripts', 'Rich-result markup on every page type', 'Controls for thin or expired pages', 'Search Console and monitoring wired in at launch'],
+    link: { href: '/services/seo-ready-headless-development', label: 'Explore SEO-ready Headless Builds' },
   },
 ];
 const problems = [
@@ -79,6 +106,7 @@ const problems = [
   { label: "I don't trust my analytics", to: 'svc-analytics' },
   { label: 'My store is slow', to: 'svc-speed' },
   { label: 'I need a store', to: 'svc-shopify' },
+  { label: 'I need a landing page', to: 'svc-landing' },
   { label: "Shopify can't do what I need", to: 'svc-headless' },
   { label: 'I want it to stay fast', to: 'svc-retainer' },
   { label: 'I need custom solutions', to: 'svc-apps' },
@@ -89,7 +117,7 @@ const problems = [
   <div class="sc-inner">
     <p class="sc-eyebrow"><span class="sc-rule" aria-hidden="true"></span>What We Build</p>
     <h2 class="sc-title">Specialized services for<br /><em>ambitious brands.</em></h2>
-    <p class="sc-sub">Open any service to see what's included, who it's for and how long it takes.</p>
+    <p class="sc-sub">Open any service to see what's included, how long it takes and what it starts at.</p>
 
     <div class="sc-problems">
       <p class="sc-problems-label">Start with your problem:</p>
@@ -99,7 +127,9 @@ const problems = [
     </div>
 
     <div class="sc-list">
-      {services.map((s) => (
+      {services.map((s, i) => (
+        <>
+        {(i === 0 || services[i - 1].group !== s.group) && <p class="sc-group">{s.group}</p>}
         <details class="sc-item" id={s.id} name="services">
           <summary>
             <span class="sc-num">{s.n}</span>
@@ -112,12 +142,15 @@ const problems = [
           </summary>
           <div class="sc-body">
             <p class="sc-desc">{s.desc}</p>
+            {s.tech && <p class="sc-tech"><strong>Under the hood:</strong> {s.tech}</p>}
             <ul class="sc-features">{s.features.map((f) => <li>{f}</li>)}</ul>
+            <p class="sc-price"><strong>{s.price}</strong>{s.price.startsWith('From') && <span> · {priceNote}</span>}</p>
             {s.link.cal
               ? <a href={s.link.href} data-cal-link="atul-bhatt-klickspell/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view"}' class="sc-link" style="cursor:pointer">{s.link.label} →</a>
               : <a href={s.link.href} class="sc-link">{s.link.label} →</a>}
           </div>
         </details>
+        </>
       ))}
     </div>
   </div>
@@ -195,6 +228,12 @@ const problems = [
   .sc-item[open] .sc-body { animation: sc-in .3s var(--ease); }
   @keyframes sc-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
   .sc-desc { font-size: 15px; line-height: 1.6; color: var(--text-light); }
+  .sc-group { margin: 28px 0 0; padding-bottom: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-light); }
+  .sc-group:first-child { margin-top: 0; padding-top: 16px; }
+  .sc-tech { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--text-light); }
+  .sc-tech strong { color: var(--text); font-weight: 600; }
+  .sc-price { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--text); }
+  .sc-price span { font-size: 12px; color: var(--text-light); }
   .sc-features { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
   .sc-features li { position: relative; padding-left: 22px; font-size: 14px; line-height: 20px; color: var(--text); }
   .sc-features li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }

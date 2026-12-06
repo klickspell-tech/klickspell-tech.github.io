@@ -341,3 +341,7 @@
 - Comparison table: less caricatured agency/freelance cells, "Honest advice. Referral partnerships disclosed." replaces "Unbiased"
 - Catalogue eyebrow "Core Engineering Capabilities" became "What We Build"; service titles now consistently Title Case; tool cards get their own badge (Estimator / Quiz)
 - Not done (needs Atul): FAQ price range, retainer "from" price, whether the page should lead with Shopify or the broader "web products" line
+- Follow-up (same branch): reframed the page around "web products" (hero sub, title, meta, schema). Catalogue now 10 services in three groups (Stores / Sites / Apps) with a new Landing Pages & Brand Sites entry (7-14 days), and a ninth chip "I need a landing page"
+- Jargon pass: each description is plain-English first; technical terms moved to an "Under the hood:" line, Core Web Vitals and schema glossed in brackets
+- Added indicative "From" prices in USD and INR per service plus a GST/final-quote note; same ranges quoted in the FAQ cost answer. Draft figures set by Atul (market-based, roughly half the first suggestion), not yet checked against ERP quotation history. Priced by scope, not location
+- Schema offer catalogue now lists SEO, analytics and SEO-ready headless services; FAQ "platforms" answer rewritten in plain language (`src/lib/faqs.ts`, also used on the home page)
