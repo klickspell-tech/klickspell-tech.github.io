@@ -16,7 +16,7 @@ export const defaultFaqs: FaqItem[] = [
   },
   {
     q: 'How much does a project cost?',
-    a: "Every project is scoped and quoted individually, with no surprise invoices. As a guide, landing pages start from $300 (₹20,000), Webflow sites from $1,000 (₹60,000), custom Shopify stores from $1,800 (₹1,00,000) and headless builds from $4,500 (₹2,50,000). Custom apps are quoted after scoping. Prices are set by scope, not location, and Indian clients pay GST on top. You'll know the full cost before we write a line of code.",
+    a: "Every project is scoped and quoted individually, with no surprise invoices. As a guide, landing pages start from ₹20,000 ($500), Webflow sites from ₹60,000 ($1,800), custom Shopify stores from ₹1,00,000 ($2,500) and headless builds from ₹3,00,000 ($6,000). Custom apps start from ₹75,000 ($1,000) and are quoted after scoping. We list prices in rupees for clients in India and in US dollars for everyone else, and Indian clients pay GST on top. You'll know the full cost before we write a line of code.",
   },
   {
     q: 'Will I be able to edit the site myself after launch?',

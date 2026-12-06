@@ -7,7 +7,7 @@ const canonical = "https://klickspell.com/services/performance-accessibility-ret
 
 // Pricing model (USD). Every price is estimated hours × the RATE band, so
 // repricing the whole page only needs RATE (or an hours figure) changed.
-const RATE = { min: 20, max: 30 };
+const RATE = { min: 50, max: 70 };
 const to25 = (n: number) => Math.round(n / 25) * 25;
 const priced = (hours: number) => ({ min: to25(hours * RATE.min), max: to25(hours * RATE.max), hours });
 
