@@ -8,7 +8,7 @@ export interface FaqItem { q: string; a: string }
 export const defaultFaqs: FaqItem[] = [
   {
     q: 'What platforms and stacks does Klickspell specialize in?',
-    a: 'We engineer across five primary verticals: Custom Shopify theme and Hydrogen headless development, Webflow for SaaS & marketing sites, Headless Commerce (Medusa.js + Cal.com integrations), High-Converting Lead Landing Pages, and Custom Web Applications / ERP Systems (Frappe/ERPNext).',
+    a: 'We build web products across five areas: custom Shopify stores (including Hydrogen headless), Webflow marketing sites, headless commerce (Medusa.js, Cal.com integrations), lead-generation landing pages, and custom web apps and ERP systems (Frappe/ERPNext). We also do technical SEO and analytics setup.',
   },
   {
     q: 'How long does a project take?',
@@ -16,7 +16,7 @@ export const defaultFaqs: FaqItem[] = [
   },
   {
     q: 'How much does a project cost?',
-    a: "Every project is scoped and quoted individually based on what you actually need, with no rigid packages or surprise invoices. You'll know the complete cost before we write a single line of code.",
+    a: "Every project is scoped and quoted individually, with no surprise invoices. As a guide, landing pages start from ₹20,000 ($500), Webflow sites from ₹60,000 ($1,800), custom Shopify stores from ₹1,00,000 ($2,500) and headless builds from ₹3,00,000 ($6,000). Custom apps start from ₹75,000 ($1,000) and are quoted after scoping. We list prices in rupees for clients in India and in US dollars for everyone else, and Indian clients pay GST on top. You'll know the full cost before we write a line of code.",
   },
   {
     q: 'Will I be able to edit the site myself after launch?',

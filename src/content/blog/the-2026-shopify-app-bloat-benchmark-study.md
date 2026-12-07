@@ -109,4 +109,4 @@ You do not have to delete your marketing stack to pass Core Web Vitals. The solu
 2. **Purge Zombie Code**: Remove orphaned Liquid snippets left behind by uninstalled apps ([read our step-by-step zombie code removal guide](/blog/how-to-remove-zombie-shopify-app-code)).
 3. **Guard Against Bot Cloaking**: Avoid cheap Fiverr speed gigs that fake scores with bot-sniffing scripts instead of fixing real user latency.
 
-If you want our engineering team to audit and optimize your store with a 90+ mobile target agreed in writing, [explore our Shopify Speed Optimization service](/services/shopify-speed-optimization) or [book a 30-minute diagnostic call with Atul Bhatt](https://cal.com/atul-bhatt-klickspell/30min).
+If you want our engineering team to audit and optimize your store with a mobile speed target agreed in writing, [explore our Shopify Speed Optimization service](/services/shopify-speed-optimization) or [book a 30-minute diagnostic call with Atul Bhatt](https://cal.com/atul-bhatt-klickspell/30min).

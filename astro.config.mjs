@@ -24,7 +24,8 @@ export default defineConfig({
   site: 'https://klickspell.com',
   redirects: {
     '/work/the-blissful-soul': '/work/pragya-vijh',
-    '/blog/how-we-achieved-a-99-pagespeed-score-a-real-world-web-performance-case-study-3e3n': '/blog/how-we-achieved-99-pagespeed-score-case-study'
+    '/blog/how-we-achieved-a-99-pagespeed-score-a-real-world-web-performance-case-study-3e3n': '/blog/how-we-achieved-99-pagespeed-score-case-study',
+    '/blog/why-whatsapp-web-doesn-t-work-without-whatsapp-on-your-mobile-app-fh3': '/blog/why-whatsapp-web-doesnt-work-without-whatsapp-on-your-mobile-app'
   },
   build: {
     format: 'file',

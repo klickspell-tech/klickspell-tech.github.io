@@ -40,32 +40,31 @@ const serviceSchema = {
   }
 };
 
-// The six questions in this page's Figma frame (524:223). They are the Speed page's questions
-// for now: the design below the hero hasn't been given headless copy yet.
+// Headless questions; the FAQ markup below is built from this same list.
 const faqs = [
   {
-    "q": "Do you guarantee a 90+ Mobile PageSpeed score?",
-    "a": "Not blindly. Some apps, embeds and third-party scripts set a ceiling that no one can engineer past. What we do guarantee is the target we agree after auditing your store: it's written into the proposal, and if we miss it because of our code or recommendations, we keep optimizing at no extra cost. We also measure real-user Core Web Vitals, not just the lab score."
+    "q": "Does my store actually need headless?",
+    "a": "Most stores don't. If Shopify's themes and apps do what you need, a custom Shopify theme is faster to build and cheaper to run. Headless makes sense when your store needs things a theme can't do well: products and bookings in one checkout, product configurators, B2B or wholesale pricing rules, or a backend you want to own outright. We'll tell you on the first call if headless isn't worth it for you."
   },
   {
-    "q": "How does Klickspell differ from cheap '90+ speed' optimization gigs on Fiverr?",
-    "a": "Cheap speed services often use bot cloaking scripts that detect Google Lighthouse bots and hide all apps from testing tools while real human visitors still experience 5+ seconds of lag. Klickspell never uses bot tricks: we refactor Liquid directly, purge zombie app scripts, conditionally load assets, and measure success through real-user Chrome UX Report (CrUX) Core Web Vitals."
+    "q": "Medusa.js or Shopify Hydrogen: which one do you use?",
+    "a": "It depends on where you want your store to live. Shopify Hydrogen keeps Shopify's admin, checkout and apps and gives you a fully custom storefront; we built Noukai Tokyo this way. Medusa.js is an open-source commerce engine you host and own, with no platform fees and no limits on custom logic; Pragya Vijh runs on Medusa v2 with a Next.js storefront."
   },
   {
-    "q": "Will optimizing store speed break our marketing or tracking apps?",
-    "a": "No. We never delete essential tracking scripts like Meta Pixel, TikTok Pixel, Klaviyo, or Google Analytics. Instead, we schedule third-party scripts to run during idle time or after key user interactions, keeping analytics accurate while freeing up the main thread."
+    "q": "How long does a headless build take, and what does it cost?",
+    "a": "Most headless builds take 6 to 10 weeks. Prices start from ₹3,00,000 in India and $6,000 elsewhere, and every project is quoted on its scope after a free call, with milestones agreed in writing."
   },
   {
-    "q": "Do you work on our live production store?",
-    "a": "Never. All engineering, refactoring, and benchmarking is executed in an unpublished duplicate preview theme. Your live customers and checkout will experience zero downtime or disruption until you personally test and approve the speed improvements."
+    "q": "Can our team still edit pages and products without a developer?",
+    "a": "Yes. We connect a headless CMS such as Strapi for pages, banners and editorial content, and products are managed in the commerce admin (Medusa or Shopify). Your team keeps editing; developers are only needed for new features."
   },
   {
-    "q": "How long does a Shopify speed sprint take?",
-    "a": "A standard speed sprint takes 2 to 3 weeks from initial diagnostic audit to final production theme handover."
+    "q": "Will we lose Google rankings when we move to headless?",
+    "a": "Not if the move is planned. Pages are rendered on the server so Google reads full HTML, every old URL is redirected to its new address, and sitemaps and structured data are in place on launch day. We then watch Search Console after launch to catch anything that slipped."
   },
   {
-    "q": "Why shouldn't I just use a Shopify speed optimization app?",
-    "a": "Speed optimizer apps typically inject heavy JavaScript that hides DOM elements or preloads resources indiscriminately. They often \"trick\" desktop synthetic tests while worsening real-world mobile CPU load and charging you a monthly subscription. We fix the underlying source code cleanly with zero recurring app fees."
+    "q": "Who owns the code and hosting?",
+    "a": "You do. The repository, hosting (for example Vercel or Cloudflare) and every service account are set up in your name, with documentation so any developer can work on it later. We build for your independence, not your dependence on us."
   }
 ];
 
@@ -108,33 +107,30 @@ const schemas = [serviceSchema, faqSchema, breadcrumbSchema];
         sm: '/assets/headless/commerce-orbit-sm.webp', smW: 760, smH: 652,
       }}
       title="Beyond templates.<br />Built for complex commerce."
-      sub="When Shopify hits its limits, we build flexible headless commerce with Medusa.js and Next.js—without platform fees."
+      sub="When Shopify themes hit their limits, we build custom headless storefronts on Medusa.js or Shopify Hydrogen, around how your business sells."
       primary={{ label: 'Discuss Your Headless Architecture →' }}
       secondary={{ label: 'See Pragya Vijh Case Study →', href: '/work/pragya-vijh' }}
       stats={[
-        { label: 'Backend Engine', value: 'Medusa.js', note: 'Open-source modular Node.js architecture' },
-        { label: 'Platform Rent', value: '$0 / Month', note: 'Zero GMV tax or $2k/mo enterprise lock-in' },
+        { label: 'Commerce Engine', value: 'Medusa or Hydrogen', note: "Own your backend, or keep Shopify's admin and checkout" },
+        { label: 'Platform Fees', value: '$0 on Medusa', note: 'Open source and self-hosted; Hydrogen runs on your Shopify plan' },
         { label: 'Frontend Speed', value: 'Fast LCP', note: "Aiming well inside Google's 2.5s \"good\" range, with edge caching" },
         { label: 'Integrations', value: 'Custom API', note: 'Cal.com, ERPs, Stripe, and custom webhooks' },
       ]}
     />
 
-    <!-- Below the hero: every section of the Figma frame (524:223), in its order. The design
-         still carries the Speed page's copy here (only the first eyebrow says "Headless"). -->
-
     <!-- HEADLESS CAPABILITIES -->
     <ServiceFeatures
       eyebrow="Headless Capabilities"
-      title="What it takes to make"
-      titleEm="your store faster."
-      sub="We fix the code slowing your store down for faster browsing and smoother checkouts."
+      title="What goes into a"
+      titleEm="headless build."
+      sub="Everything a custom storefront needs to sell, not just to look good."
       items={[
-        { tag: 'Asset & Font Tuning', title: 'Next-Gen Media & Local Fonts', text: 'We convert oversized raster assets to modern WebP formats, eliminate layout shifts with explicit aspect ratios, and replace external render-blocking Google Font chains with self-hosted, preloaded variable fonts.' },
-        { tag: 'Script Rescheduling', title: 'App Bloat & Pixel Decoupling', text: 'Klaviyo, Gorgias, reviews, and ad pixels freeze mobile CPUs. We implement intelligent script scheduling that delays non-critical tags until user engagement, keeping tracking 100% accurate while freeing the main thread.' },
-        { tag: 'Critical CSS & DOM', title: 'Eliminating Render-Blocking Chains', text: 'We extract and inline critical above-the-fold CSS styles, prune unused vendor styles, and streamline bloated DOM nesting so mobile browsers can paint your hero section much sooner.' },
-        { tag: 'Layout Shift Eradication', title: 'CLS Zeroing & Fluid Typography', text: "Unexpected jumps during page load destroy user trust and fail Google's Core Web Vitals. We reserve space for banners, popups, and dynamic app widgets so the layout remains rock-solid." },
-        { tag: 'Zero Downtime Testing', title: 'Staged QA & Device Testing', text: 'Every change is implemented in an isolated theme environment. We audit your checkout, cart drawers, currency converters, and subscription flows on physical iOS and Android devices before anything touches production.' },
-        { tag: 'Handover & Monitoring', title: 'Full Autonomy & Long-Term Maintenance', text: 'We provide a video walkthrough of every change and a checklist for your marketing team on how to upload future banners and install new apps without hurting your hard-earned 90+ score.' },
+        { tag: 'Commerce Engine', title: 'Medusa.js or Shopify Hydrogen', text: "We pick the engine for your business: Medusa.js when you want to own the backend with no platform fees, Shopify Hydrogen when you'd rather keep Shopify's admin, checkout and apps." },
+        { tag: 'Storefront', title: 'Next.js Pages Served from the Edge', text: 'A Next.js or Hydrogen storefront with server-rendered pages, served close to your customers from Cloudflare, Vercel or Shopify Oxygen.' },
+        { tag: 'Custom Checkout', title: 'One Cart for Products and Services', text: 'Bundles, gift rules, B2B pricing and bookings in the same checkout. For Pragya Vijh, healing crystals and live consultations are paid for in one cart.' },
+        { tag: 'Integrations', title: 'Bookings, Payments and ERPs', text: 'Cal.com scheduling, payment gateways, GST invoices, WhatsApp reminders and ERP sync, connected through custom APIs and webhooks.' },
+        { tag: 'Content Editing', title: 'A CMS Your Team Can Use', text: "Pages, banners and stories live in a headless CMS such as Strapi, so your marketing team doesn't wait on a developer for every change." },
+        { tag: 'Launch & Handover', title: 'SEO-Safe Migration and Full Ownership', text: 'Old URLs redirected, sitemaps and structured data ready at launch, then the code, documentation and hosting accounts handed over to you.' },
       ]}
     />
 
@@ -142,51 +138,51 @@ const schemas = [serviceSchema, faqSchema, breadcrumbSchema];
     <ServiceCaseStudy
       boxed
       eyebrow="Proven Authority"
-      titleHtml="We don't preach speed.<br /><em>We <i>engineer it daily.</i></em>"
-      textHtml="We recently audited and optimized Klickspell itself from the low 70s to a flawless <strong>98/100 on Mobile</strong> and <strong>99/100 on Desktop</strong> with 0ms Total Blocking Time and zero third-party dependencies.<br />The exact same principles applied to California skincare brand <strong>Jaxon Lane</strong> and modern DTC brands are deployed to supercharge your store."
-      caseHref="/work/jaxon-lane"
-      caseLabel="Read Full Case Study →"
-      liveHref="/blog/how-we-achieved-99-pagespeed-score-case-study"
-      liveLabel="Read Technical Playbook →"
+      titleHtml="We don't just pitch headless.<br /><em>We <i>run it in production.</i></em>"
+      textHtml="For <strong>Pragya Vijh</strong> we replaced a plugin-heavy WordPress site with Next.js 14, Medusa v2 and Strapi, and put healing crystals and live astrology consultations into one checkout. Bookings, payment, the meeting link and WhatsApp reminders now run without manual work.<br />For Japanese skincare brand <strong>Noukai Tokyo</strong> we built a Shopify Hydrogen storefront on Oxygen with scroll-driven 3D product views."
+      caseHref="/work/pragya-vijh"
+      caseLabel="Read Pragya Vijh Case Study →"
+      liveHref="/work/noukai-tokyo"
+      liveLabel="Read Noukai Tokyo Case Study →"
       liveExternal={false}
-      img={{ src: '/assets/projects/jaxon-lane.webp', alt: 'Jaxon Lane Shopify store optimized by Klickspell', width: 2994, height: 2046 }}
+      img={{ src: '/assets/projects/pragya-vijh.webp', alt: 'Pragya Vijh headless store built by Klickspell on Next.js and Medusa', width: 2560, height: 1600 }}
     />
 
-    <!-- WHY SPEED MATTERS (every figure links to its source) -->
+    <!-- RESULTS (figures from the Pragya Vijh case study) -->
     <ServiceStats
-      eyebrow="Why speed matters"
-      title="The numbers behind"
-      titleEm="the decision."
+      eyebrow="Real results"
+      title="One headless build,"
+      titleEm="six months live."
       stats={[
-        { value: '2.5×', text: 'higher e-commerce conversion rate for sites that load in 1 second than for sites that load in 5 seconds.', source: 'Portent, 2022 (100M+ page views)', href: 'https://www.portent.com/blog/analytics/research-site-speed-hurting-everyone.htm' },
-        { value: '+8.4%', text: 'retail conversions from a 0.1-second faster mobile site, across 37 brands.', source: 'Deloitte & Google, Milliseconds Make Millions', href: 'https://web.dev/case-studies/milliseconds-make-millions' },
-        { value: '+8%', text: 'sales for Vodafone after improving Largest Contentful Paint by 31% in an A/B test.', source: 'web.dev, Vodafone case study', href: 'https://web.dev/case-studies/vodafone' },
+        { value: '273', text: 'paid orders in the first six months after launch, across crystals and consultations.', source: 'Pragya Vijh case study, Apr – Oct 2026', href: '/work/pragya-vijh' },
+        { value: '₹1,082', text: 'average order value over the same six months.', source: 'Pragya Vijh case study, Apr – Oct 2026', href: '/work/pragya-vijh' },
+        { value: '15%', text: 'of customers came back to buy again.', source: 'Pragya Vijh case study, Apr – Oct 2026', href: '/work/pragya-vijh' },
       ]}
-      cta={{ label: 'Calculate Your App Bloat →', href: '/speed' }}
+      cta={{ label: 'Read the Full Case Study →', href: '/work/pragya-vijh' }}
     />
 
     <!-- ENGINEERING INTEGRITY -->
     <ServiceIntegrity
       eyebrow="Engineering Integrity"
-      title="Real core web vitals vs."
-      titleEm="Cheap “90+ score” Cloaking scams"
-      sub="Many speed optimizers game performance scores instead of fixing real issues. Here's how to spot the difference."
+      title="Headless built to last vs."
+      titleEm="headless for its own sake"
+      sub="A custom storefront is a big commitment. Here's how to tell a build that pays off from one that becomes a burden."
       bad={{
-        title: 'What Cheap "90+ Speed" Services Do',
+        title: 'What Rushed Headless Builds Do',
         points: [
-          { label: 'Bot Cloaking', text: 'Injects scripts that detect Google Lighthouse bots and disable Klaviyo, Meta Pixel, and apps exclusively during synthetic tests.' },
-          { label: 'Zero Real Speed', text: 'Real shoppers on 4G mobile devices still wait 5 to 8 seconds for pages to render.' },
-          { label: 'Broken Tracking', text: 'Often causes severe tracking drop-offs, misattributed revenue, and broken Meta/TikTok pixel events.' },
-          { label: 'CrUX Failure', text: "Fails Google's real-user field data (Chrome UX Report), failing search ranking boosts." },
+          { label: 'Empty Pages at First', text: 'Pages render only in the browser, so search engines and slow phones see an empty shell before anything loads.' },
+          { label: 'Developer for Every Edit', text: 'No CMS, so every banner, price or page change needs a developer and a deploy.' },
+          { label: 'Broken Old URLs', text: 'Old links stop working at launch because nobody mapped redirects, and search traffic built over years drops.' },
+          { label: 'Agency Lock-In', text: "Code, hosting and accounts stay with the agency, so leaving means a rebuild." },
         ],
       }}
       good={{
         title: 'The Klickspell Architectural Standard',
         points: [
-          { label: 'Direct Code Refactoring', text: 'Purges orphaned "zombie" Liquid snippets and dead asset requests left by uninstalled apps.' },
-          { label: 'Conditional Scheduling', text: 'Loads review widgets and chat widgets only on pages and interaction moments when needed.' },
-          { label: '100% Tracking Integrity', text: 'All marketing pixels and analytics fire accurately without blocking critical initial paint.' },
-          { label: 'Passed Real-User CrUX', text: 'Delivers sub-second LCP and near-zero TBT for actual human customers on real mobile devices.' },
+          { label: 'Server-Rendered Pages', text: 'Every product and category page arrives as full HTML that Google and slow phones can read straight away.' },
+          { label: 'Editable by Your Team', text: 'A headless CMS for pages and products, set up around how your team already works.' },
+          { label: 'Redirects Mapped Before Launch', text: 'Every old URL points to its new home, with sitemaps and structured data ready on day one.' },
+          { label: 'You Own Everything', text: 'Your repository, your hosting and your accounts, with documentation so any developer can take over.' },
         ],
       }}
     />
@@ -196,8 +192,8 @@ const schemas = [serviceSchema, faqSchema, breadcrumbSchema];
 
     <!-- CLOSING CTA -->
     <ServiceCtaBand
-      title="Ready for a store that loads instantly? Let's audit your speed."
-      sub="Book a free 30-minute diagnostic call with lead engineer Atul Bhatt. We will inspect your live store, identify your biggest bottlenecks, and give you an exact speed roadmap."
+      title="Is Shopify holding your store back? Let's map your headless build."
+      sub="Book a free 30-minute call with lead engineer Atul Bhatt. We'll look at what your store needs to do, tell you honestly whether headless is worth it, and outline the stack, timeline and cost."
     />
   </main>
 
