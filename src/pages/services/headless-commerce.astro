@@ -44,11 +44,11 @@ const serviceSchema = {
 // for now: the design below the hero hasn't been given headless copy yet.
 const faqs = [
   {
-    "q": "Do you guarantee a 90+ Mobile PageSpeed score?",
+    "q": "Do you guarantee a specific Mobile PageSpeed score?",
     "a": "Not blindly. Some apps, embeds and third-party scripts set a ceiling that no one can engineer past. What we do guarantee is the target we agree after auditing your store: it's written into the proposal, and if we miss it because of our code or recommendations, we keep optimizing at no extra cost. We also measure real-user Core Web Vitals, not just the lab score."
   },
   {
-    "q": "How does Klickspell differ from cheap '90+ speed' optimization gigs on Fiverr?",
+    "q": "How does Klickspell differ from cheap speed optimization gigs on Fiverr?",
     "a": "Cheap speed services often use bot cloaking scripts that detect Google Lighthouse bots and hide all apps from testing tools while real human visitors still experience 5+ seconds of lag. Klickspell never uses bot tricks: we refactor Liquid directly, purge zombie app scripts, conditionally load assets, and measure success through real-user Chrome UX Report (CrUX) Core Web Vitals."
   },
   {
@@ -130,7 +130,7 @@ const schemas = [serviceSchema, faqSchema, breadcrumbSchema];
       sub="We fix the code slowing your store down for faster browsing and smoother checkouts."
       items={[
         { tag: 'Asset & Font Tuning', title: 'Next-Gen Media & Local Fonts', text: 'We convert oversized raster assets to modern WebP formats, eliminate layout shifts with explicit aspect ratios, and replace external render-blocking Google Font chains with self-hosted, preloaded variable fonts.' },
-        { tag: 'Script Rescheduling', title: 'App Bloat & Pixel Decoupling', text: 'Klaviyo, Gorgias, reviews, and ad pixels freeze mobile CPUs. We implement intelligent script scheduling that delays non-critical tags until user engagement, keeping tracking 100% accurate while freeing the main thread.' },
+        { tag: 'Script Rescheduling', title: 'App Bloat & Pixel Decoupling', text: 'Klaviyo, Gorgias, reviews, and ad pixels freeze mobile CPUs. We implement intelligent script scheduling that delays non-critical tags until user engagement, keeping tracking accurate while freeing the main thread.' },
         { tag: 'Critical CSS & DOM', title: 'Eliminating Render-Blocking Chains', text: 'We extract and inline critical above-the-fold CSS styles, prune unused vendor styles, and streamline bloated DOM nesting so mobile browsers can paint your hero section much sooner.' },
         { tag: 'Layout Shift Eradication', title: 'CLS Zeroing & Fluid Typography', text: "Unexpected jumps during page load destroy user trust and fail Google's Core Web Vitals. We reserve space for banners, popups, and dynamic app widgets so the layout remains rock-solid." },
         { tag: 'Zero Downtime Testing', title: 'Staged QA & Device Testing', text: 'Every change is implemented in an isolated theme environment. We audit your checkout, cart drawers, currency converters, and subscription flows on physical iOS and Android devices before anything touches production.' },
@@ -169,10 +169,10 @@ const schemas = [serviceSchema, faqSchema, breadcrumbSchema];
     <ServiceIntegrity
       eyebrow="Engineering Integrity"
       title="Real core web vitals vs."
-      titleEm="Cheap “90+ score” Cloaking scams"
+      titleEm="Cheap score-hacking scams"
       sub="Many speed optimizers game performance scores instead of fixing real issues. Here's how to spot the difference."
       bad={{
-        title: 'What Cheap "90+ Speed" Services Do',
+        title: 'What Cheap "Guaranteed Score" Services Do',
         points: [
           { label: 'Bot Cloaking', text: 'Injects scripts that detect Google Lighthouse bots and disable Klaviyo, Meta Pixel, and apps exclusively during synthetic tests.' },
           { label: 'Zero Real Speed', text: 'Real shoppers on 4G mobile devices still wait 5 to 8 seconds for pages to render.' },
@@ -185,8 +185,8 @@ const schemas = [serviceSchema, faqSchema, breadcrumbSchema];
         points: [
           { label: 'Direct Code Refactoring', text: 'Purges orphaned "zombie" Liquid snippets and dead asset requests left by uninstalled apps.' },
           { label: 'Conditional Scheduling', text: 'Loads review widgets and chat widgets only on pages and interaction moments when needed.' },
-          { label: '100% Tracking Integrity', text: 'All marketing pixels and analytics fire accurately without blocking critical initial paint.' },
-          { label: 'Passed Real-User CrUX', text: 'Delivers sub-second LCP and near-zero TBT for actual human customers on real mobile devices.' },
+          { label: 'Tracking Stays Intact', text: 'All marketing pixels and analytics fire accurately without blocking critical initial paint.' },
+          { label: 'Measured on Real-User CrUX', text: 'Success is judged on Core Web Vitals from real shoppers on real mobile devices, not a lab score.' },
         ],
       }}
     />
