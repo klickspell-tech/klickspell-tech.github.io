@@ -669,7 +669,7 @@ const schemas = [webAppSchema, breadcrumbSchema];
           fcp: '1.2 s',
           cls: '0.00',
           status: 'good',
-          verdict: 'Official Google PageSpeed: 98/100 · 0ms Total Blocking Time · Sub-Second Loading',
+          verdict: 'Official Google PageSpeed: 98/100 · 0ms Total Blocking Time · 1.4 s LCP',
           apps: [],
           scripts: ['Self-Hosted Variable Fonts', 'Inlined Critical CSS', 'Zero Blocking Trackers', 'Modern Clean Architecture']
         }
@@ -847,7 +847,7 @@ const schemas = [webAppSchema, breadcrumbSchema];
               cls: clsVal,
               status: score >= 90 ? 'good' : score >= 50 ? 'average' : 'poor',
               verdict: clean === 'klickspell.com'
-                ? `Live Google PageSpeed Result: ${score}/100 · ${tbtVal} Total Blocking Time · Sub-Second Loading`
+                ? `Live Google PageSpeed Result: ${score}/100 · ${tbtVal} Total Blocking Time · ${lcpVal} LCP`
                 : (score >= 90 ? `Live Google PageSpeed: ${score}/100 · Optimal Mobile Core Web Vitals` : `Live Google PageSpeed: ${score}/100 · Performance Bottlenecks Detected`),
               apps: matchedApps,
               scripts: scriptNames
