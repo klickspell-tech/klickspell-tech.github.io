@@ -171,6 +171,27 @@ Then we saw the banner on the dashboard. It says the store must use one of Shopi
 
 We didn't create any plans. Nothing was saved, and the store still has zero subscription plans.
 
+**Update, 11 December:** their support got back to us the same day, which I honestly didn't expect 😅. Here's what they told us:
+
+- India isn't handled inside the normal app at all. There's a separate "manual" module for Indian stores, and their team does the onboarding with you.
+- That module supports **Razorpay only**. No PayU.
+- Subscription orders go through their own Razorpay checkout, and one-time orders stay on GoKwik. So it's Pattern A, which is what we were aiming for anyway.
+- On each renewal, the app debits the customer and creates the Shopify order.
+- For Indian stores there's a single plan: $19 a month, no limit on orders, and a 2-week free trial.
+- They'll help us test the whole flow before it goes live.
+
+So the banner we saw on the dashboard was about the normal app, not the India setup. And at $19 a month with a trial, it's a lot easier to justify for a meetup pilot than StackBack's listed price.
+
+> The client already has Razorpay, so "no PayU" isn't a blocker on its own. We still need Razorpay to confirm that recurring payments are actually switched on for their account.
+
+What the email didn't answer clearly:
+
+- Whether the mandate can be UPI AutoPay and card, or only one of them.
+- Whether build-your-own boxes work with this India setup. We asked, but the reply listed features (bundles, quantity breaks) instead of answering that directly.
+- Whether 45 and 60 day cycles work on the Razorpay mandate side.
+
+They've offered a call, and these are the questions we'll take into it.
+
 ### StackBack
 
 StackBack is built in Mumbai specifically for Indian stores, and on paper it's the closest match to Pattern A. It has its own checkout for the mandate, claims to work alongside GoKwik, and lists build-your-own boxes, prepaid plans and a full customer portal.
@@ -235,6 +256,7 @@ I'll add to this as things happen.
 - Easy Subscriptions installed and explored. Blocked on the gateway, waiting on their support.
 - StackBack demo requested. Edesy kept as backup, pending client approval.
 - Go/no-go set for Monday 14 December, 6 pm.
+- Later the same day, Easy Subscriptions replied. India runs on a separate manual module with Razorpay only, its own checkout for subscriptions, GoKwik kept for one-time orders, $19 a month with a 2-week trial. Still open: UPI AutoPay vs card, boxes, and 45/60-day cycles. Easy Subscriptions goes from "blocked" to the strongest option so far, pending a call.
 
 Next update after the vendor calls and the go/no-go.
 

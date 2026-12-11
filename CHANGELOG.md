@@ -373,3 +373,4 @@
 - Client anonymised ("an Indian D2C brand that sells compostable household essentials"); GoKwik/Razorpay/Cashfree referral disclosure included
 - Website-side edits: added link to the three-way checkout comparison in the disclosure; reworded heading "The payments problem nobody mentions in the tutorials" and "a trap" per the writing guide
 - Not yet approved for publishing: author/byline, client identifiability and several facts (RBI limits, Shopify Payments in India, StackBack pricing, Edesy claims) still need checking. Living post: bump `updatedDate` and the progress log on each update
+- Update (same day): Easy Subscriptions support replied. Post's Easy Subscriptions section gets an "Update, 11 December" block (India = separate manual module, Razorpay only, own checkout for subscriptions, GoKwik for one-time, $19/month, 2-week trial, testing support; open questions on UPI vs card, boxes, 45/60-day cycles) and a progress-log line
