@@ -5,7 +5,7 @@ pubDate: 2026-12-11T00:00:00.000Z
 updatedDate: 2026-12-11T00:00:00.000Z
 tags: ["Shopify", "Subscriptions", "UPI AutoPay", "E-Mandate", "India", "Payments", "Case Study"]
 canonicalUrl: "https://klickspell.com/blog/shopify-subscriptions-india-upi-autopay-case-study"
-readingTime: "14 min read"
+readingTime: "16 min read"
 ---
 
 A client of ours, an Indian D2C brand that sells compostable household essentials on Shopify, asked us for something that sounds simple. Let customers subscribe. Pick your products, pick how often, and the order keeps coming without you thinking about it.
@@ -190,7 +190,31 @@ What the email didn't answer clearly:
 - Whether build-your-own boxes work with this India setup. We asked, but the reply listed features (bundles, quantity breaks) instead of answering that directly.
 - Whether 45 and 60 day cycles work on the Razorpay mandate side.
 
-They've offered a call, and these are the questions we'll take into it.
+They offered a call the same day. We said not yet. With a meetup a week away, I'd rather have answers in writing that I can check against later than a friendly call where everything sounds possible. So we sent them 15 questions grouped by topic: setup and access, mandates, orders, the customer journey, and what happens if we leave. The call can come after, once it's only about setup.
+
+#### Wait, won't we pay for two checkouts?
+
+This was the first question from our side once the reply came in. The store already pays for GoKwik. Now subscriptions would go through a Razorpay checkout. Are we paying twice?
+
+Mostly no, as far as we can tell. Gateway and checkout fees are charged per transaction, not per checkout you have installed. Each order goes through exactly one route:
+
+| Order type | Route | What it costs |
+|---|---|---|
+| One-time | GoKwik checkout, PayU behind it | Same as today |
+| Subscription | Easy Subscriptions checkout, Razorpay behind it | Razorpay's fee on that payment, plus the app's $19 a month |
+
+A subscription order never touches GoKwik, so GoKwik shouldn't be charging for it. And Razorpay wasn't new for this store. It was already set up as one of their gateways.
+
+But there are a few places where extra cost could still sneak in, and we don't have answers to these yet:
+
+- Their reply mentioned **Razorpay Magic Checkout**. That's Razorpay's own one-click checkout, a separate product with its own fee. If the subscription flow needs it switched on, that really would be a second checkout to pay for. If it only needs the normal Razorpay gateway with recurring payments, it isn't.
+- Shopify charges its own fee (2% on the Basic plan) when an order is paid through a gateway that isn't Shopify Payments. GoKwik orders avoid it because of how they get created in Shopify ([I explained that in the GoKwik post](/blog/gokwik-checkout-rto-reduction-shopify-india)). Whether subscription orders avoid it depends on how the app creates them.
+- Recurring payments on Razorpay may not cost the same as a normal payment. We need to check the client's own Razorpay pricing.
+- The client's GoKwik contract. If it has a minimum monthly fee, moving some orders off GoKwik doesn't make that number smaller.
+
+> If you're in the same spot: before you sign up for any subscription app in India, ask which payment product it needs on the gateway side. "Works with Razorpay" can mean very different things on your bill.
+
+The cost you can't put a number on is that the client will now have two payment dashboards to reconcile. For a pilot with a few dozen subscribers, I think that's fine.
 
 ### StackBack
 
@@ -257,6 +281,7 @@ I'll add to this as things happen.
 - StackBack demo requested. Edesy kept as backup, pending client approval.
 - Go/no-go set for Monday 14 December, 6 pm.
 - Later the same day, Easy Subscriptions replied. India runs on a separate manual module with Razorpay only, its own checkout for subscriptions, GoKwik kept for one-time orders, $19 a month with a 2-week trial. Still open: UPI AutoPay vs card, boxes, and 45/60-day cycles. Easy Subscriptions goes from "blocked" to the strongest option so far, pending a call.
+- Decided to get answers in writing before any call, and sent 15 follow-up questions with a Saturday 12 December deadline. Also worked through whether running two checkouts means paying twice (short version: mostly no, with four things still to check).
 
 Next update after the vendor calls and the go/no-go.
 
