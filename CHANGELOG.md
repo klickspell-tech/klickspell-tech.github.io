@@ -369,7 +369,7 @@
 ## 2026-12-11 · Claude
 
 ### New living post: Shopify subscriptions in India (branch `rohit`)
-- Added `src/content/blog/shopify-subscriptions-india-upi-autopay-case-study.md`, drafted from the Bambrew session's research. Covers requirement gaps, the three design decisions (singles only, no discount stacking, separate subscription checkout), why Shopify-native subscriptions don't work with Indian gateways, RBI e-mandates / UPI AutoPay, app POCs (Easy Subscriptions, StackBack, Edesy), fallbacks and a progress log. 7 tooltip terms with glossary
+- Added `src/content/blog/shopify-subscriptions-india-upi-autopay-case-study.md`, drafted from a parallel session's research on a client subscription build. Covers requirement gaps, the three design decisions (singles only, no discount stacking, separate subscription checkout), why Shopify-native subscriptions don't work with Indian gateways, RBI e-mandates / UPI AutoPay, app POCs (Easy Subscriptions, StackBack, Edesy), fallbacks and a progress log. 7 tooltip terms with glossary
 - Client anonymised ("an Indian D2C brand that sells compostable household essentials"); GoKwik/Razorpay/Cashfree referral disclosure included
 - Website-side edits: added link to the three-way checkout comparison in the disclosure; reworded heading "The payments problem nobody mentions in the tutorials" and "a trap" per the writing guide
 - Not yet approved for publishing: author/byline, client identifiability and several facts (RBI limits, Shopify Payments in India, StackBack pricing, Edesy claims) still need checking. Living post: bump `updatedDate` and the progress log on each update
