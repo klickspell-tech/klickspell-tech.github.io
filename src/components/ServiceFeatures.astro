@@ -9,11 +9,22 @@ interface Props {
   titleEm: string;
   sub: string;
   items: Item[];
+  /** max width of the intro copy in px (default 785) */
+  subMax?: number;
+  /** desktop: space between the intro copy and the cards in px (default 80) */
+  gridGap?: number;
+  /** tablet/desktop: space under the cards in px (default 56–80), e.g. when a panel follows */
+  padBottom?: number;
 }
-const { eyebrow = 'Our Capabilities', title, titleEm, sub, items } = Astro.props;
+const { eyebrow = 'Our Capabilities', title, titleEm, sub, items, subMax, gridGap, padBottom } = Astro.props;
+const vars = [
+  subMax ? `--sub-max: ${subMax}px` : '',
+  gridGap ? `--grid-gap: ${gridGap}px` : '',
+  padBottom ? `--pad-b: ${padBottom}px` : '',
+].filter(Boolean).join('; ') || undefined;
 ---
 
-<section class="sf">
+<section class="sf" style={vars}>
   <div class="sf-inner">
     <p class="sf-eyebrow"><span class="sf-rule" aria-hidden="true"></span>{eyebrow}</p>
     <h2 class="sf-title">{title}<br /><em>{titleEm}</em></h2>
@@ -43,7 +54,7 @@ const { eyebrow = 'Our Capabilities', title, titleEm, sub, items } = Astro.props
     color: var(--text); margin: 16px 0 20px;
   }
   .sf-title em { font-style: italic; font-weight: 500; color: var(--text-light); }
-  .sf-sub { font-size: 16px; line-height: 1.5; color: var(--text-light); max-width: 785px; }
+  .sf-sub { font-size: 16px; line-height: 1.5; color: var(--text-light); max-width: var(--sub-max, 785px); }
 
   /* Bordered grid: 1px gaps over the line colour draw the inner dividers */
   .sf-grid {
@@ -56,7 +67,7 @@ const { eyebrow = 'Our Capabilities', title, titleEm, sub, items } = Astro.props
   .sf-text { margin-top: 9px; font-size: 16px; line-height: 1.5; color: var(--text-light); }
 
   @media (min-width: 641px) {
-    .sf-inner { padding: clamp(56px, 5.56vw, 80px) var(--pad); }
+    .sf-inner { padding: clamp(56px, 5.56vw, 80px) var(--pad) var(--pad-b, clamp(56px, 5.56vw, 80px)); }
     .sf-title { font-size: clamp(40px, 3.889vw, 56px); letter-spacing: -0.0207em; }
     .sf-sub { font-size: clamp(16px, 1.39vw, 20px); }
     .sf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 56px; }
@@ -66,7 +77,7 @@ const { eyebrow = 'Our Capabilities', title, titleEm, sub, items } = Astro.props
   /* Desktop: Figma 1440 frame — 20px titles, 16/24 body, 32px padding, 80px under the header */
   @media (min-width: 1000px) {
     .sf-title { margin-bottom: 20px; }
-    .sf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 80px; }
+    .sf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--grid-gap, 80px); }
     .sf-card { padding: 32px 32px 40px; }
     .sf-name { margin-top: 16px; font-size: clamp(18px, 1.39vw, 20px); line-height: 1.25; }
     .sf-text { margin-top: 9px; font-size: clamp(15px, 1.11vw, 16px); line-height: 1.5; }

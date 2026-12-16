@@ -8,7 +8,8 @@ interface Props {
   title: string;
   sub: string;
   primary: { label: string; href?: string };
-  secondary: { label: string; href: string };
+  /** without href the secondary button opens the cal.com booking, like the primary */
+  secondary: { label: string; href?: string };
   art?: { lg: string; lgW: number; lgH: number; sm: string; smW: number; smH: number };
   stats: Stat[];
   /** optional max width (px) of the copy column, when a design wraps the copy narrower */
@@ -55,7 +56,9 @@ const vars = [
           {primary.href
             ? <a href={primary.href} class="sd-btn sd-btn-primary">{primary.label}</a>
             : <a href="https://cal.com/atul-bhatt-klickspell/30min" data-cal-link="atul-bhatt-klickspell/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view"}' class="sd-btn sd-btn-primary" style="cursor:pointer">{primary.label}</a>}
-          <a href={secondary.href} class="sd-btn sd-btn-outline">{secondary.label}</a>
+          {secondary.href
+            ? <a href={secondary.href} class="sd-btn sd-btn-outline">{secondary.label}</a>
+            : <a href="https://cal.com/atul-bhatt-klickspell/30min" data-cal-link="atul-bhatt-klickspell/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view"}' class="sd-btn sd-btn-outline" style="cursor:pointer">{secondary.label}</a>}
         </div>
       </div>
 

@@ -2,6 +2,17 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
+import ServiceDetailHero from '../../components/ServiceDetailHero.astro';
+import ServiceFeatures from '../../components/ServiceFeatures.astro';
+import ServiceProcess from '../../components/ServiceProcess.astro';
+import ServiceCtaBand from '../../components/ServiceCtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { faqPageSchema } from '../../lib/faqs';
+
+// Layout from the Figma frame 561:34 (named "Custom SHOPIFY DEV" in the file): hero, drift
+// problem, numbers, three areas, ADA honestly and the comparison table. The sections after the
+// table (process, testing, where to start, plan builder) are not in the design and follow the
+// same section style. FAQ and closing CTA use the shared components, with this page's copy.
 
 const canonical = "https://klickspell.com/services/performance-accessibility-retainer";
 
@@ -120,13 +131,47 @@ const SOURCES = {
   overlays: { label: 'Overlay Fact Sheet', url: 'https://overlayfactsheet.com/' }
 };
 
+// Copy from the Figma frame. The design labels every source "UsableNet"; each figure keeps
+// the source it actually comes from.
 const stats = [
-  { val: '5,000+', text: 'digital accessibility lawsuits were filed in the US in 2025.', src: SOURCES.usablenet },
+  { val: '5,000+', text: 'Digital accessibility lawsuits were filed in the US in 2025.', src: SOURCES.usablenet },
   { val: '~70%', text: 'of those lawsuits were against e-commerce sites.', src: SOURCES.usablenet },
-  { val: '64%', text: 'of companies sued had under $25M in annual revenue. This isn’t only a big-brand problem.', src: SOURCES.usablenet },
-  { val: '95.9%', text: 'of the top million home pages fail automated WCAG checks, averaging 56 errors each.', src: SOURCES.webaim },
+  { val: '64%', text: 'Most sued companies earn under $25M. Accessibility affects everyone.', src: SOURCES.usablenet },
+  { val: '95.9%', text: 'Of the top million home pages fail automated WCAG checks, averaging 56 errors each.', src: SOURCES.webaim },
   { val: '1 in 4', text: 'US adults, over 70 million people, live with a disability. They are customers.', src: SOURCES.cdc },
-  { val: '+8.4%', text: 'retail conversions from a 0.1-second faster mobile site, across 37 brands.', src: SOURCES.deloitte }
+  { val: '+8.4%', text: 'Retail conversions from a 0.1-second faster mobile site, across 37 brands.', src: SOURCES.deloitte }
+];
+
+// "What we look after" cards (Figma 561:334)
+const areaCards = [
+  { name: 'Store speed', lead: 'Make every visit faster and smoother.', checks: ['Monthly Core Web Vitals report (real-user + lab)', 'Tag & app governance, implemented by us', 'Speed review of every new page and template'] },
+  { name: 'Accessible shopping', lead: 'Make your store easy to use for everyone.', checks: ['Monthly accessibility scans (WCAG 2.2 AA)', 'Screen reader testing', 'Quarterly manual reviews'] },
+  { name: 'Customer privacy', lead: 'Keep customer data safe and respected.', checks: ['Consent and cookie order checks', 'Third-party script and data reviews', 'App review before they go live'] }
+];
+
+// "What we won't tell you" (Figma 564:734)
+const wontTell = [
+  { icon: 'certificate', title: 'Your store is “ADA certified”', text: 'There’s no official ADA certification for websites.' },
+  { icon: 'overlay', title: 'A single overlay makes you compliant.', text: 'Overlays don’t fix the code underneath, and sites using them are still sued every month.' },
+  { icon: 'scales', title: 'You’re lawsuit-proof.', text: 'Anyone can file a claim. What matters is how well you can show the work.' }
+];
+const willDo = [
+  'Build or update in-scope pages to WCAG 2.2 AA, the standard used in demand letters and settlements.',
+  'Test by hand with a keyboard and real screen readers, not just automated scanners.',
+  'Document everything: an accessibility statement, a conformance report and a dated log of every issue and fix.',
+  'Keep it current as your store, apps and content change.'
+];
+
+const steps = [
+  { n: '01', meta: 'Weeks 1–3', title: 'Baseline audit', text: 'Every template tested: automated scans, manual screen-reader passes on your key shopping journeys, real-user speed data and a full inventory of scripts and apps.' },
+  { n: '02', meta: 'Weeks 2–10', title: 'Fix the priorities', text: 'A ranked fix list, worked through in a duplicate theme. Theme code, app settings and vendor tickets, each with before and after evidence.' },
+  { n: '03', meta: 'Monthly', title: 'Watch every change', text: 'New pages and apps get checked before launch. Scans run monthly, and manual testing follows the schedule in your plan.' },
+  { n: '04', meta: 'Quarterly', title: 'Report & review', text: 'Clear reports on what improved, what was fixed and what’s next, measured against the numbers we agreed at the start.' }
+];
+
+const testing = [
+  { title: 'Accessibility', items: ['Keyboard only: focus order, visible focus, no traps', 'NVDA with Chrome on Windows', 'VoiceOver with Safari on macOS and iOS', '200% and 400% zoom, text reflow at 320px', 'Colour contrast, motion and reduced-motion settings', 'Automated scans with axe, WAVE and Lighthouse'] },
+  { title: 'Performance & privacy', items: ['Google’s real-user Core Web Vitals data (CrUX)', 'Lighthouse lab runs on every template, mobile and desktop', 'Page weight and request breakdown by third party', 'Main-thread time per script and app', 'Consent mode order: what fires before consent is set', 'Data exposed in page source and public endpoints'] }
 ];
 
 // Options a store owner is usually weighing. Market ranges, not our prices.
@@ -257,11 +302,7 @@ const serviceSchema = {
   }
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
-};
+const faqSchema = faqPageSchema(faqs);
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -291,163 +332,134 @@ const calAttrs = {
   <Nav />
 
   <main id="main-content" class="care-page">
-    <!-- HERO -->
-    <header class="service-page-hero">
-      <p class="cs-breadcrumb reveal"><a href="/">Home</a> / <a href="/services">Services</a> / Performance &amp; Accessibility Retainer</p>
+    <!-- HERO (Figma 561:200) -->
+    <ServiceDetailHero
+      crumb="Performance & Accessibility Retainer"
+      copyMax={634}
+      artAlign="top"
+      artPos={[6, 30]}
+      notesOneLine
+      primaryPad={66}
+      art={{
+        lg: '/assets/retainer/hero-lg.webp', lgW: 541, lgH: 434,
+        sm: '/assets/retainer/hero-sm.webp', smW: 760, smH: 610,
+      }}
+      title="Speed is built.<br />Performance is maintained."
+      sub="Every app, campaign, and new feature can impact performance. We audit, fix, and monitor your store monthly through real-world testing, not just automated scores."
+      primary={{ label: 'Build Your Plan →', href: '#build' }}
+      secondary={{ label: 'Book A Free 30-min Review' }}
+      stats={[
+        { label: 'Plans from', value: `${money(fromPrice)}/mo`, note: 'Speed or accessibility, Lite plan' },
+        { label: 'Effective rate', value: `${money(RATE.min)}–${money(RATE.max)}/hr`, note: 'Engineers in India, WCAG 2.2 AA standard' },
+        { label: 'Screen readers', value: 'NVDA · VoiceOver', note: 'Tested by people, not only scanners' },
+        { label: 'Your live store', value: 'Untouched', note: 'Changes staged in a duplicate theme' },
+      ]}
+    />
 
-      <div class="service-badge reveal">
-        <span class="service-badge-dot" aria-hidden="true"></span>
-        Monthly retainer · Speed · WCAG 2.2 AA · Privacy
-      </div>
+    <!-- THE DRIFT PROBLEM (Figma 561:267, top) -->
+    <ServiceFeatures
+      eyebrow="The drift problem"
+      title="Most stores weren't built slow."
+      titleEm="They got slow."
+      sub="Speed and accessibility degrade with every update. Our ongoing audits and monthly fixes keep your store fast, accessible, and performing at its best."
+      subMax={1032}
+      gridGap={50}
+      padBottom={50}
+      items={[
+        { tag: 'Apps', title: 'Every install adds weight', text: "Review widgets, pop-ups, search and upsell apps each bring their own scripts and markup. They're among the most common sources of both slow pages and accessibility failures we find, and uninstalled apps often leave code behind." },
+        { tag: 'Marketing', title: 'Tags multiply quietly', text: "A second analytics property here, a heatmap tool there. It's common to find several overlapping trackers on every page, sometimes firing before cookie consent is even set." },
+        { tag: 'Content', title: 'New pages skip the checks', text: 'Landing pages, guides and campaign sections ship fast, usually without anyone checking headings, alt text, contrast, keyboard access or load time.' },
+      ]}
+    />
 
-      <h1 class="service-hero-title reveal reveal-delay-1">
-        Fast, accessible stores don't<br>
-        stay that way <em>on their own.</em>
-      </h1>
+    <!-- THE NUMBERS (Figma 561:320): soft panel with a blue box of six sourced figures -->
+    <section class="rt-numbers" aria-labelledby="numbers-title">
+      <div class="rt-numbers-inner">
+        <div class="rt-numbers-panel">
+          <p class="rt-eyebrow"><span class="rt-rule" aria-hidden="true"></span>Why it matters</p>
+          <h2 id="numbers-title" class="rt-title">The numbers behind <em>the decision.</em></h2>
+          <p class="rt-sub">Every figure here links to its source, so you can check it yourself.</p>
 
-      <p class="service-hero-sub reveal reveal-delay-2">
-        Every app install, campaign page and new tag chips away at speed and accessibility. We audit your store, fix what's broken, and keep watch every month, with real manual testing rather than just automated scores.
-      </p>
-
-      <div class="service-hero-actions reveal reveal-delay-2">
-        <a href="#build" class="btn-primary">Build your plan ↓</a>
-        <a {...calAttrs} class="btn-ghost" style="cursor:pointer">Book a free 30-min review</a>
-      </div>
-
-      <div class="service-metrics-bar reveal reveal-delay-3">
-        <div class="service-metric-item">
-          <p class="metric-label">Plans from</p>
-          <p class="metric-val">{money(fromPrice)}/mo</p>
-          <p class="metric-note">Speed or accessibility, Essentials</p>
-        </div>
-        <div class="service-metric-item">
-          <p class="metric-label">Effective rate</p>
-          <p class="metric-val">{money(RATE.min)}–{money(RATE.max)}/hr</p>
-          <p class="metric-note">Engineers in India, WCAG 2.2 AA standard</p>
-        </div>
-        <div class="service-metric-item">
-          <p class="metric-label">Screen readers</p>
-          <p class="metric-val">NVDA · VoiceOver</p>
-          <p class="metric-note">Tested by people, not only scanners</p>
-        </div>
-        <div class="service-metric-item">
-          <p class="metric-label">Your live store</p>
-          <p class="metric-val">Untouched</p>
-          <p class="metric-note">Changes staged in a duplicate theme</p>
-        </div>
-      </div>
-    </header>
-
-    <div class="service-body-wrap">
-
-      <!-- WHY A RETAINER -->
-      <section class="reveal" aria-labelledby="drift-title">
-        <div class="service-section-header">
-          <p class="section-eyebrow">The drift problem</p>
-          <h2 id="drift-title">Most stores weren't built slow.<br><em>They got slow.</em></h2>
-          <p>Speed and accessibility rarely break in one bad release. They wear down a little with every change, which is why a one-off fix doesn't last and a monthly check does.</p>
-        </div>
-
-        <div class="service-grid-3">
-          <div class="service-deliverable-card">
-            <p class="service-card-num">01 · APPS</p>
-            <h3 class="service-card-title">Every install adds weight</h3>
-            <p class="service-card-text">Review widgets, pop-ups, search and upsell apps each bring their own scripts and markup. They're among the most common sources of both slow pages and accessibility failures we find, and uninstalled apps often leave code behind.</p>
-          </div>
-          <div class="service-deliverable-card">
-            <p class="service-card-num">02 · MARKETING</p>
-            <h3 class="service-card-title">Tags multiply quietly</h3>
-            <p class="service-card-text">A second analytics property here, a heatmap tool there. It's common to find several overlapping trackers on every page, sometimes firing before cookie consent is even set.</p>
-          </div>
-          <div class="service-deliverable-card">
-            <p class="service-card-num">03 · CONTENT</p>
-            <h3 class="service-card-title">New pages skip the checks</h3>
-            <p class="service-card-text">Landing pages, guides and campaign sections ship fast, usually without anyone checking headings, alt text, contrast, keyboard access or load time.</p>
+          <div class="rt-stats-box">
+            <ul class="rt-stats">
+              {stats.map((s) => (
+                <li class="rt-stat">
+                  <p class="rt-stat-val">{s.val}</p>
+                  <p class="rt-stat-text">{s.text}</p>
+                  <a class="rt-stat-src" href={s.src.url} target="_blank" rel="noopener">{s.src.label} →<span class="sr-only"> (opens in a new tab)</span></a>
+                </li>
+              ))}
+            </ul>
+            <p class="rt-stats-note"><span>Speed pays off in sales, too: when Vodafone improved Largest Contentful Paint by 31% in an A/B test, sales rose 8% (<a href={SOURCES.vodafone.url} target="_blank" rel="noopener">{SOURCES.vodafone.label}<span class="sr-only"> (opens in a new tab)</span></a>).</span></p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- THE NUMBERS -->
-      <section class="reveal care-numbers" aria-labelledby="numbers-title">
-        <div class="service-section-header">
-          <p class="section-eyebrow">Why it matters</p>
-          <h2 id="numbers-title">The numbers behind<br><em>the decision.</em></h2>
-          <p>Every figure here links to its source, so you can check it yourself.</p>
-        </div>
+    <!-- WHAT WE LOOK AFTER (Figma 561:334) -->
+    <section class="rt-section rt-soft" aria-labelledby="areas-title">
+      <div class="rt-inner">
+        <p class="rt-eyebrow"><span class="rt-rule" aria-hidden="true"></span>What we look after</p>
+        <h2 id="areas-title" class="rt-title">Three areas. Pick one,<br /><em>or let us handle all of them.</em></h2>
 
-        <ul class="care-stats">
-          {stats.map((s) => (
-            <li class="care-stat">
-              <p class="care-stat-val">{s.val}</p>
-              <p class="care-stat-text">{s.text}</p>
-              <a class="care-source" href={s.src.url}>{s.src.label}</a>
-            </li>
-          ))}
-        </ul>
-        <p class="care-footnote">Speed pays off in sales, too: when Vodafone improved Largest Contentful Paint by 31% in an A/B test, sales rose 8% (<a class="care-source" href={SOURCES.vodafone.url}>{SOURCES.vodafone.label}</a>).</p>
-      </section>
-
-      <!-- WHAT WE LOOK AFTER -->
-      <section class="reveal" aria-labelledby="pillars-title">
-        <div class="service-section-header">
-          <p class="section-eyebrow">What we look after</p>
-          <h2 id="pillars-title">Three areas. Pick one,<br><em>or let us handle all of them.</em></h2>
-          <p>Each area has a clear monthly routine and its own share of fix hours. Combine them in the plan builder below.</p>
-        </div>
-
-        <div class="service-grid-3">
-          {CARE.areas.map((area, i) => (
-            <div class="service-deliverable-card">
-              <p class="service-card-num">{String(i + 1).padStart(2, '0')} · {area.name.toUpperCase()}</p>
-              <h3 class="service-card-title">{area.tagline}</h3>
-              <ul class="care-list">
-                {area.includes.growth.map((item) => <li>{item}</li>)}
+        <div class="rt-areas">
+          {areaCards.map((a) => (
+            <article class="rt-area">
+              <h3 class="rt-area-name">{a.name}</h3>
+              <p class="rt-area-lead">{a.lead}</p>
+              <ul class="rt-checks">
+                {a.checks.map((c) => (
+                  <li><span class="rt-tick" aria-hidden="true"><img src="/assets/retainer/check.svg" alt="" width="14" height="14" /></span>{c}</li>
+                ))}
               </ul>
-            </div>
+            </article>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ADA HONESTY -->
-      <section class="reveal care-honest" aria-labelledby="ada-title">
-        <div class="service-section-header">
-          <p class="section-eyebrow">ADA, honestly</p>
-          <h2 id="ada-title">There's no ADA certificate.<br><em>Here's what actually protects you.</em></h2>
-          <p>A lot of accessibility marketing sells certainty that doesn't exist. This is how we approach it instead.</p>
-        </div>
+    <!-- ADA, HONESTLY (Figma 564:734) -->
+    <section class="rt-section" aria-labelledby="ada-title">
+      <div class="rt-inner">
+        <p class="rt-eyebrow"><span class="rt-rule" aria-hidden="true"></span>ADA, honestly</p>
+        <h2 id="ada-title" class="rt-title">There's no ADA certificate.<br /><em>Here's what actually protects you.</em></h2>
+        <p class="rt-sub">A lot of accessibility marketing sells certainty that doesn't exist. This is how we approach it instead.</p>
 
-        <div class="care-compare">
-          <div class="care-compare-col care-compare-col--no">
-            <h3 class="care-compare-title">What we won't tell you</h3>
-            <ul>
-              <li><strong>That your store is "ADA certified".</strong> No official certification exists for websites.</li>
-              <li><strong>That an overlay widget makes you compliant.</strong> Overlays don't fix the code underneath, and stores using them are still sued every month. In 2025 the FTC fined one overlay vendor $1 million for claiming its widget made sites compliant (<a class="care-source" href={SOURCES.ftc.url}>{SOURCES.ftc.label}</a>; see also the <a class="care-source" href={SOURCES.overlays.url}>{SOURCES.overlays.label}</a>).</li>
-              <li><strong>That you're lawsuit-proof.</strong> Anyone can file. What matters is how well you can show the work.</li>
+        <div class="rt-ada">
+          <h3 class="rt-ada-head">What we won't tell you</h3>
+          <ul class="rt-wont">
+            {wontTell.map((w) => (
+              <li class="rt-wont-item">
+                {w.icon === 'overlay'
+                  ? <span class="rt-wont-icon" aria-hidden="true"><img src="/assets/retainer/icon-overlay-circle.svg" alt="" width="64" height="64" /><img class="rt-wont-glyph" src="/assets/retainer/icon-overlay.svg" alt="" width="26.8333" height="26.8333" /></span>
+                  : <span class="rt-wont-icon" aria-hidden="true"><img src={`/assets/retainer/icon-${w.icon}.svg`} alt="" width="64" height="64" /></span>}
+                <h4 class="rt-wont-title">{w.title}</h4>
+                <p class="rt-wont-text">{w.text}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div class="rt-will">
+            <img class="rt-will-ring" src="/assets/retainer/ring.svg" alt="" width="309" height="309" aria-hidden="true" />
+            <h3 class="rt-will-head">What we will do</h3>
+            <ul class="rt-will-list">
+              {willDo.map((item) => <li>{item}</li>)}
             </ul>
           </div>
-          <div class="care-compare-col care-compare-col--yes">
-            <h3 class="care-compare-title">What we will do</h3>
-            <ul>
-              <li><strong>Bring in-scope pages to WCAG 2.2 AA,</strong> the standard demand letters and settlements measure against.</li>
-              <li><strong>Test by hand</strong> with a keyboard and real screen readers, not just automated scanners.</li>
-              <li><strong>Document everything:</strong> an accessibility statement, a conformance report and a dated log of every issue and fix.</li>
-              <li><strong>Keep it current</strong> as your store, apps and content change.</li>
-            </ul>
-          </div>
         </div>
-        <p class="care-footnote">We're engineers, not lawyers. Have your legal counsel review your accessibility statement before it's published.</p>
-      </section>
+        <p class="rt-footnote">We're engineers, not lawyers. Have your legal counsel review your accessibility statement before it's published. Further reading: <a href={SOURCES.ftc.url} target="_blank" rel="noopener">{SOURCES.ftc.label}, on an overlay vendor's compliance claims<span class="sr-only"> (opens in a new tab)</span></a>; <a href={SOURCES.overlays.url} target="_blank" rel="noopener">{SOURCES.overlays.label}<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+      </div>
+    </section>
 
-      <!-- COMPARE OPTIONS -->
-      <section class="reveal care-options" aria-labelledby="options-title">
-        <div class="service-section-header">
-          <p class="section-eyebrow">Your options</p>
-          <h2 id="options-title">Four ways stores handle this.<br><em>Compared honestly.</em></h2>
-          <p>Costs for the first three are typical market ranges, not our prices.</p>
-        </div>
+    <!-- YOUR OPTIONS (Figma 564:763) -->
+    <section class="rt-section" aria-labelledby="options-title">
+      <div class="rt-inner">
+        <p class="rt-eyebrow"><span class="rt-rule" aria-hidden="true"></span>Your options</p>
+        <h2 id="options-title" class="rt-title">Four ways stores handle this.<br /><em>Compared honestly.</em></h2>
+        <p class="rt-sub">Costs for the first three are typical market ranges, not our prices.</p>
 
-        <div class="care-table-wrap" role="region" aria-labelledby="options-title" tabindex="0">
-          <table class="care-table">
+        <div class="rt-table-wrap" role="region" aria-labelledby="options-title" tabindex="0">
+          <table class="rt-table">
             <thead>
               <tr>
                 <td></td>
@@ -464,108 +476,71 @@ const calAttrs = {
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- HOW IT WORKS -->
-      <section class="reveal" aria-labelledby="process-title">
-        <div class="service-section-header">
-          <p class="section-eyebrow">How it works</p>
-          <h2 id="process-title">Audit once.<br><em>Then keep it that way.</em></h2>
+    <!-- Not in the Figma frame: kept from the earlier page, in the same section style -->
+
+    <!-- HOW IT WORKS -->
+    <ServiceProcess eyebrow="How it works" title="Audit once." titleEm="Then keep it that way." phases={steps} />
+
+    <!-- HOW WE TEST -->
+    <section class="rt-section" aria-labelledby="testing-title">
+      <div class="rt-inner">
+        <p class="rt-eyebrow"><span class="rt-rule" aria-hidden="true"></span>How we test</p>
+        <h2 id="testing-title" class="rt-title">The tools behind<br /><em>every report.</em></h2>
+
+        <div class="rt-testing">
+          {testing.map((t) => (
+            <article class="rt-area">
+              <h3 class="rt-area-name">{t.title}</h3>
+              <ul class="rt-checks">
+                {t.items.map((c) => (
+                  <li><span class="rt-tick" aria-hidden="true"><img src="/assets/retainer/check.svg" alt="" width="14" height="14" /></span>{c}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
+      </div>
+    </section>
 
-        <ol class="care-steps">
-          <li class="care-step">
-            <p class="service-card-num">STEP 01 · WEEKS 1–3</p>
-            <h3 class="service-card-title">Baseline audit</h3>
-            <p class="service-card-text">Every template tested: automated scans, manual screen-reader passes on your key shopping journeys, real-user speed data and a full inventory of scripts and apps.</p>
-          </li>
-          <li class="care-step">
-            <p class="service-card-num">STEP 02 · WEEKS 2–10</p>
-            <h3 class="service-card-title">Fix the priorities</h3>
-            <p class="service-card-text">A ranked fix list, worked through in a duplicate theme. Theme code, app settings and vendor tickets, each with before and after evidence.</p>
-          </li>
-          <li class="care-step">
-            <p class="service-card-num">STEP 03 · MONTHLY</p>
-            <h3 class="service-card-title">Watch every change</h3>
-            <p class="service-card-text">New pages and apps get checked before launch. Scans run monthly, and manual testing follows the schedule in your plan.</p>
-          </li>
-          <li class="care-step">
-            <p class="service-card-num">STEP 04 · QUARTERLY</p>
-            <h3 class="service-card-title">Report & review</h3>
-            <p class="service-card-text">Clear reports on what improved, what was fixed and what's next, measured against the numbers we agreed at the start.</p>
-          </li>
-        </ol>
-      </section>
+    <!-- WHERE TO START -->
+    <section class="rt-section rt-soft" aria-labelledby="start-title">
+      <div class="rt-inner">
+        <p class="rt-eyebrow"><span class="rt-rule" aria-hidden="true"></span>Where to start</p>
+        <h2 id="start-title" class="rt-title">Not sure what you need?<br /><em>Start from your situation.</em></h2>
+        <p class="rt-sub">Each one opens the plan builder with a sensible starting point that you can adjust.</p>
 
-      <!-- HOW WE TEST -->
-      <section class="service-proof-box reveal" aria-labelledby="testing-title">
-        <div class="service-section-header" style="margin-bottom:2rem;">
-          <p class="section-eyebrow">How we test</p>
-          <h2 id="testing-title">The tools behind<br><em>every report.</em></h2>
-        </div>
-        <div class="care-testing">
-          <div>
-            <h3 class="care-testing-title">Accessibility</h3>
-            <ul class="care-list">
-              <li>Keyboard only: focus order, visible focus, no traps</li>
-              <li>NVDA with Chrome on Windows</li>
-              <li>VoiceOver with Safari on macOS and iOS</li>
-              <li>200% and 400% zoom, text reflow at 320px</li>
-              <li>Colour contrast, motion and reduced-motion settings</li>
-              <li>Automated scans with axe, WAVE and Lighthouse</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="care-testing-title">Performance & privacy</h3>
-            <ul class="care-list">
-              <li>Google's real-user Core Web Vitals data (CrUX)</li>
-              <li>Lighthouse lab runs on every template, mobile and desktop</li>
-              <li>Page weight and request breakdown by third party</li>
-              <li>Main-thread time per script and app</li>
-              <li>Consent mode order: what fires before consent is set</li>
-              <li>Data exposed in page source and public endpoints</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- WHERE ARE YOU STARTING FROM -->
-      <section class="reveal care-start" aria-labelledby="start-title">
-        <div class="service-section-header">
-          <p class="section-eyebrow">Where to start</p>
-          <h2 id="start-title">Not sure what you need?<br><em>Start from your situation.</em></h2>
-          <p>Each one opens the plan builder with a sensible starting point that you can adjust.</p>
-        </div>
-
-        <div class="care-scenarios">
+        <div class="rt-scenarios">
           {scenarios.map((s) => (
-            <div class="care-scenario">
-              <p class="service-card-num">{s.tag.toUpperCase()}</p>
-              <h3 class="service-card-title">{s.title}</h3>
-              <p class="service-card-text">{s.text}</p>
-              <a class="care-scenario-link" href={presetHref(s.preset)}>Start with “{presetLabel(s.preset)}” →</a>
-            </div>
+            <article class="rt-scenario">
+              <p class="rt-scenario-tag">{s.tag}</p>
+              <h3 class="rt-scenario-title">{s.title}</h3>
+              <p class="rt-scenario-text">{s.text}</p>
+              <a class="rt-scenario-link" href={presetHref(s.preset)}>Start with “{presetLabel(s.preset)}” →</a>
+            </article>
           ))}
         </div>
 
-        <div class="care-notfit">
-          <h3 class="care-compare-title">Probably not the right fit if…</h3>
-          <ul class="care-list care-list--muted">
+        <div class="rt-notfit">
+          <h3 class="rt-notfit-head">Probably not the right fit if…</h3>
+          <ul>
             <li>Your store is being rebuilt or re-themed in the next three months. Do it after the rebuild, or bring us into the rebuild instead.</li>
             <li>You need a certificate or a guarantee against lawsuits. Nobody can honestly sell either.</li>
             <li>Your store rarely changes. A one-time WCAG program and content pass may be all you need, with a check-up once a year.</li>
           </ul>
         </div>
-        <p class="care-footnote">European Accessibility Act: <a class="care-source" href={SOURCES.eaa.url}>{SOURCES.eaa.label}</a>.</p>
-      </section>
+        <p class="rt-footnote">European Accessibility Act: <a href={SOURCES.eaa.url} target="_blank" rel="noopener">{SOURCES.eaa.label}<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+      </div>
+    </section>
 
-      <!-- PLAN BUILDER -->
-      <section id="build" class="care-build" aria-labelledby="build-title">
-        <div class="service-section-header">
-          <p class="section-eyebrow">Plan builder</p>
-          <h2 id="build-title">Build your plan.<br><em>See the price range as you go.</em></h2>
-          <p>Start from a common plan or pick each part yourself. Prices are in USD. You get a fixed quote inside the range after a free 30-minute review of your store.</p>
-        </div>
+    <!-- PLAN BUILDER (not in the design; inside keeps the quote page's form styles) -->
+    <section id="build" class="rt-section care-build" aria-labelledby="build-title">
+      <div class="rt-inner">
+        <p class="rt-eyebrow"><span class="rt-rule" aria-hidden="true"></span>Plan builder</p>
+        <h2 id="build-title" class="rt-title">Build your plan.<br /><em>See the price range as you go.</em></h2>
+        <p class="rt-sub">Start from a common plan or pick each part yourself. Prices are in USD. You get a fixed quote inside the range after a free 30-minute review of your store.</p>
 
         <script type="application/json" id="careData" set:html={JSON.stringify(CARE)} />
 
@@ -788,39 +763,18 @@ const calAttrs = {
         </div>
 
         <div id="careLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-      </section>
+      </div>
+    </section>
 
-      <!-- FAQ -->
-      <section class="reveal" aria-labelledby="faq-title">
-        <div class="service-section-header">
-          <p class="section-eyebrow">Frequently asked questions</p>
-          <h2 id="faq-title">Straight answers<br><em>before we start.</em></h2>
-        </div>
-        <div class="faq-list">
-          {faqs.map((f) => (
-            <details class="faq-item">
-              <summary>
-                <span class="faq-question">{f.q}</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </summary>
-              <div class="faq-answer">{f.a}</div>
-            </details>
-          ))}
-        </div>
-      </section>
+    <!-- FAQ: shared design (Figma 561:407), this page's questions -->
+    <Faq items={faqs} />
 
-      <!-- CTA -->
-      <section class="service-box-cta reveal" aria-labelledby="cta-title">
-        <h2 id="cta-title">Not sure where your store stands?<br><em>Let's scope this.</em></h2>
-        <p>Book a free 30-minute review. We'll look at your store's real speed data and a quick accessibility pass, and tell you honestly which plan, if any, makes sense.</p>
-        <div class="service-box-cta-actions">
-          <a {...calAttrs} class="btn-primary" style="background:#3A5BE0; color:#fff; cursor:pointer">Book a free review →</a>
-          <a href="https://wa.me/919259598769" target="_blank" rel="noopener" class="btn-ghost" style="color:#fff; border-color:rgba(255,255,255,0.25);">
-            Chat on WhatsApp<span class="sr-only"> (opens in a new tab)</span>
-          </a>
-        </div>
-      </section>
-    </div>
+    <!-- CLOSING CTA: shared design (Figma 561:451), this page's copy -->
+    <ServiceCtaBand
+      title="Not sure where your store stands? Let's scope this."
+      sub="Book a free 30-minute review. We'll look at your store's real speed data and run a quick accessibility pass, then tell you honestly which plan, if any, makes sense."
+      label="Book A Free 30-min Review →"
+    />
 
     <!-- Mobile: keeps the running total in view while choosing -->
     <a href="#careSummary" class="care-mobile-bar" id="careMobileBar" hidden>
@@ -834,83 +788,160 @@ const calAttrs = {
 
   <Footer />
 
+  <style>
+    /* Sections from the Figma frame (same scale as the other service pages' components) */
+    .rt-section, .rt-numbers { --pad: clamp(24px, 6.25vw, 90px); background: var(--white); }
+    .rt-soft { background: var(--bg-soft); }
+    .rt-inner { max-width: 1440px; margin: 0 auto; padding: 40px 20px; }
+
+    .rt-eyebrow { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
+    .rt-rule { display: block; width: 24px; height: 1px; background: var(--accent); }
+    .rt-title {
+      margin-top: 16px;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 9.524vw, 40px); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .rt-title em { font-style: italic; font-weight: 500; color: var(--text-light); }
+    .rt-sub { margin-top: 20px; max-width: 1032px; font-size: 16px; line-height: 1.5; color: var(--text-light); }
+    .rt-footnote { margin-top: 20px; font-size: 14px; line-height: 1.5; color: var(--text-light); }
+    .rt-footnote a { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 2px; }
+    .rt-footnote a:hover { color: var(--accent); }
+    .rt-section a:focus-visible, .rt-table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    /* The numbers: soft panel, blue box of six figures (Figma 561:320) */
+    .rt-numbers-inner { max-width: 1440px; margin: 0 auto; padding: 0 0 40px; }
+    .rt-numbers-panel { padding: 40px 20px; background: var(--bg-soft); }
+    .rt-stats-box { margin-top: 40px; padding: 32px 20px 28px; background: var(--accent); color: var(--white); }
+    .rt-stats { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .rt-stat { display: flex; flex-direction: column; align-items: flex-start; }
+    .rt-stat-val { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: 50px; letter-spacing: -0.01em; }
+    .rt-stat-text { margin-top: 16px; font-size: 16px; line-height: 22px; }
+    /* light pill on the blue: 0.08 white keeps white 14px text above 4.5:1 */
+    .rt-stat-src {
+      margin-top: 16px; padding: 5px 9px; border-radius: 8px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22);
+      font-size: 14px; font-weight: 500; line-height: 19px; color: var(--white); text-decoration: none;
+    }
+    .rt-stat-src:hover { text-decoration: underline; text-underline-offset: 2px; }
+    .rt-stats-box a:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+    .rt-stats-note { position: relative; margin-top: 32px; padding: 24px 0 0 16px; border-top: 1px solid rgba(255,255,255,0.4); font-size: 16px; line-height: 22px; }
+    .rt-stats-note::before { content: '•'; position: absolute; left: 4px; top: 24px; }
+    .rt-stats-note > span { display: block; max-width: 680px; }
+    .rt-stats-note a { color: var(--white); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Three areas (Figma 561:334) and the testing lists */
+    .rt-areas, .rt-testing { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 32px; }
+    .rt-area { display: flex; flex-direction: column; padding: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+    .rt-area-name { font-size: 24px; font-weight: 500; line-height: 1.35; color: var(--accent); }
+    .rt-area-lead { margin-top: 4px; font-size: 20px; font-weight: 700; line-height: 1.35; color: var(--text); }
+    .rt-checks { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .rt-area-name + .rt-checks { margin-top: 24px; }
+    .rt-checks li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--text); }
+    .rt-tick { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 12px; background: var(--accent); }
+    .rt-tick img { display: block; }
+
+    /* ADA, honestly (Figma 564:734) */
+    .rt-ada { margin: 40px -20px 0; padding: 32px 20px; background: var(--bg-soft); }
+    .rt-ada-head { font-size: 24px; font-weight: 700; line-height: 1.5; color: var(--text); }
+    .rt-wont { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
+    .rt-wont-icon { position: relative; display: block; width: 64px; height: 64px; }
+    .rt-wont-icon img { display: block; }
+    .rt-wont-icon .rt-wont-glyph { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+    .rt-wont-title { margin-top: 24px; font-size: 20px; font-weight: 700; line-height: 1.2; color: var(--text); }
+    .rt-wont-text { margin-top: 7px; font-size: 16px; line-height: 1.5; color: var(--text-light); }
+    .rt-will {
+      position: relative; overflow: hidden; margin-top: 40px; padding: 24px;
+      background: var(--accent); color: var(--white); border-radius: 12px;
+      box-shadow: 0 25px 35px rgba(0,0,0,0.12);
+    }
+    .rt-will-ring { position: absolute; left: -32px; top: -37px; pointer-events: none; }
+    .rt-will-head { position: relative; font-size: 24px; font-weight: 600; line-height: 1.5; }
+    .rt-will-list { position: relative; margin-top: 20px; padding-left: 30px; list-style: disc; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5; }
+
+    /* Comparison table (Figma 564:763): 5 equal columns, 103px rows, "This retainer" tinted */
+    .rt-table-wrap { margin-top: 32px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    /* phones: the table scrolls sideways; a little wider so the row labels don't stack up */
+    .rt-table { width: 100%; min-width: 900px; table-layout: fixed; border-collapse: collapse; text-align: left; }
+    .rt-table th, .rt-table td { height: 103px; padding: 16px 20px; vertical-align: middle; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 400; line-height: 1.4; color: var(--text-light); }
+    .rt-table thead th, .rt-table thead td { background: var(--bg-soft); border-bottom: 0; font-family: var(--font-display); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; color: var(--accent); }
+    .rt-table tbody th { font-family: var(--font-display); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.35; color: var(--text); }
+    .rt-table .is-ours, .rt-table thead .is-ours { background: #EBEFFC; color: var(--accent); border-bottom-color: transparent; }
+
+    /* Where to start */
+    .rt-scenarios { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 32px; }
+    .rt-scenario { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+    .rt-scenario-tag { font-size: 12px; line-height: 16px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+    .rt-scenario-title { margin-top: 16px; font-family: var(--font-display); font-size: 20px; font-weight: 500; line-height: 1.25; color: var(--text); }
+    .rt-scenario-text { flex: 1; margin-top: 9px; font-size: 16px; line-height: 1.5; color: var(--text-light); }
+    .rt-scenario-link { margin-top: 20px; font-size: 16px; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .rt-scenario-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .rt-notfit { margin-top: 24px; padding: 24px; border: 1px dashed #BDBDBD; border-radius: 12px; background: var(--white); }
+    .rt-notfit-head { font-size: 20px; font-weight: 700; line-height: 1.35; color: var(--text); }
+    .rt-notfit ul { margin-top: 16px; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; color: var(--text-light); }
+
+    @media (min-width: 641px) {
+      .rt-inner { padding: clamp(56px, 5.56vw, 80px) var(--pad); }
+      .rt-title { font-size: clamp(40px, 3.889vw, 56px); letter-spacing: -0.0207em; }
+      .rt-sub { font-size: clamp(16px, 1.39vw, 20px); }
+      .rt-numbers-inner { padding: 0 var(--pad) clamp(56px, 5.56vw, 80px); }
+      .rt-numbers-panel { padding: clamp(40px, 5.56vw, 80px); }
+      .rt-stats-box { margin-top: 56px; padding: 40px 40px 29px; }
+      .rt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+      .rt-areas, .rt-testing { margin-top: 40px; gap: 24px; }
+      .rt-areas { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+      .rt-ada { margin: 56px 0 0; padding: 32px; }
+      .rt-wont-title { font-size: 24px; }
+      .rt-table-wrap { margin-top: 56px; }
+      .rt-table { min-width: 760px; }
+      .rt-table tbody th { font-size: 20px; }
+      .rt-scenarios { margin-top: 40px; }
+    }
+    @media (min-width: 900px) {
+      .rt-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 56px; }
+      .rt-testing, .rt-scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    }
+    @media (min-width: 1000px) {
+      .rt-stats-box { margin-top: 80px; }
+      .rt-ada { margin-top: 80px; }
+      /* 260 / 339 / 339 columns with a blue rule 58px either side of the middle one */
+      .rt-wont { grid-template-columns: minmax(0, 260fr) minmax(0, 398fr) minmax(0, 398fr); column-gap: 58px; margin-top: 40px; }
+      .rt-wont-item + .rt-wont-item { position: relative; padding-left: 58px; }
+      .rt-wont-item + .rt-wont-item::before { content: ''; position: absolute; left: 0; top: 15px; bottom: 14px; width: 1px; background: var(--accent); }
+      .rt-will { margin-top: 48px; }
+      .rt-will-list { font-size: 20px; }
+      .rt-table-wrap { margin-top: 80px; }
+      .rt-table th, .rt-table td { padding-left: 24px; }
+    }
+    /* full width: text in the middle columns starts ~50px in, the retainer column ~30px (Figma) */
+    @media (min-width: 1280px) {
+      .rt-table td:not(.is-ours), .rt-table thead th:not(.is-ours) { padding-left: 48px; }
+      .rt-table .is-ours { padding-left: 30px; }
+    }
+  </style>
+
   <style is:global>
     .care-page .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 
-    /* Visible keyboard focus for every control on this page, including the
-       visually hidden inputs behind the card and pill UIs. */
-    .care-page a:focus-visible,
-    .care-page button:focus-visible,
-    .care-page summary:focus-visible,
-    .care-page .quote-input:focus-visible,
-    .care-page .quote-textarea:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-    .care-page input:focus-visible + .theme-card-box,
-    .care-page input:focus-visible + .quote-pill-ui { outline:3px solid var(--accent); outline-offset:3px; }
-    .care-page .quote-summary-card a:focus-visible,
-    .care-page .quote-summary-card button:focus-visible,
-    .care-page .service-box-cta a:focus-visible { outline-color:var(--accent-on-dark); }
-    .care-page .quote-pill-label { position:relative; }
-    .care-page .care-table-wrap:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-    /* The shared badge colour misses 4.5:1 on its tinted background. */
-    .care-page .service-badge { color:var(--accent-hover); }
-    .care-page .service-badge-dot { background:var(--accent-hover); }
-
-    .care-list { list-style:none; display:flex; flex-direction:column; gap:.6rem; margin-top:.25rem; }
-    .care-list li { position:relative; padding-left:1.4rem; font-size:14.5px; color:var(--text-mid); line-height:1.6; }
-    .care-list li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--accent); font-weight:700; font-size:13px; }
-
-    .care-compare { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; }
-    .care-compare-col { border-radius:var(--radius); padding:2.25rem; border:1px solid var(--border); background:var(--white); }
-    .care-compare-col--no { background:#FFF8F8; border-color:rgba(220,38,38,0.2); }
-    .care-compare-col--yes { background:#F4FDF7; border-color:rgba(22,163,74,0.3); }
-    .care-compare-title { font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:1.25rem; font-weight:600; }
-    .care-compare-col--no .care-compare-title { color:#B91C1C; }
-    .care-compare-col--yes .care-compare-title { color:#15803D; }
-    .care-compare-col ul { list-style:none; display:flex; flex-direction:column; gap:1rem; font-size:14.5px; color:var(--text-mid); line-height:1.65; }
-    .care-compare-col strong { color:var(--text); }
-    .care-footnote { margin-top:1.25rem; font-size:13px; color:var(--text-light); }
-    .care-honest { margin-bottom:5rem; }
-
-    .care-source { color:var(--accent-hover); font-size:12.5px; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
-    .care-source:hover { color:var(--accent); }
-
-    .care-numbers { margin-bottom:5rem; }
-    .care-stats { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
-    .care-stat { background:var(--white); border:.5px solid var(--border); border-radius:var(--radius); padding:1.75rem; display:flex; flex-direction:column; gap:.6rem; }
-    .care-stat-val { font-family:'Instrument Serif',serif; font-size:clamp(38px,4vw,48px); line-height:1; color:var(--accent); }
-    .care-stat-text { font-size:14.5px; color:var(--text-mid); line-height:1.6; flex:1; }
-
-    .care-options { margin-bottom:5rem; }
-    .care-table-wrap { overflow-x:auto; border:.5px solid var(--border); border-radius:var(--radius); background:var(--white); }
-    .care-table { width:100%; min-width:760px; border-collapse:collapse; font-size:14px; line-height:1.5; }
-    .care-table th, .care-table td { padding:1rem 1.1rem; text-align:left; vertical-align:top; border-bottom:.5px solid var(--border); color:var(--text-mid); }
-    .care-table thead th { font-family:var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--text); font-weight:600; }
-    .care-table tbody th { color:var(--text); font-weight:600; width:20%; }
-    .care-table tbody tr:last-child > * { border-bottom:none; }
-    .care-table .is-ours { background:var(--accent-light); color:var(--text); }
-    .care-table thead .is-ours { color:var(--accent-hover); }
-
-    .care-start { margin-bottom:5rem; }
-    .care-scenarios { display:grid; grid-template-columns:repeat(2,1fr); gap:1.25rem; }
-    .care-scenario { background:var(--white); border:.5px solid var(--border); border-radius:var(--radius); padding:1.75rem; display:flex; flex-direction:column; }
-    .care-scenario .service-card-text { flex:1; }
-    .care-scenario-link { margin-top:1.25rem; color:var(--accent-hover); font-weight:600; font-size:14.5px; text-decoration:none; }
-    .care-scenario-link:hover { text-decoration:underline; text-underline-offset:3px; }
-    .care-notfit { margin-top:1.5rem; border:1px dashed var(--border); border-radius:var(--radius); padding:1.75rem 2rem; }
-    .care-notfit .care-compare-title { color:var(--text-mid); }
-    .care-list--muted li::before { content:'–'; color:var(--text-light); }
+    /* Plan builder: visible keyboard focus for every control, including the visually hidden
+       inputs behind the card and pill UIs. */
+    .care-build a:focus-visible,
+    .care-build button:focus-visible,
+    .care-build .quote-input:focus-visible,
+    .care-build .quote-textarea:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .care-build input:focus-visible + .theme-card-box,
+    .care-build input:focus-visible + .quote-pill-ui { outline:3px solid var(--accent); outline-offset:3px; }
+    .care-build .quote-summary-card a:focus-visible,
+    .care-build .quote-summary-card button:focus-visible { outline-color:var(--accent-on-dark); }
+    .care-build .quote-pill-label { position:relative; }
 
     .care-total-row { border-top:1px solid rgba(255,255,255,0.18); padding-top:.75rem; }
     .care-total-row .quote-meter-value { color:var(--white); font-weight:700; }
 
-    .care-steps { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-bottom:5rem; }
-    .care-step { background:var(--white); border:.5px solid var(--border); border-radius:var(--radius); padding:1.75rem; display:flex; flex-direction:column; }
-
-    .care-testing { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; }
-    .care-testing-title { font-family:'Instrument Serif',serif; font-size:24px; font-weight:400; margin-bottom:1rem; color:var(--text); }
-
     .care-build { scroll-margin-top:90px; }
-    .care-build .quote-layout { margin-top:0; }
+    .care-build .quote-layout { margin-top:40px; }
+    /* headings in the page's display face instead of the quote page's serif */
+    .care-build .quote-card-title, .care-build .quote-summary-title, .care-build .care-price-val { font-family:var(--font-display); font-weight:500; letter-spacing:-0.02em; }
     #careForm { display:flex; flex-direction:column; gap:1.25rem; }
     .care-fieldset { border:1px solid var(--border); min-width:0; }
     .care-legend { display:flex; flex-direction:column; float:left; width:100%; padding:0; margin-bottom:.35rem; }
@@ -959,21 +990,13 @@ const calAttrs = {
       .care-mobile-val { display:block; font-size:15px; font-weight:700; }
       .care-mobile-cta { font-size:14px; font-weight:600; color:var(--accent-on-dark); white-space:nowrap; }
       .care-grid-3 { grid-template-columns:1fr; }
-      .care-steps { grid-template-columns:repeat(2,1fr); }
-      .care-stats { grid-template-columns:repeat(2,1fr); }
     }
     @media (max-width:680px) {
-      .care-stats, .care-scenarios { grid-template-columns:1fr; }
-      .care-notfit { padding:1.5rem; }
-      .care-steps { grid-template-columns:1fr; }
-      .care-testing { grid-template-columns:1fr; gap:1.5rem; }
-      .care-compare-col { padding:1.5rem; }
       .care-term-options .quote-pill-label { flex:1 1 100%; }
       .care-term-ui { width:100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .care-page .reveal { opacity:1; transform:none; transition:none; }
       .care-page *, .care-page *::before, .care-page *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
     }
   </style>
