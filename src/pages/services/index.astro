@@ -15,18 +15,18 @@ const canonical = "https://klickspell.com/services";
 const serviceCatalogSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "Klickspell E-Commerce & Web Engineering Services",
-  "serviceType": "Web & E-Commerce Engineering",
+  "name": "Klickspell Web Product Services",
+  "serviceType": "Web Product Design & Engineering",
   "provider": {
     "@type": "Organization",
     "name": "Klickspell",
     "url": "https://klickspell.com/"
   },
-  "description": "Custom Shopify Liquid themes, headless commerce architectures, Shopify speed optimization with an agreed 90+ mobile target, and ongoing performance and accessibility retainers.",
+  "description": "Custom Shopify themes, headless commerce, speed optimization with a written, audit-based target, technical SEO, analytics setup, Webflow sites, custom web apps and ERP workflows, plus ongoing performance and accessibility retainers.",
   "areaServed": "Global",
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "E-Commerce Engineering & Development Capabilities",
+    "name": "Web Product Services",
     "itemListElement": [
       {
         "@type": "Offer",
@@ -40,7 +40,7 @@ const serviceCatalogSchema = {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Shopify Speed Optimization (90+ Mobile PageSpeed Target)",
+          "name": "Shopify Speed Optimization (Agreed Mobile Speed Target)",
           "url": "https://klickspell.com/services/shopify-speed-optimization"
         }
       },
@@ -58,6 +58,30 @@ const serviceCatalogSchema = {
           "@type": "Service",
           "name": "Performance, Accessibility & Privacy Retainer",
           "url": "https://klickspell.com/services/performance-accessibility-retainer"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Technical SEO & Schema",
+          "url": "https://klickspell.com/services/technical-seo-schema"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Analytics & Tracking Setup",
+          "url": "https://klickspell.com/services/analytics-tracking-setup"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "SEO-Ready Headless Builds",
+          "url": "https://klickspell.com/services/seo-ready-headless-development"
         }
       }
     ]
@@ -77,8 +101,8 @@ const schemas = [serviceCatalogSchema, breadcrumbSchema];
 ---
 
 <BaseLayout
-  title="Services — Custom Shopify, Speed & Headless | Klickspell"
-  description="Klickspell's e-commerce engineering services: custom Shopify themes, Shopify speed optimization, headless commerce and performance retainers."
+  title="Web Product Services: Shopify, Sites, SEO & Apps | Klickspell"
+  description="Web products you fully own: Shopify stores, landing pages, headless commerce and custom apps. Fast, editable, clean handover. Book a free 30-min call."
   canonical={canonical}
   ogImage="https://klickspell.com/assets/og-card.png"
   schema={schemas}

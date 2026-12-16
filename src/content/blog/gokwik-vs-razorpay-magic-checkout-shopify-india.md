@@ -1,6 +1,6 @@
 ---
-title: "GoKwik Kwik Checkout vs Razorpay Magic Checkout: An Honest Comparison"
-description: "Both platforms claim the same numbers — address prefill, RTO reduction, discount stacking. Here's what's actually different between GoKwik and Razorpay Magic Checkout for an Indian Shopify store, and which fits which brand."
+title: "GoKwik vs Razorpay Magic Checkout: Pricing, RTO and Which to Pick"
+description: "GoKwik publishes a ₹3,000/month starting plan, Razorpay Magic Checkout is contact-sales only. How the two compare on pricing, address prefill, RTO handling and discounts for an Indian Shopify store."
 pubDate: 2026-10-02T00:00:00.000Z
 author: "Atul Bhatt"
 tags: ["Shopify", "E-Commerce", "Checkout", "Razorpay", "COD", "RTO", "India"]

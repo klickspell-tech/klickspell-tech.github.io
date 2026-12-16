@@ -61,7 +61,7 @@ Against Shopify's own native checkout, the comparison is clean and not seriously
 
 Shopify's checkout wasn't built for this market, and it shows — there's no real argument that it covers any of this today.
 
-**Razorpay Magic Checkout is a different story**, and worth a more careful look if that's already in your stack — it's closer to GoKwik on several fronts than vendor decks on either side tend to admit (address prefill and discount stacking are both roughly at parity, for instance). We wrote a separate, fact-checked [GoKwik vs Razorpay Magic Checkout comparison](/blog/gokwik-vs-razorpay-magic-checkout-shopify-india) rather than squeeze a fair treatment of it into a table here — read that one if Razorpay is your actual alternative under consideration, not Shopify's default checkout.
+**Razorpay Magic Checkout is a different story**, and worth a more careful look if that's already in your stack — it's closer to GoKwik on several fronts than vendor decks on either side tend to admit (address prefill and discount stacking are both roughly at parity, for instance). We wrote a separate, fact-checked [GoKwik vs Razorpay Magic Checkout comparison](/blog/gokwik-vs-razorpay-magic-checkout-shopify-india) rather than squeeze a fair treatment of it into a table here — read that one if Razorpay is your actual alternative under consideration, not Shopify's default checkout. If Cashfree is on your list too, I've put [all three side by side here](/blog/gokwik-vs-razorpay-vs-cashfree-checkout-comparison).
 
 ## What this actually costs
 

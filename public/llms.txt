@@ -8,6 +8,9 @@ Klickspell is an independent web engineering and digital product studio founded 
 
 - [Services & Capabilities Directory](https://klickspell.com/services): Comprehensive overview of Klickspell's engineering capabilities, delivery models, and comparison standards.
 - [Shopify Speed Optimization](https://klickspell.com/services/shopify-speed-optimization): 90+ mobile PageSpeed target agreed after a free audit, passing Core Web Vitals, app bloat reduction.
+- [Technical SEO & Schema](https://klickspell.com/services/technical-seo-schema): Shopify and Webflow technical SEO audit and fix, native JSON-LD schema, canonicals, sitemaps and indexing, with Search Console proof.
+- [SEO-Ready Headless Development](https://klickspell.com/services/seo-ready-headless-development): Next.js and Astro builds with server rendering, dynamic sitemaps and per-page schema for job boards, directories and large catalogues.
+- [Analytics & Tracking Setup](https://klickspell.com/services/analytics-tracking-setup): GA4, Google Search Console and Microsoft Clarity setup with verified conversion events and non-blocking scripts.
 - [Custom Shopify Development](https://klickspell.com/services/custom-shopify-development): Custom Liquid themes, customizer sections, zero page-builder bloat.
 - [The 2026 Shopify App Bloat Benchmark Study](https://klickspell.com/blog/the-2026-shopify-app-bloat-benchmark-study): Controlled performance study measuring 25 leading Shopify apps across 7 categories on mobile CPU and conversion drop.
 - [How to Remove Zombie Shopify App Code](https://klickspell.com/blog/how-to-remove-zombie-shopify-app-code): Complete engineering playbook for discovering and safely purging orphaned liquid snippets from uninstalled apps.

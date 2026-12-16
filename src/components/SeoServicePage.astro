@@ -1,0 +1,174 @@
+---
+// Shared layout for the SEO-related service pages. Reuses the global .service-* classes
+// (same markup as headless-commerce.astro) so the pages stay visually consistent.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  slug: string;
+  navName: string;
+  seoTitle: string;
+  seoDescription: string;
+  serviceName: string;
+  serviceType: string;
+  badge: string;
+  heroTitle: string;
+  heroEm: string;
+  heroSub: string;
+  metrics: { label: string; val: string; note: string }[];
+  sectionEyebrow: string;
+  sectionTitle: string;
+  sectionEm: string;
+  sectionSub: string;
+  cards: { num: string; title: string; text: string }[];
+  proof: { eyebrow: string; title: string; em: string; text: string; links: { href: string; label: string; ghost?: boolean }[] };
+  faqs: { q: string; a: string }[];
+  ctaTitle: string;
+  ctaEm: string;
+  ctaText: string;
+}
+const p = Astro.props;
+const canonical = `https://klickspell.com/services/${p.slug}`;
+
+const schemas = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service',
+    name: p.serviceName, serviceType: p.serviceType,
+    provider: { '@type': 'Organization', name: 'Klickspell', url: 'https://klickspell.com/' },
+    description: p.seoDescription, areaServed: 'Global', url: canonical,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://klickspell.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://klickspell.com/services' },
+      { '@type': 'ListItem', position: 3, name: p.navName, item: canonical },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={p.seoTitle}
+  description={p.seoDescription}
+  canonical={canonical}
+  ogImage="https://klickspell.com/assets/og-card.png"
+  schema={schemas}
+>
+  <Nav />
+
+  <main id="main-content">
+    <header class="service-page-hero">
+      <p class="cs-breadcrumb reveal"><a href="/">Home</a> / <a href="/services">Services</a> / {p.navName}</p>
+
+      <div class="service-badge reveal">
+        <span class="service-badge-dot"></span>
+        {p.badge}
+      </div>
+
+      <h1 class="service-hero-title reveal reveal-delay-1">
+        {p.heroTitle}<br>
+        <em>{p.heroEm}</em>
+      </h1>
+
+      <p class="service-hero-sub reveal reveal-delay-2">{p.heroSub}</p>
+
+      <div class="service-hero-actions reveal reveal-delay-2">
+        <a
+          href="https://cal.com/atul-bhatt-klickspell/30min"
+          data-cal-link="atul-bhatt-klickspell/30min"
+          data-cal-namespace="30min"
+          data-cal-config='{"layout":"month_view"}'
+          class="btn-primary"
+          style="cursor:pointer"
+        >Book a free 30-min call →</a>
+        <a href={p.proof.links[0].href} class="btn-ghost">{p.proof.links[0].label}</a>
+      </div>
+
+      <div class="service-metrics-bar reveal reveal-delay-3">
+        {p.metrics.map((m) => (
+          <div class="service-metric-item">
+            <p class="metric-label">{m.label}</p>
+            <p class="metric-val">{m.val}</p>
+            <p class="metric-note">{m.note}</p>
+          </div>
+        ))}
+      </div>
+    </header>
+
+    <div class="service-body-wrap">
+      <section class="reveal">
+        <div class="service-section-header">
+          <p class="section-eyebrow">{p.sectionEyebrow}</p>
+          <h2>{p.sectionTitle}<br><em>{p.sectionEm}</em></h2>
+          <p>{p.sectionSub}</p>
+        </div>
+        <div class="service-grid-3">
+          {p.cards.map((c) => (
+            <div class="service-deliverable-card">
+              <p class="service-card-num">{c.num}</p>
+              <h3 class="service-card-title">{c.title}</h3>
+              <p class="service-card-text">{c.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="service-proof-box reveal">
+        <div class="service-proof-inner">
+          <div class="service-proof-text">
+            <p class="section-eyebrow">{p.proof.eyebrow}</p>
+            <h3>{p.proof.title}<br><em>{p.proof.em}</em></h3>
+            <p>{p.proof.text}</p>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+              {p.proof.links.map((l) => <a href={l.href} class={l.ghost ? 'btn-ghost' : 'btn-primary'}>{l.label}</a>)}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reveal">
+        <div class="service-section-header">
+          <p class="section-eyebrow">Frequently Asked Questions</p>
+          <h2>{p.navName}, answered.</h2>
+        </div>
+        <div class="faq-list">
+          {p.faqs.map((f) => (
+            <details class="faq-item">
+              <summary>
+                <span class="faq-question">{f.q}</span>
+                <span class="faq-icon">+</span>
+              </summary>
+              <div class="faq-answer">{f.a}</div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="service-box-cta reveal">
+        <h2>{p.ctaTitle}<br><em>{p.ctaEm}</em></h2>
+        <p>{p.ctaText}</p>
+        <div class="service-box-cta-actions">
+          <a
+            href="https://cal.com/atul-bhatt-klickspell/30min"
+            data-cal-link="atul-bhatt-klickspell/30min"
+            data-cal-namespace="30min"
+            data-cal-config='{"layout":"month_view"}'
+            class="btn-primary"
+            style="background:#3A5BE0; color:#fff;"
+          >Schedule a call →</a>
+          <a href="https://wa.me/919259598769" target="_blank" rel="noopener" class="btn-ghost" style="color:#fff; border-color:rgba(255,255,255,0.25);">
+            💬 Quick Chat on WhatsApp
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

@@ -3,12 +3,12 @@
 // cards on a soft panel. Links go to the existing calculators.
 const tools = [
   {
-    title: 'Shopify App & Speed Estimator',
+    title: 'Shopify App & Speed Estimator', badge: 'Free Estimator',
     text: 'Select the apps currently installed on your store and see their real impact on JavaScript payload, main-thread blocking time, and conversion rate.',
     href: '/speed', cta: 'Launch Speed Estimator →', primary: true,
   },
   {
-    title: 'Checkout Architecture Quiz',
+    title: 'Checkout Architecture Quiz', badge: 'Free Quiz',
     text: "Answer 5 quick questions about your store's average order value, payment gateways, and COD ratios to receive a custom checkout recommendation.",
     href: '/checkout-quiz', cta: 'Take Checkout Quiz', primary: false,
   },
@@ -24,7 +24,7 @@ const tools = [
     <div class="st-panel">
       {tools.map((t) => (
         <article class="st-card">
-          <span class="st-badge">Free Estimator</span>
+          <span class="st-badge">{t.badge}</span>
           <h3 class="st-name">{t.title}</h3>
           <p class="st-text">{t.text}</p>
           <a href={t.href} class={`st-btn ${t.primary ? 'st-btn-primary' : 'st-btn-outline'}`}>{t.cta}</a>

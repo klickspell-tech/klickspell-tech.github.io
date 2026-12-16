@@ -32,7 +32,7 @@ export const TOPICS: Record<string, Topic> = {
     name: 'Web Performance & Core Web Vitals',
     shortName: 'Performance',
     title: 'Web Performance & Core Web Vitals Optimization Guides | Klickspell',
-    description: 'Real-world case studies and technical strategies for achieving 99+ PageSpeed scores, sub-second LCP, zero layout shifts, and asset optimization.',
+    description: 'Real-world case studies and technical strategies for faster LCP, fewer layout shifts, lighter assets and passing Core Web Vitals.',
     keywords: ['web performance', 'core web vitals', 'lighthouse', 'pagespeed', 'performance', 'bundling', 'network calls', 'astro'],
     entities: [
       { "@type": "Thing", "name": "Web performance", "sameAs": "https://en.wikipedia.org/wiki/Web_performance" },

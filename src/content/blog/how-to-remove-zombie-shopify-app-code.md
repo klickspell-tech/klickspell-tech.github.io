@@ -130,7 +130,7 @@ Once you have cleaned your duplicate theme, preview it:
 
 If you don't feel comfortable editing theme Liquid files or want a faster mobile store, our engineers can handle it for you.
 
-We provide full theme code refactoring, zombie app purging, and an agreed 90+ mobile target with zero risk to your active marketing stack:
+We provide full theme code refactoring, zombie app purging, and a mobile speed target agreed in writing, with zero risk to your active marketing stack:
 
 - [Explore our Shopify Speed Optimization Service](/services/shopify-speed-optimization)
 - [Calculate your current app bloat on our free Speed Estimator](/speed)
