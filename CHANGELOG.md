@@ -377,3 +377,16 @@
 - Not copied from the design: every stat says "UsableNet, 2025 lawsuit report" (each keeps its real source: WebAIM, CDC, Deloitte & Google); "$100/mo · Speed or accessibility, Essentials" ($100 is the Lite price, so the note says "Lite plan"); typos "Accessible shoping", "Overlays's", "Built or update"; the third "won't tell you" item sitting 15px lower than the other two
 - Kept from the earlier page although the design drops it: the "engineers, not lawyers" note and the FTC / Overlay Fact Sheet links, under the ADA box
 - Figma API limit (Starter plan) was reached during the build: the drift/numbers section and the table were built from the saved full-frame render and layer geometry rather than the design's code export
+
+## 2026-12-23 · Claude
+
+### AEO/GEO: gap list and AI guide files (A1)
+- `SEO_AEO_GEO_ROADMAP_TODO.md`: new "AEO/GEO gap list (audit 23 Dec 2026)" at the top, checked against the live site: AI crawler access (all allowed), sitemap dates, schema, content structure, analytics (none installed), directory profiles
+- `public/llms.txt` and `public/llms-full.txt` rewritten from the current site. Removed claims the site dropped in Dec 2026 ("90+ PageSpeed", "sub-second page loads", "zero technical debt", "100% custom"), the unverified "sub-50ms TTFB" figure and "fully conforms to WebMCP" (now lists the four WebMCP tools that exist). Added: legal entity and founding facts, the written-speed-target wording used on the Speed page, starting prices and timelines for all 10 services (from `ServiceCatalog.astro`), the three catalogue services without their own page (linked to `/services#svc-…`), Pragya Vijh results, and PageSpeed figures framed as "at the time of measuring" with the case-study link. Every fact checked against the page it comes from; all links resolve
+- Still on the site and not changed here: "sub-50ms TTFB" on the Klickspell Online and Noukai Tokyo case studies
+
+### AEO/GEO: sitemap "last updated" dates for static pages (A2)
+- `astro.config.mjs`: static pages (homepage, services, case studies, team, partners, tools, quizzes, `/atul-bhatt`) now get `<lastmod>` = the newest git commit touching the page file or any file its content imports (section components, data such as `lib/faqs.ts`, followed through their own imports). Layout, Nav, Footer, styles and scripts don't count, so site-wide tweaks don't re-date every page. Blog posts keep their frontmatter dates. Sitemap: 107 of 111 URLs dated (was 76); the 4 `/blog/topic/*` pages stay undated (their content changes with new posts, not with a file)
+- Safe fallback: on a shallow clone, or if git isn't available, static pages get no date instead of a wrong one
+- `.github/workflows/deploy.yml`: checkout with `fetch-depth: 0`, since the default single-commit checkout would give every page the deploy date
+- Known effect: a page is re-dated when a shared section component changes (e.g. `/services/custom-shopify-development` shows 16 Dec because `ServiceDetailHero` changed for the retainer page)

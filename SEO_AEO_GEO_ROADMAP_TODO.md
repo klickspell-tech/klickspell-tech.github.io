@@ -4,6 +4,37 @@
 > **Timeline:** 6 months from **Month 1 = September 2026**, reviewed monthly.
 > **Owner:** Atul Bhatt, Founder.
 
+## AEO/GEO gap list (audit 23 Dec 2026) — work through in this order
+
+> Checked against the live site and `main` @ `7ce806e`. "AI engines" = ChatGPT, Google AI Overviews/AI Mode, Perplexity, Copilot, Claude.
+> **Already fine:** every AI crawler can read the site (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot all get HTTP 200); pages are static HTML (AI crawlers don't run JavaScript); service pages have Service + FAQPage + Breadcrumb schema; blog posts have article schema with Atul as author; IndexNow pings Bing on every push to `main`; prices are on the services page.
+
+### A. Website fixes (code, can be done by an agent)
+- [x] **A1. Update the AI guide files.** *(Done 23 Dec 2026: both files rewritten from the current site.)* `public/llms.txt` and `public/llms-full.txt` still claim "90+ PageSpeed", "sub-second page loads", "zero technical debt" and "100%", all removed from the site in Dec 2026. Rewrite them to match the site today (services, prices, case studies, Atul).
+- [x] **A2. "Last updated" dates in the sitemap.** *(Done 23 Dec 2026: 107 of 111 URLs dated from git; the 4 `/blog/topic/*` pages stay undated. Deploy now checks out full history.)* 35 of 111 URLs have no `<lastmod>`: the homepage, all 7 service pages, all 12 case studies, `/team`, `/atul-bhatt`, `/speed`, `/quote`, the quizzes, partner and topic pages. Add dates (e.g. from each page's last git commit) in the `@astrojs/sitemap` config.
+- [ ] **A3. One company identity on every page.** Full `Organization` schema is only on the homepage. Service pages name the provider in plain text and the 12 case studies give "Klickspell" as author with no `dateModified` (11 of 12). Give the Organization and Atul a fixed `@id`, point every page's provider/author/publisher at it, add `dateModified` to case studies.
+- [ ] **A4. Install analytics.** The site has no analytics at all (only text mentions and a `G-XXXXXXXXXX` placeholder), so AI referral traffic can't be measured. Needs a GA4 property (Atul) → then add the tag, non-blocking, and an "AI assistants" channel group (chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com, claude.ai).
+
+### B. Content that AI can quote (agent drafts, Atul approves wording)
+- [ ] **B1. Direct answers on service pages.** Each service page opens with a 2–3 sentence plain answer: what it is, who it's for, price from, time. Check FAQs answer the questions buyers actually ask.
+- [ ] **B2. Direct answer + FAQ on the best blog posts.** Only 1 of 75 posts has an FAQ and 1 has a short-answer opener. Start with the posts that already get impressions in Search Console and the original ones (app bloat study, zombie app code, 99 PageSpeed, GoKwik comparisons, ERPNext posts, startup benefits guide). Follow `BLOG_WRITING_GUIDE.md`.
+- [ ] **B3. Missing pages for the questions we want to be found for** (roadmap Phase 1–2, still open): `/services/webflow-development`, `/services/custom-web-apps-erp`, "How much does a Shopify store cost in India (2026)", "Shopify vs Webflow vs custom".
+- [ ] **B4. Review the 25 old dev.to/Medium imports** (React interview prep etc.). Check their Search Console traffic first; keep the ones that bring visitors, consider noindex for dead ones. Don't delete blindly.
+
+### C. Other sites mentioning Klickspell (needs Atul's logins; biggest GEO lever)
+- [ ] **C1. Verify Bing Webmaster Tools** — 1-click import from Search Console ([TODO_MANUAL.md §4](TODO_MANUAL.md)). Copilot uses Bing's index.
+- [ ] **C2. Google Business Profile** — create and verify.
+- [ ] **C3. Clutch** — profile awaiting approval ([DOMAIN_AUTHORITY_TODO.md](DOMAIN_AUTHORITY_TODO.md)); GoodFirms — not created.
+- [ ] **C4. Wikidata entry** ([TODO_MANUAL.md §10](TODO_MANUAL.md)).
+- [ ] **C5. Add each new profile to the Organization `sameAs`** (agent, after C2–C4).
+- [ ] **C6. Ongoing mentions:** guest posts, podcasts, genuine answers in Shopify/Webflow communities, YouTube (Phase 3 below).
+
+### D. Measuring
+- [ ] **D1. Monthly AI prompt check:** ask the 5 target prompts (bottom of this file) in ChatGPT, Perplexity and Google; record whether klickspell.com is mentioned or cited. Needs a tracking sheet (never built).
+- [ ] **D2. Monthly review** of the AI-assistants channel in GA4 (after A4) and Bing/Google Search Console.
+
+---
+
 This checklist tracks the full roadmap and has been cross-checked against the live codebase (as of 2026-09-15) so items already shipped are marked done. See also [DOMAIN_AUTHORITY_TODO.md](file:///Users/atul/Documents/Projects/KlickSpell-Site/DOMAIN_AUTHORITY_TODO.md) (backlink/DA-specific tactics) and [TODO_MANUAL.md](file:///Users/atul/Documents/Projects/KlickSpell-Site/TODO_MANUAL.md) (founder-login-required tasks) — several items below intentionally point back to those files instead of duplicating them.
 
 ---

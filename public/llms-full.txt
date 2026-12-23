@@ -1,166 +1,150 @@
-# Klickspell — Complete Technical & Business Knowledge Base
+# Klickspell — Full Knowledge Base
 
-> The craft in every click. Independent web engineering studio specializing in high-performance Shopify stores, custom Headless commerce, Webflow sites, and web applications built for fast mobile Core Web Vitals.
+> Klickspell is a web engineering studio that builds custom Shopify stores, Webflow and landing-page sites, headless commerce (Medusa.js, Shopify Hydrogen, Next.js) and custom web apps, then keeps them fast, accessible and easy for the client's own team to edit. Founded by Atul Bhatt; the legal entity is KlickSpell Private Limited, India.
 
-## Executive Summary
+This is the long version of https://klickspell.com/llms.txt. Every fact here matches what the website says.
 
-- **Organization:** Klickspell
-- **Founder & Lead Engineer:** Atul Bhatt
+## Company facts
+
+- **Brand:** Klickspell. Tagline: "The craft in every click."
+- **Legal entity:** KlickSpell Private Limited, incorporated 25 May 2026 in India (CIN U62090UP2026PTC248355). Directors: Atul Bhatt and Vivek Bhatt.
+- **Founder and lead engineer:** Atul Bhatt, building for the web since June 2020. Profile: https://klickspell.com/atul-bhatt
+- **Team:** a small, fully remote team. Team page: https://klickspell.com/team
+- **Clients:** brands and founders in India, the US, the UK, Japan and Israel.
 - **Website:** https://klickspell.com
-- **Locations:** Uttarakhand, India · Operating Globally (US, UK, Israel, India, Worldwide)
-- **Primary Expertise:** Custom Shopify 2.0 Development, Web Performance & Core Web Vitals Optimization, Headless Commerce (Medusa.js + Next.js), Webflow Marketing Sites, and Custom Full-Stack Systems (Node.js, Frappe/ERPNext).
-- **Core Philosophy:** "Your product, truly yours." We eliminate fragile visual page builders and client lock-in by writing clean, modular, fully customizable Liquid and React components that clients can manage independently without recurring developer dependency.
 
----
+## How Klickspell works
 
-## Performance Benchmarks & Engineering Standards
+- **Client independence:** every section is editable by the client in the Shopify customizer or the CMS. No page-builder apps (PageFly, Shogun, GemPages). Handover includes the Git repository and recorded video walkthroughs, so the client isn't tied to us.
+- **Safe changes:** work on live Shopify stores is built and tested in a duplicate theme; nothing reaches customers until the client approves it.
+- **Speed promises:** we don't promise a fixed PageSpeed score, because some apps and third-party scripts set a ceiling no one can engineer past. We agree a written target after a free audit; if our code or recommendations miss it, we keep optimizing at no extra cost. Success is measured on real visitors' Core Web Vitals (Chrome UX Report), not only lab scores.
+- **Honest app advice:** apps are recommended on fit and budget. Klickspell is a disclosed referral partner of GoKwik, Razorpay and Cashfree.
+- **Pricing:** indicative starting prices, set by scope. INR for clients in India (GST extra), USD for everyone else. A fixed quote follows a free 30-minute call.
 
-- **Official Google PageSpeed Scores (klickspell.com):**
-  - **Mobile Performance:** 98 / 100
-  - **Desktop Performance:** 99 / 100
-  - **Accessibility:** 100 / 100
-  - **Best Practices:** 100 / 100
-  - **SEO:** 100 / 100
-  - **Total Blocking Time (TBT):** 0 ms (Mobile)
-  - **Cumulative Layout Shift (CLS):** 0.00
-  - **First Contentful Paint (FCP):** 1.1s (Mobile) / 0.4s (Desktop)
-  - **Largest Contentful Paint (LCP):** 1.4s (Mobile) / 0.4s (Desktop)
-- **Agentic AI WebMCP Integration:** Fully conforms to Chrome Web Model Context Protocol (WebMCP) with declarative form tool annotations and imperative tool registrations for AI browsing agents.
+## Services
 
----
+Full catalogue with prices and timelines: https://klickspell.com/services
 
-## Core Services
+### Stores
 
-### 1. Shopify Speed Optimization & Core Web Vitals Engineering
-- **URL:** https://klickspell.com/services/shopify-speed-optimization
-- **The Problem:** High-growth Shopify stores accumulate dozens of third-party apps, tracking tags, and unoptimized assets that freeze mobile processors and degrade conversion rates.
-- **The Solution:** 
-  - 90+ mobile PageSpeed target agreed in writing after a free audit; if our work misses it, we keep optimizing at no extra cost.
-  - Critical CSS inlining and elimination of render-blocking asset waterfalls.
-  - Batch conversion of raster assets to modern WebP with responsive `srcset` and explicit dimensional attributes.
-  - Non-blocking script scheduling via `requestIdleCallback` and intent-driven hydration for tracking tags (Meta Pixel, TikTok, Klaviyo, Google Tag Manager).
-  - All work executed safely in duplicate preview themes with zero production downtime.
+**Custom Shopify Development** — https://klickspell.com/services/custom-shopify-development
+- From ₹1,00,000 / $2,500, typically 3–6 weeks.
+- Custom Shopify 2.0 Liquid themes built from Figma designs, with customizer sections the marketing team edits without a developer.
+- Subscriptions (Recharge), custom bundle builders and integrations; existing themes (Dawn, Prestige and others) can be refactored instead of replaced.
 
-### 2. Custom Shopify Theme Development (Shopify 2.0)
-- **URL:** https://klickspell.com/services/custom-shopify-development
-- **The Problem:** Generic off-the-shelf themes and visual page builders (PageFly, Shogun, GemPages) introduce heavy JS bundles, break mobile responsiveness, and lock brands into monthly app subscriptions.
-- **The Solution:**
-  - 100% custom Liquid 2.0 themes crafted from Figma designs.
-  - Granular theme customizer section blocks giving marketing teams complete control over copy, layouts, badges, and media.
-  - Custom subscription flows (Recharge, Bold) and custom bundle builders.
-  - Clean handover with video documentation and zero page-builder overhead.
+**Shopify Speed Optimization** — https://klickspell.com/services/shopify-speed-optimization
+- From ₹30,000 / $500, typically 2–3 weeks.
+- Removes leftover app code, schedules third-party scripts (Meta Pixel, TikTok, Klaviyo, Google Tag Manager) so tracking stays accurate without blocking the page, converts images to WebP with set dimensions, self-hosts fonts and fixes layout shift.
+- Speed target agreed in writing after a free audit; work done in a duplicate theme with no downtime.
 
-### 3. Headless Commerce & Custom Web Applications
-- **URL:** https://klickspell.com/services/headless-commerce
-- **The Problem:** Standard monolithic platforms cannot bridge complex multi-tier business models (such as selling physical products alongside live appointment consultations in a single cart).
-- **The Solution:**
-  - Modern composable architectures using Next.js 14 App Router, Medusa.js v2, and Strapi CMS.
-  - Real-time calendar booking integrations (Cal.com API) linked directly to cart checkout webhooks.
-  - Multi-currency Stripe checkout and automated PDF invoice dispatch.
-  - Custom ERP workflows and database migrations using Node.js, MongoDB, and Frappe/ERPNext.
+**Headless Commerce** — https://klickspell.com/services/headless-commerce
+- From ₹3,00,000 / $6,000, typically 6–10 weeks.
+- Medusa.js or Shopify Hydrogen backends with Next.js storefronts, one cart for products and booked services (Cal.com), custom APIs, CMS and ERP integrations, and SEO-safe migrations.
+- No platform fees on Medusa; Hydrogen runs on the client's Shopify plan.
 
-### 4. Interactive Diagnostic Tool: Website Speed & Third-Party Bloat Estimator
-- **URL:** https://klickspell.com/speed
-- **Features:**
-  - Live real-time mobile speed diagnostic powered by Google PageSpeed Insights API simulating throttled 4G mobile devices.
-  - Interactive Shopify App Bloat Estimator calculating estimated CPU delay, JavaScript payload weight, and conversion impact across 25+ popular apps (Klaviyo, Judge.me, Recharge, Yotpo, Hotjar, Gorgias, Lucky Orange, Loox, PageFly, etc.).
-  - Programmatic WebMCP tool access: `audit_mobile_speed` and `calculate_app_bloat`.
+**Performance & Accessibility Retainer** — https://klickspell.com/services/performance-accessibility-retainer
+- From ₹20,000 / $250 a month (effective rate about $50–70 an hour).
+- Keeps a Shopify store fast, WCAG 2.2 AA accessible and privacy-safe after launch: monthly Core Web Vitals monitoring, automated WCAG scans, manual keyboard and screen-reader testing (NVDA, VoiceOver), consent and third-party script checks, and fix hours.
+- Lite, Essentials and Growth levels; an interactive plan builder on the page shows price ranges.
+- No "ADA certificate" claims and no accessibility overlay widgets: the theme code itself is fixed and documented.
 
-### 5. Shopify Performance & Accessibility Retainer
-- **URL:** https://klickspell.com/services/performance-accessibility-retainer
-- **What it is:** A monthly retainer that keeps a Shopify store fast, WCAG 2.2 AA accessible and privacy-safe after launch: manual screen-reader testing (NVDA, VoiceOver), Core Web Vitals monitoring and fix hours, with an interactive plan builder showing price ranges.
+### Sites
 
-### 6. Free Decision Tools for Indian Shopify Stores
-Klickspell is a disclosed referral partner of GoKwik, Razorpay and Cashfree; the tools recommend on fit only.
-- **Checkout Recommender:** https://klickspell.com/checkout-quiz (5 questions on COD mix, AOV and order volume; picks between GoKwik, Razorpay Magic Checkout and Cashfree 360)
-- **GoKwik Product Finder:** https://klickspell.com/gokwik-product-quiz (which of GoKwik's 10 products a store needs now, and which can wait)
-- **Startup Benefits & Credits Checker:** https://klickspell.com/startup-benefits-quiz (free cloud credits, DPIIT perks and MSME benefits based on entity, age and stack)
-- **Quote Configurator:** https://klickspell.com/quote (itemized Shopify development quote within 24 hours)
+**Landing Pages & Brand Sites** — https://klickspell.com/services#svc-landing
+- From ₹20,000 / $500, typically 7–14 days.
 
----
+**Webflow & Visual Development** — https://klickspell.com/services#svc-webflow
+- From ₹60,000 / $1,800, typically 2–4 weeks. Webflow marketing sites with a CMS the client's team can run.
 
-## Client Case Studies & Production Proof
+**Technical SEO & Schema** — https://klickspell.com/services/technical-seo-schema
+- From ₹30,000 / $500, typically 2–3 weeks.
+- Technical SEO audit and fixes for Shopify and Webflow: JSON-LD schema, canonicals, sitemaps, indexing and redirects, with Google Search Console proof.
 
-### Jaxon Lane (California Men's Skincare)
-- **URL:** https://klickspell.com/work/jaxon-lane
-- **Client Site:** https://jaxonlane.com
-- **Scope:** Long-term Shopify development partnership, custom theme enhancements, Recharge subscription flow optimization, migration of affiliate tracking to Awin, and structured data architecture.
+**Analytics & Tracking Setup** — https://klickspell.com/services/analytics-tracking-setup
+- From ₹15,000 / $300, about 1 week.
+- GA4, Google Search Console and Microsoft Clarity with verified conversion events and scripts that don't slow the page.
 
-### Pragya Vijh (Spiritual Wellness & E-Commerce)
-- **URL:** https://klickspell.com/work/pragya-vijh
-- **Client Site:** https://pragyavijh.com/in
-- **Scope:** Complete migration from a fragile, plugin-bloated WordPress site to a high-speed headless monorepo using Next.js 14, Medusa v2, and Strapi. Unified retail crystal purchases with automated live Vedic consultation bookings via Cal.com.
+### Apps
 
-### Noukai Tokyo (Japanese Skincare & Botanical Science)
-- **URL:** https://klickspell.com/work/noukai-tokyo
-- **Scope:** Edge-rendered headless storefront running on Shopify Hydrogen 2025 and Shopify Oxygen workers, featuring 60 FPS scroll-linked 3D WebGL bottle rotations and a multi-phase strategic architecture.
+**Custom Web Apps & ERP Workflows** — https://klickspell.com/services#svc-apps
+- From ₹75,000 / $1,000, scope-based.
+- Custom web applications, portals and Frappe/ERPNext workflows (for example a custom ERPNext app for a German textile printer, delivered with partner Look Beyond).
 
-### Cove & Lane (Fashion & Apparel Brand)
-- **URL:** https://klickspell.com/work/cove-and-lane
-- **Scope:** Migration from an undocumented raw React/HTML embed to a native Shopify 2.0 theme, delivering 45+ features, resolved production bugs, and full native Customizer editing for the client team.
+**SEO-Ready Headless Development** — https://klickspell.com/services/seo-ready-headless-development
+- From ₹2,50,000 / $5,000, typically 6–10 weeks.
+- Next.js and Astro builds with server rendering, dynamic sitemaps and per-page schema for job boards, directories and large catalogues.
 
-### Mogra Media (Creative Studio & Film Production)
-- **URL:** https://klickspell.com/work/mogra-media
-- **Scope:** High-concept creative studio platform engineered on Astro Island Architecture, delivering zero-JS editorial layouts by default and Lenis smooth inertia motion.
+**Quote configurator** — https://klickspell.com/quote: configure store requirements and get an itemized quote within 24 hours.
 
-### Skillbridge (EdTech & Career Acceleration)
-- **URL:** https://klickspell.com/work/skillbridge
-- **Client Site:** https://skillbridge.net
-- **Founder:** Rajesh Durai (ex-VP upGrad)
-- **Scope:** Custom modular frontend architecture, interactive curriculum syllabus modules, frictionless admissions inquiry routing, and zero third-party page-builder bloat.
+## Free tools
 
-### DealShare (E-Commerce Unicorn Corporate & Investor Portal)
-- **URL:** https://klickspell.com/work/dealshare
-- **Client Site:** https://about.dealshare.in
-- **Scope:** Dedicated corporate relations and investor showcase architecture decoupled from consumer retail shopping traffic with edge CDN delivery and zero database dependencies on the presentation layer.
+- **Website Speed & App Bloat Estimator** — https://klickspell.com/speed: runs a mobile PageSpeed Insights check on any URL and estimates the script weight, main-thread delay and conversion impact of 25+ common Shopify apps (Klaviyo, Judge.me, Recharge, Yotpo, Hotjar, Gorgias, Loox, PageFly and others).
+- **Checkout Recommender** — https://klickspell.com/checkout-quiz: 5 questions on COD mix, order value and volume; picks between GoKwik, Razorpay Magic Checkout and Cashfree Checkout 360.
+- **GoKwik Product Finder** — https://klickspell.com/gokwik-product-quiz: which GoKwik products a store needs now, and which can wait.
+- **Startup Benefits & Credits Checker** — https://klickspell.com/startup-benefits-quiz: free cloud credits, DPIIT perks and MSME benefits for Indian startups, based on entity, age and stack.
+- **For AI agents:** the speed tool and the blog expose WebMCP tools (`audit_mobile_speed`, `calculate_app_bloat`, `request_video_audit`, `search_engineering_articles`).
 
-### CallSara AI (Autonomous Voice Agent Platform)
-- **URL:** https://klickspell.com/work/callsara-ai
-- **Client Site:** https://callsara.ai
-- **Scope:** High-converting B2B SaaS marketing site with pre-buffered HTML5 audio phone call demo player, interactive vertical industry workflows, and automated CRM lead capture.
+## Case studies
 
-### Bambrew (Sustainable Packaging, India)
-- **URL:** https://klickspell.com/work/bambrew
-- **Client Site:** https://www.bambrew.in
-- **Scope:** Custom Shopify theme built in about two and a half weeks: 15 brand sections, a comparison slider, coming-soon products and live Judge.me reviews.
+**Jaxon Lane** (California men's skincare) — https://klickspell.com/work/jaxon-lane · https://jaxonlane.com
+Long-term Shopify development partner: theme work, Recharge subscription flows, affiliate tracking moved to Awin, and structured data.
 
-### Klickspell Online (Digital Menus & Local Discovery)
-- **URL:** https://klickspell.com/work/klickspell-online
-- **Site:** https://klickspell.online
-- **Scope:** Lightweight server-rendered local business directory with sub-50ms TTFB, automatic JSON-LD schema and instant QR menus.
+**Pragya Vijh** (spiritual wellness and e-commerce) — https://klickspell.com/work/pragya-vijh · https://pragyavijh.com/in
+A plugin-heavy WordPress site replaced by a headless monorepo on Next.js 14, Medusa v2 and Strapi, selling crystals and booking live consultations through Cal.com in one cart. April–October 2026: 273 paid orders, ₹1,082 average order value, 15% repeat buyers.
 
-### Jobs-MS (Job Board Platform)
-- **URL:** https://klickspell.com/work/jobs-ms
-- **Site:** https://jobs-ms.com
-- **Scope:** React and Node.js job board with job seeker and employer accounts, Cashfree plans and refunds, company verification, a resume builder, a permissioned admin panel, and a Coolify-based staging and production setup.
+**Noukai Tokyo** (Japanese skincare) — https://klickspell.com/work/noukai-tokyo · https://noukaitokyo.com
+Headless storefront on Shopify Hydrogen and Oxygen with scroll-linked 3D product visuals.
 
-### Taameer Artivists (Nonprofit Events Platform)
-- **URL:** https://klickspell.com/work/taameer-artivists
-- **Site:** https://taameerartivists.org
-- **Scope:** Transformation journey of a Kumaon nonprofit's Kumaun Fest, from manual UPI payments (July 2025) to a Next.js and Supabase platform (2026): festival passes, numbered seat booking, Cashfree and Razorpay payments with payment recovery, QR e-tickets with per-day check-in and a role-based admin console.
+**Cove & Lane** (fashion and apparel) — https://klickspell.com/work/cove-and-lane · https://coveandlane.in
+An undocumented React/HTML embed moved to a native Shopify 2.0 theme: 45+ features, production bugs fixed, full customizer editing for the client team.
 
-### All Partners & Brands
-- **URL:** https://klickspell.com/partners (partners Look Beyond and OpenRipples, and the 18 brands Klickspell has built for)
+**Bambrew** (sustainable packaging, India) — https://klickspell.com/work/bambrew · https://www.bambrew.in
+Custom Shopify theme in about two and a half weeks: 15 brand sections, a comparison slider, coming-soon products and live Judge.me reviews.
 
----
+**Skillbridge** (EdTech) — https://klickspell.com/work/skillbridge · https://skillbridge.net
+Custom site for founder Rajesh Durai (ex-VP upGrad): curriculum modules, admissions enquiry routing, no page builder.
 
-## Technical Publications & Thought Leadership
+**DealShare** (social e-commerce, India) — https://klickspell.com/work/dealshare · https://about.dealshare.in
+Corporate and investor relations site, kept separate from the consumer shopping platform.
 
-- **Full Catalog:** 70+ in-depth technical guides available at https://klickspell.com/blog
-- **Core Topics:**
-  - **Shopify & Liquid:** https://klickspell.com/blog/topic/shopify
-  - **Web Performance & Core Web Vitals:** https://klickspell.com/blog/topic/web-performance
-  - **React & Frontend Architecture:** https://klickspell.com/blog/topic/react
-  - **DevOps, Docker & Infrastructure:** https://klickspell.com/blog/topic/devops
-- **RSS Syndication:** https://klickspell.com/rss.xml
+**CallSara AI** (AI voice agent SaaS) — https://klickspell.com/work/callsara-ai · https://callsara.ai
+B2B SaaS marketing site with audio call demos, industry workflows and CRM lead capture.
 
----
+**Mogra Media** (creative studio) — https://klickspell.com/work/mogra-media · https://mogramedia.com
+Studio site built on Astro with very little JavaScript and smooth scrolling.
 
-## Verified Contact & Communication Channels
+**Jobs-MS** (job board) — https://klickspell.com/work/jobs-ms · https://jobs-ms.com
+React and Node.js job board with job seeker and employer accounts, Cashfree plans and refunds, company verification, a resume builder, a permissioned admin panel and a Coolify-based staging and production setup.
 
-- **Discovery Call (Cal.com):** https://cal.com/atul-bhatt-klickspell/30min
-- **WhatsApp Direct:** https://wa.me/919259598769
-- **Founder LinkedIn:** https://in.linkedin.com/in/mratulbhatt
-- **GitHub Organization & Repositories:** https://github.com/atulbhatt-system32
-- **Team Page:** https://klickspell.com/team
-- **Founder Profile:** https://klickspell.com/atul-bhatt
+**Taameer Artivists** (nonprofit events) — https://klickspell.com/work/taameer-artivists · https://taameerartivists.org
+A Kumaon nonprofit's Kumaun Fest moved from manual UPI payments (July 2025) to a Next.js and Supabase platform (2026): festival passes, numbered seat booking, Cashfree and Razorpay payments with payment recovery, QR e-tickets with per-day check-in and a role-based admin console.
+
+**Klickspell Online** (digital menus and local discovery) — https://klickspell.com/work/klickspell-online · https://klickspell.online
+Klickspell's own server-rendered local business directory with automatic JSON-LD schema and QR menus.
+
+**Partners and brands** — https://klickspell.com/partners: partners Look Beyond and OpenRipples, and the brands Klickspell has built for.
+
+## Our own site as proof
+
+In our published case study, klickspell.com went from the low 70s to 98/100 on mobile and 99/100 on desktop in Google PageSpeed Insights, with 0 ms Total Blocking Time and a 1.4 s mobile Largest Contentful Paint at the time of measuring: https://klickspell.com/blog/how-we-achieved-99-pagespeed-score-case-study
+
+## Articles
+
+75 articles at https://klickspell.com/blog. Highlights:
+
+- The 2026 Shopify App Bloat Benchmark (25 apps, 7 categories): https://klickspell.com/blog/the-2026-shopify-app-bloat-benchmark-study
+- How to find and remove zombie Shopify app code: https://klickspell.com/blog/how-to-remove-zombie-shopify-app-code
+- Our technical SEO overhaul: https://klickspell.com/blog/how-we-overhauled-our-technical-seo-and-schema-architecture
+- German e-invoicing in ERPNext (XRechnung, ZUGFeRD): https://klickspell.com/blog/german-e-invoicing-erpnext-xrechnung-zugferd
+- Startup benefits and free credits in India: https://klickspell.com/blog/startup-benefits-free-credits-india-guide
+- How we connected Claude to our own ERPNext: https://klickspell.com/blog/how-we-connected-claude-to-our-erpnext
+
+Topics: Shopify (https://klickspell.com/blog/topic/shopify), web performance (https://klickspell.com/blog/topic/web-performance), React (https://klickspell.com/blog/topic/react), DevOps (https://klickspell.com/blog/topic/devops). RSS: https://klickspell.com/rss.xml
+
+## Contact
+
+- Free 30-minute call: https://cal.com/atul-bhatt-klickspell/30min
+- WhatsApp: https://wa.me/919259598769
+- Atul Bhatt on LinkedIn: https://in.linkedin.com/in/mratulbhatt
+- Klickspell on LinkedIn: https://www.linkedin.com/company/klickspell
+- GitHub: https://github.com/klickspell-tech
